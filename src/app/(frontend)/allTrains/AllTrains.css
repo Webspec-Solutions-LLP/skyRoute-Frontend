@@ -6,7 +6,7 @@
 .alltrains-page {
   min-height: 100vh;
   padding-top: 92px;
-  padding-bottom: 64px;
+  padding-bottom: 15px;
   background-color: #f4f8fc;
   background-image: url("/images/backgroundimg.webp");
   background-position: top left;
@@ -342,6 +342,14 @@
   align-items: flex-start;
 }
 
+/* Mobile Filter Drawer Controls (Hidden >= 1100px) */
+.alltrains-filter-backdrop,
+.alltrains-mobile-drawer-header,
+.alltrains-mobile-drawer-footer,
+.alltrains-filter-trigger-btn {
+  display: none;
+}
+
 /* 4A. LEFT SIDEBAR FILTERS CARD */
 .alltrains-sidebar {
   position: sticky;
@@ -521,6 +529,13 @@
   margin: 3px 0 0;
   font-size: 13px;
   color: #64748b;
+}
+
+.alltrains-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .alltrains-sort-wrap {
@@ -739,6 +754,7 @@
 .alltrains-point {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .alltrains-arrive {
@@ -765,7 +781,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 190px;
+  max-width: 100%;
 }
 
 /* Middle Track */
@@ -774,6 +790,7 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  min-width: 0;
 }
 
 .alltrains-duration-badge {
@@ -817,15 +834,35 @@
   color: #64748b;
 }
 
-/* Coach Classes Availability Row */
-.alltrains-classes-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 10px;
+/* Coach Classes Availability Row (1-Line Swiper) */
+.alltrains-classes-swiper-wrap {
+  width: 100%;
   margin-top: 6px;
+  overflow: hidden;
+  padding: 4px 2px 6px;
+  margin-left: -2px;
+  margin-right: -2px;
+}
+
+.alltrains-classes-swiper {
+  width: 100%;
+  overflow: visible !important;
+}
+
+.alltrains-classes-swiper .swiper-wrapper {
+  align-items: stretch !important;
+}
+
+.alltrains-class-slide {
+  height: auto !important;
+  display: flex !important;
+  align-items: stretch !important;
 }
 
 .alltrains-class-tile {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1460,92 +1497,483 @@
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 
-@media (max-width: 1140px) {
-  .alltrains-search-grid {
-    grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1.2fr) minmax(0, 1fr) auto;
+@media (max-width: 1299px) {
+  .alltrains-container {
+    max-width: 1024px;
   }
-  .quota-box {
-    display: none;
+
+  .alltrains-search-grid {
+    grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1.2fr) minmax(0, 0.95fr) minmax(0, 0.95fr) auto;
+    gap: 8px;
+  }
+
+  .alltrains-update-btn {
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .alltrains-main-layout {
+    grid-template-columns: 255px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .alltrains-filter-card {
+    padding: 14px;
   }
 }
 
-@media (max-width: 992px) {
-  .alltrains-main-layout {
-    grid-template-columns: 1fr;
+@media (max-width: 1099px) {
+  .alltrains-page {
+    padding-top: 84px;
+    padding-bottom: 15px;
   }
 
+  .alltrains-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+  }
+
+  .alltrains-search-grid {
+    grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .quota-box {
+    display: none;
+  }
+
+  .alltrains-main-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .alltrains-filter-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 13px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #075bd5 0%, #0284c7 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(7, 91, 213, 0.22);
+    transition: background 0.16s ease, transform 0.15s ease;
+  }
+
+  .alltrains-filter-trigger-btn:hover {
+    background: linear-gradient(135deg, #064bb0 0%, #0369a1 100%);
+  }
+
+  .alltrains-filter-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .alltrains-filter-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+
+  .alltrains-filter-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Filter Section Moved Off-Canvas: Opens Right-to-Left in Slow Motion */
   .alltrains-sidebar {
-    position: static;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 1100;
+    box-sizing: border-box;
+    width: 340px;
+    max-width: 92vw;
+    height: 100vh;
+    max-height: 100vh;
+    padding: 14px;
+    background: #f8fafc;
+    border-left: 1px solid #cbd5e1;
+    border-radius: 6px 0 0 6px;
+    box-shadow: -12px 0 36px rgba(15, 23, 42, 0.2);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform: translate3d(100%, 0, 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.65s ease;
+    will-change: transform;
+  }
+
+  .alltrains-sidebar.is-open {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .alltrains-mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .alltrains-mobile-drawer-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0b192c;
+  }
+
+  .alltrains-mobile-drawer-title svg {
+    color: #075bd5;
+  }
+
+  .alltrains-drawer-count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075bd5;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .alltrains-mobile-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .alltrains-mobile-drawer-close:hover {
+    background: #f1f5f9;
+    color: #0b192c;
+  }
+
+  .alltrains-mobile-drawer-footer {
+    display: block;
+    position: sticky;
+    bottom: -14px;
+    background: #f8fafc;
+    padding: 10px 0 4px;
+    border-top: 1px solid #e2e8f0;
+    margin-top: auto;
+  }
+
+  .alltrains-mobile-drawer-apply {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 6px;
+    background: #075bd5;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(7, 91, 213, 0.24);
+  }
+}
+
+@media (max-width: 876px) {
+  .alltrains-page {
+    padding-top: 76px;
+    padding-bottom: 15px;
+  }
+
+  .alltrains-container {
+    padding: 0 30px;
+  }
+
+  .alltrains-command-bar {
+    margin-bottom: 12px;
+    padding: 9px 11px;
   }
 
   .alltrains-search-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 
   .alltrains-swap-btn {
     display: none;
   }
 
+  .alltrains-input-box {
+    min-height: 44px;
+    padding: 5px 10px;
+  }
+
+  .alltrains-box-label {
+    font-size: 9.5px;
+  }
+
+  .alltrains-text-input,
+  .alltrains-date-native,
+  .alltrains-select-input {
+    font-size: 12.5px;
+  }
+
   .alltrains-update-btn {
     grid-column: 1 / -1;
+    min-height: 42px;
+    font-size: 13px;
+  }
+
+  .alltrains-date-ribbon {
+    margin-bottom: 12px;
+    padding: 5px;
+  }
+
+  .alltrains-date-pill {
+    padding: 6px 12px;
+  }
+
+  .alltrains-date-day {
+    font-size: 12px;
+  }
+
+  .alltrains-date-meta {
+    font-size: 10.5px;
   }
 
   .alltrains-trust-strip {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 8px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
   }
 
   .alltrains-trust-sep {
     display: none;
   }
 
-  .alltrains-date-availability-row {
-    grid-template-columns: 85px 1fr auto auto;
-    gap: 12px;
-    padding: 10px 14px;
-  }
-}
-
-@media (max-width: 680px) {
-  .alltrains-search-grid {
-    grid-template-columns: 1fr;
+  .alltrains-trust-icon {
+    width: 28px;
+    height: 28px;
   }
 
-  .alltrains-corridor-row {
-    grid-template-columns: 1fr;
-    text-align: left;
-    gap: 8px;
+  .alltrains-trust-text strong {
+    font-size: 12.5px;
   }
 
-  .alltrains-arrive {
-    text-align: left;
-    align-items: flex-start;
+  .alltrains-trust-text span {
+    font-size: 11px;
   }
 
-  .alltrains-track-middle {
-    align-items: flex-start;
-  }
-
-  .alltrains-classes-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .alltrains-booking-bar {
-    flex-direction: column;
-    align-items: stretch;
+  .alltrains-results-header {
+    margin-bottom: 12px;
     gap: 10px;
   }
 
-  .alltrains-book-cta-btn {
-    width: 100%;
-    justify-content: center;
+  .alltrains-route-heading {
+    font-size: 19px;
+  }
+
+  .alltrains-route-sub {
+    font-size: 12px;
+  }
+
+  .alltrains-sort-label {
+    font-size: 11.5px;
+  }
+
+  .alltrains-sort-select {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .alltrains-filter-trigger-btn {
+    height: 31px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .alltrains-cards-stack {
+    gap: 13px;
+  }
+
+  .alltrains-card {
+    padding: 14px 16px 13px;
+  }
+
+  .alltrains-card-topbar {
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    gap: 8px;
+  }
+
+  .alltrains-type-badge {
+    font-size: 10px;
+    padding: 2.5px 7px;
+  }
+
+  .alltrains-train-no {
+    font-size: 15.5px;
+  }
+
+  .alltrains-train-name {
+    font-size: 14.5px;
+  }
+
+  .alltrains-rating-badge {
+    font-size: 11px;
+  }
+
+  .alltrains-corridor-row {
+    grid-template-columns: minmax(0, 1fr) minmax(90px, 1.15fr) minmax(0, 1fr);
+    padding: 11px 0;
+    gap: 10px;
+  }
+
+  .alltrains-point-time {
+    font-size: 17.5px;
+  }
+
+  .alltrains-point-code {
+    font-size: 12.5px;
+  }
+
+  .alltrains-point-name {
+    font-size: 11.5px;
+  }
+
+  .alltrains-duration-badge {
+    font-size: 11px;
+  }
+
+  .alltrains-distance-text {
+    font-size: 10.5px;
+  }
+
+  .alltrains-class-tile {
+    padding: 8px 10px;
+  }
+
+  .alltrains-class-name {
+    font-size: 13px;
+  }
+
+  .alltrains-class-price {
+    font-size: 12.5px;
+  }
+
+  .status-label {
+    font-size: 11.5px;
+  }
+
+  .alltrains-panel-top {
+    padding: 9px 14px;
+    gap: 8px;
+  }
+
+  .alltrains-date-availability-row {
+    grid-template-columns: 82px 1fr auto auto;
+    gap: 10px;
+    padding: 9px 14px;
+  }
+
+  .alltrains-alternate-btn {
+    width: 106px;
+    height: 42px;
+  }
+
+  .alltrains-slot-book-btn {
+    width: 98px;
+    height: 42px;
+  }
+
+  .alltrains-schedule-drawer {
+    padding: 11px;
+  }
+
+  .alltrains-drawer-header h4 {
+    font-size: 13px;
+  }
+
+  .alltrains-halts-table {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 678px) {
+  .alltrains-page {
+    padding-top: 70px;
+    padding-bottom: 15px;
+  }
+
+  .alltrains-container {
+    padding: 0 15px;
+  }
+
+  .alltrains-search-grid {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .alltrains-results-header {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .alltrains-route-heading {
+    font-size: 17.5px;
+  }
+
+  .alltrains-corridor-row {
+    grid-template-columns: minmax(0, 1fr) minmax(82px, 1.05fr) minmax(0, 1fr);
+    gap: 8px;
   }
 
   .alltrains-panel-top {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
   }
 
   .alltrains-panel-quota-tabs {
@@ -1558,8 +1986,8 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
-    padding: 12px;
+    gap: 8px;
+    padding: 10px 12px;
   }
 
   .alltrains-row-alternate-col,
@@ -1571,12 +1999,815 @@
   .alltrains-alternate-btn,
   .alltrains-slot-book-btn {
     width: 100%;
-    height: 42px;
+    height: 40px;
     flex-direction: row;
     gap: 8px;
   }
 
   .alltrains-alternate-empty {
     display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .alltrains-page {
+    padding-top: 64px;
+    padding-bottom: 15px;
+  }
+
+  .alltrains-command-bar {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+
+  .alltrains-input-box {
+    min-height: 40px;
+    padding: 4px 9px;
+  }
+
+  .alltrains-text-input,
+  .alltrains-date-native,
+  .alltrains-select-input {
+    font-size: 12px;
+  }
+
+  .alltrains-update-btn {
+    min-height: 38px;
+    font-size: 12.5px;
+  }
+
+  .alltrains-date-ribbon {
+    margin-bottom: 10px;
+    padding: 4px;
+  }
+
+  .alltrains-date-track {
+    gap: 5px;
+  }
+
+  .alltrains-date-pill {
+    padding: 5px 10px;
+  }
+
+  .alltrains-trust-strip {
+    padding: 9px 11px;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .alltrains-trust-item {
+    gap: 9px;
+  }
+
+  .alltrains-trust-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .alltrains-trust-text strong {
+    font-size: 12px;
+  }
+
+  .alltrains-trust-text span {
+    font-size: 10.5px;
+  }
+
+  .alltrains-results-header {
+    margin-bottom: 10px;
+  }
+
+  .alltrains-route-heading {
+    font-size: 16px;
+  }
+
+  .alltrains-route-sub {
+    font-size: 11px;
+  }
+
+  /* Bottom Fixed Filter & Sort Action Bar (<= 575px) */
+  .alltrains-controls-row {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1050;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px 15px;
+    background: #ffffff;
+    border-top: 1px solid #cbd5e1;
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.12);
+  }
+
+  .alltrains-filter-trigger-btn {
+    width: 100%;
+    height: 38px;
+    font-size: 12.5px;
+    box-shadow: none;
+  }
+
+  .alltrains-sort-wrap {
+    width: 100%;
+    height: 38px;
+    gap: 4px;
+    padding: 0 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+
+  .alltrains-sort-label {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .alltrains-sort-select {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 4px 2px;
+    font-size: 11.5px;
+  }
+
+  /* Full-Width Filter Drawer & Compact Filter Internals (<= 575px) */
+  .alltrains-sidebar {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    border-left: 0;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .alltrains-mobile-drawer-header {
+    padding-bottom: 8px;
+  }
+
+  .alltrains-mobile-drawer-title {
+    font-size: 14px;
+  }
+
+  .alltrains-mobile-drawer-close {
+    width: 28px;
+    height: 28px;
+  }
+
+  .alltrains-filter-card {
+    padding: 11px 12px;
+  }
+
+  .alltrains-filter-card-header {
+    padding-bottom: 9px;
+    margin-bottom: 10px;
+  }
+
+  .alltrains-filter-title {
+    font-size: 14.5px;
+  }
+
+  .alltrains-clear-btn {
+    font-size: 11.5px;
+  }
+
+  .alltrains-filter-group {
+    margin-bottom: 12px;
+    gap: 6px;
+  }
+
+  .alltrains-filter-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .alltrains-group-label {
+    font-size: 11px;
+  }
+
+  .alltrains-checkbox-row {
+    font-size: 12px;
+    gap: 7px;
+  }
+
+  .alltrains-checkbox-row input {
+    width: 14px;
+    height: 14px;
+  }
+
+  .alltrains-class-pills-wrap {
+    gap: 5px;
+  }
+
+  .alltrains-filter-chip {
+    padding: 4px 8px;
+    font-size: 11.5px;
+  }
+
+  .alltrains-time-grid {
+    gap: 5px;
+  }
+
+  .alltrains-time-pill {
+    padding: 5px 7px;
+  }
+
+  .alltrains-time-pill strong {
+    font-size: 11px;
+  }
+
+  .alltrains-time-pill small {
+    font-size: 9.5px;
+  }
+
+  .alltrains-mobile-drawer-footer {
+    bottom: -12px;
+    padding: 8px 0 2px;
+  }
+
+  .alltrains-mobile-drawer-apply {
+    height: 36px;
+    font-size: 12.5px;
+  }
+
+  /* Compact Train Cards */
+  .alltrains-cards-stack {
+    gap: 10px;
+  }
+
+  .alltrains-card {
+    padding: 11px 12px;
+  }
+
+  .alltrains-card-topbar {
+    padding-bottom: 8px;
+    gap: 6px;
+  }
+
+  .alltrains-train-no {
+    font-size: 14.5px;
+  }
+
+  .alltrains-train-name {
+    font-size: 13.5px;
+  }
+
+  .alltrains-topbar-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .runs-day-badge {
+    width: 15px;
+    height: 15px;
+    font-size: 9px;
+  }
+
+  .alltrains-schedule-toggle-btn {
+    padding: 3.5px 8px;
+    font-size: 11px;
+  }
+
+  .alltrains-corridor-row {
+    grid-template-columns: minmax(0, 1fr) minmax(74px, 0.95fr) minmax(0, 1fr);
+    padding: 9px 0;
+    gap: 6px;
+  }
+
+  .alltrains-point-time {
+    font-size: 14.5px;
+  }
+
+  .alltrains-point-code {
+    font-size: 11.5px;
+  }
+
+  .alltrains-point-name {
+    font-size: 10.5px;
+  }
+
+  .alltrains-class-tile {
+    padding: 7px 9px;
+  }
+
+  .alltrains-class-name {
+    font-size: 12.5px;
+  }
+
+  .alltrains-class-price {
+    font-size: 12px;
+  }
+
+  .status-label {
+    font-size: 11px;
+  }
+
+  .alltrains-panel-top {
+    padding: 8px 10px;
+    gap: 7px;
+  }
+
+  .alltrains-panel-badge {
+    font-size: 11px;
+    padding: 2.5px 7px;
+  }
+
+  .alltrains-panel-hint {
+    font-size: 11px;
+  }
+
+  .alltrains-quota-tab-btn {
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+
+  .date-main {
+    font-size: 12.5px;
+  }
+
+  .day-sub,
+  .status-sub-label {
+    font-size: 11px;
+  }
+
+  .alltrains-alternate-btn,
+  .alltrains-slot-book-btn {
+    height: 36px;
+  }
+
+  .alltrains-drawer-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .alltrains-halts-table {
+    font-size: 11px;
+  }
+
+  .alltrains-halts-table th,
+  .alltrains-halts-table td {
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 450px) {
+  .alltrains-page {
+    padding-top: 58px;
+    padding-bottom: 15px;
+  }
+
+  .alltrains-container {
+    padding: 0 10px;
+  }
+
+  .alltrains-command-bar {
+    padding: 7px 8px;
+    margin-bottom: 8px;
+  }
+
+  .alltrains-search-grid {
+    gap: 6px;
+  }
+
+  .alltrains-input-box {
+    min-height: 36px;
+    padding: 3.5px 8px;
+  }
+
+  .alltrains-box-label {
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .alltrains-text-input,
+  .alltrains-date-native,
+  .alltrains-select-input {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-update-btn {
+    min-height: 35px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .alltrains-date-ribbon {
+    margin-bottom: 8px;
+    padding: 3px;
+  }
+
+  .alltrains-date-track {
+    gap: 4px;
+  }
+
+  .alltrains-date-pill {
+    padding: 4px 8px;
+  }
+
+  .alltrains-date-day {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .alltrains-date-meta {
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .alltrains-trust-strip {
+    padding: 8px 10px;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .alltrains-trust-item {
+    gap: 8px;
+  }
+
+  .alltrains-trust-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .alltrains-trust-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .alltrains-trust-text strong {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-trust-text span {
+    font-size: 10px;
+  }
+
+  .alltrains-results-header {
+    margin-bottom: 8px;
+  }
+
+  .alltrains-route-heading {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .alltrains-route-sub {
+    font-size: 10.5px;
+  }
+
+  /* Bottom Fixed Filter & Sort Bar (< 450px) */
+  .alltrains-controls-row {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .alltrains-filter-trigger-btn {
+    height: 35px;
+    font-size: 12px;
+    font-weight: 500;
+    gap: 4px;
+  }
+
+  .alltrains-filter-badge {
+    min-width: 16px;
+    height: 16px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .alltrains-sort-wrap {
+    height: 35px;
+    padding: 0 7px;
+  }
+
+  .alltrains-sort-label {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-sort-select {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* Full-Width Compact Filter Drawer (< 450px) */
+  .alltrains-sidebar {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .alltrains-mobile-drawer-header {
+    padding-bottom: 6px;
+  }
+
+  .alltrains-mobile-drawer-title {
+    font-size: 13px;
+    font-weight: 600;
+    gap: 6px;
+  }
+
+  .alltrains-drawer-count-pill {
+    font-size: 10px;
+    font-weight: 500;
+    min-width: 17px;
+    height: 17px;
+  }
+
+  .alltrains-mobile-drawer-close {
+    width: 26px;
+    height: 26px;
+  }
+
+  .alltrains-filter-card {
+    padding: 9px 10px;
+  }
+
+  .alltrains-filter-card-header {
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+  }
+
+  .alltrains-filter-title {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .alltrains-clear-btn {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .alltrains-filter-group {
+    margin-bottom: 9px;
+    gap: 5px;
+  }
+
+  .alltrains-group-label {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .alltrains-checkbox-row {
+    font-size: 11px;
+    font-weight: 400;
+    gap: 6px;
+  }
+
+  .alltrains-checkbox-row input {
+    width: 13px;
+    height: 13px;
+  }
+
+  .alltrains-class-pills-wrap {
+    gap: 4px;
+  }
+
+  .alltrains-filter-chip {
+    padding: 3.5px 7px;
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-time-grid {
+    gap: 4px;
+  }
+
+  .alltrains-time-pill {
+    padding: 4.5px 6px;
+  }
+
+  .alltrains-time-pill strong {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-time-pill small {
+    font-size: 9px;
+  }
+
+  .alltrains-mobile-drawer-footer {
+    bottom: -10px;
+    padding: 7px 0 2px;
+  }
+
+  .alltrains-mobile-drawer-apply {
+    height: 34px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* Compact Train Cards & Reduced Font Weight (< 450px) */
+  .alltrains-cards-stack {
+    gap: 8px;
+  }
+
+  .alltrains-card {
+    padding: 9px 10px;
+  }
+
+  .alltrains-card-topbar {
+    padding-bottom: 7px;
+    gap: 5px;
+  }
+
+  .alltrains-train-identity {
+    gap: 5px;
+  }
+
+  .alltrains-type-badge {
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 2px 6px;
+  }
+
+  .alltrains-train-no {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .alltrains-train-name {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-rating-badge {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .runs-label {
+    font-size: 10px;
+  }
+
+  .runs-day-badge {
+    width: 14px;
+    height: 14px;
+    font-size: 8.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-schedule-toggle-btn {
+    padding: 3px 6px;
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-corridor-row {
+    grid-template-columns: minmax(0, 1fr) minmax(66px, 0.9fr) minmax(0, 1fr);
+    padding: 7px 0;
+    gap: 5px;
+  }
+
+  .alltrains-point-time {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .alltrains-point-code {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-point-name {
+    font-size: 10px;
+  }
+
+  .alltrains-duration-badge {
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 1.5px 6px;
+    white-space: nowrap;
+  }
+
+  .alltrains-distance-text {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .alltrains-class-tile {
+    padding: 6px 8px;
+  }
+
+  .alltrains-class-name {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .alltrains-class-price {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-class-tile.status-avail .status-label,
+  .alltrains-class-tile.status-wl .status-label,
+  .alltrains-class-tile.status-regret .status-label {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .cnf-chance-tag,
+  .confirmed-guarantee-tag,
+  .tile-update-time {
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .alltrains-dates-panel {
+    margin-top: 10px;
+  }
+
+  .alltrains-panel-top {
+    padding: 7px 9px;
+    gap: 6px;
+  }
+
+  .alltrains-panel-badge {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-panel-hint,
+  .alltrains-panel-hint strong {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .alltrains-quota-tab-btn {
+    padding: 3.5px 8px;
+    font-size: 10.5px;
+  }
+
+  .alltrains-quota-tab-btn.is-active {
+    font-weight: 500;
+  }
+
+  .alltrains-date-availability-row {
+    padding: 8px 9px;
+    gap: 6px;
+  }
+
+  .date-main {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .day-sub,
+  .status-sub-label {
+    font-size: 10px;
+  }
+
+  .status-pill {
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 2.5px 7px;
+  }
+
+  .alltrains-alternate-btn,
+  .alltrains-slot-book-btn {
+    height: 33px;
+  }
+
+  .alt-btn-price,
+  .alltrains-slot-book-btn .book-btn-price {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .alt-btn-label,
+  .alltrains-slot-book-btn .book-btn-label {
+    font-size: 10px;
+  }
+
+  .alltrains-panel-footer {
+    padding: 7px 10px;
+    font-size: 10.5px;
+  }
+
+  .alltrains-schedule-drawer {
+    padding: 9px;
+    margin-top: 10px;
+  }
+
+  .alltrains-drawer-header h4 {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .alltrains-halts-table {
+    font-size: 10.5px;
+  }
+
+  .alltrains-halts-table th {
+    font-weight: 500;
+  }
+
+  .alltrains-halts-table th,
+  .alltrains-halts-table td {
+    padding: 5px 6px;
   }
 }

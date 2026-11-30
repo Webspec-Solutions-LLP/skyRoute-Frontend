@@ -37,6 +37,42 @@ export default function ProfilePage() {
   // Avatar state
   const [avatar, setAvatar] = useState("/images/user-avatar.png");
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const tabLabels: Record<string, string> = {
+    profile: "My Profile",
+    alerts: "Fare Alerts",
+    devices: "Logged in Devices",
+    support: "Customer Service",
+  };
+
+  const handleTabSelect = (tab: string) => {
+    setActiveTab(tab);
+    setIsSidebarOpen(false);
+  };
+
+  useEffect(() => {
+    if (!isSidebarOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsSidebarOpen(false);
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 1100) {
+        setIsSidebarOpen(false);
+      }
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isSidebarOpen]);
 
   // Initialize from localStorage
   useEffect(() => {
@@ -248,14 +284,39 @@ export default function ProfilePage() {
             Main 2-Column Layout
             ========================================================================== */}
         <div className="profile-grid-layout">
-          {/* Left Sidebar Menu */}
-          <aside className="profile-sidebar-card">
+          <div
+            className={`profile-sidebar-backdrop ${isSidebarOpen ? "is-open" : ""}`}
+            onClick={() => setIsSidebarOpen(false)}
+            aria-hidden={!isSidebarOpen}
+          />
+
+          {/* Left Sidebar Menu (Off-Canvas Drawer below 1100px) */}
+          <aside
+            id="profile-sidebar-drawer"
+            className={`profile-sidebar-card ${isSidebarOpen ? "is-open" : ""}`}
+            aria-label="Account navigation"
+          >
+            <div className="profile-mobile-drawer-header">
+              <span className="profile-mobile-drawer-title">Account Menu</span>
+              <button
+                type="button"
+                className="profile-mobile-drawer-close"
+                onClick={() => setIsSidebarOpen(false)}
+                aria-label="Close account navigation drawer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
             <div className="profile-sidebar-section-title">My Account</div>
 
             <button
               type="button"
               className={`profile-nav-btn ${activeTab === "profile" ? "is-active" : ""}`}
-              onClick={() => setActiveTab("profile")}
+              onClick={() => handleTabSelect("profile")}
             >
               <div className="profile-nav-btn-content">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -270,7 +331,7 @@ export default function ProfilePage() {
             <button
               type="button"
               className={`profile-nav-btn ${activeTab === "alerts" ? "is-active" : ""}`}
-              onClick={() => setActiveTab("alerts")}
+              onClick={() => handleTabSelect("alerts")}
             >
               <div className="profile-nav-btn-content">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -280,12 +341,13 @@ export default function ProfilePage() {
                 </svg>
                 <span>Fare Alerts</span>
               </div>
+              {activeTab === "alerts" && <span className="profile-nav-dot" />}
             </button>
 
             <button
               type="button"
               className={`profile-nav-btn ${activeTab === "devices" ? "is-active" : ""}`}
-              onClick={() => setActiveTab("devices")}
+              onClick={() => handleTabSelect("devices")}
             >
               <div className="profile-nav-btn-content">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -295,6 +357,7 @@ export default function ProfilePage() {
                 </svg>
                 <span>Logged in Devices</span>
               </div>
+              {activeTab === "devices" && <span className="profile-nav-dot" />}
             </button>
 
             <div className="profile-sidebar-divider" />
@@ -303,7 +366,7 @@ export default function ProfilePage() {
             <button
               type="button"
               className={`profile-nav-btn ${activeTab === "support" ? "is-active" : ""}`}
-              onClick={() => setActiveTab("support")}
+              onClick={() => handleTabSelect("support")}
             >
               <div className="profile-nav-btn-content">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -311,9 +374,10 @@ export default function ProfilePage() {
                 </svg>
                 <span>Customer Service</span>
               </div>
+              {activeTab === "support" && <span className="profile-nav-dot" />}
             </button>
 
-            <Link href="/privacyPolicy" className="profile-nav-btn">
+            <Link href="/privacyPolicy" className="profile-nav-btn" onClick={() => setIsSidebarOpen(false)}>
               <div className="profile-nav-btn-content">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -326,7 +390,7 @@ export default function ProfilePage() {
               </div>
             </Link>
 
-            <Link href="/privacyPolicy" className="profile-nav-btn">
+            <Link href="/privacyPolicy" className="profile-nav-btn" onClick={() => setIsSidebarOpen(false)}>
               <div className="profile-nav-btn-content">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -340,7 +404,10 @@ export default function ProfilePage() {
             <button
               type="button"
               className="profile-nav-btn is-logout"
-              onClick={handleLogout}
+              onClick={() => {
+                setIsSidebarOpen(false);
+                handleLogout();
+              }}
             >
               <div className="profile-nav-btn-content">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -355,6 +422,25 @@ export default function ProfilePage() {
 
           {/* Right Content Area */}
           <main className="profile-main-container">
+            <div className="profile-mobile-toolbar">
+              <span className="profile-mobile-current-tab">
+                {tabLabels[activeTab] || "My Profile"}
+              </span>
+              <button
+                type="button"
+                className="profile-sidebar-trigger-btn"
+                onClick={() => setIsSidebarOpen(true)}
+                aria-expanded={isSidebarOpen}
+                aria-controls="profile-sidebar-drawer"
+                aria-label="Open account menu"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="4" y1="6" x2="20" y2="6" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="18" x2="20" y2="18" />
+                </svg>
+              </button>
+            </div>
             {activeTab === "profile" && (
               <form onSubmit={handleSave}>
                 {/* Header Action Bar */}
@@ -373,7 +459,7 @@ export default function ProfilePage() {
                   </button>
                 </div>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: "20px", marginTop: "20px" }}>
+                <div className="profile-sections-stack">
                   {/* Card 1: General Information */}
                   <div className="profile-section-card">
                     <div className="profile-card-title-row">
@@ -782,14 +868,7 @@ export default function ProfilePage() {
                     </div>
                     <button
                       type="button"
-                      style={{
-                        padding: "6px 12px",
-                        fontSize: "12px",
-                        border: "1px solid #cbd5e1",
-                        background: "#fff",
-                        borderRadius: "6px",
-                        cursor: "pointer",
-                      }}
+                      className="profile-revoke-btn"
                       onClick={() => alert("Session logged out")}
                     >
                       Revoke

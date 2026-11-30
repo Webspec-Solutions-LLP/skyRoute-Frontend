@@ -497,8 +497,9 @@ function AllHotelsContent() {
   const [couponToast, setCouponToast] = useState<string | null>(null);
   const [expandedDetailsId, setExpandedDetailsId] = useState<string | null>(null);
 
-  // Map View Modal state
+  // Map View Modal & Mobile Filter Drawer state
   const [isMapModalOpen, setIsMapModalOpen] = useState(false);
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   // Refs for dropdown outside click
   const cityDropdownRef = useRef<HTMLDivElement | null>(null);
@@ -517,6 +518,37 @@ function AllHotelsContent() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    if (!isMobileFilterOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileFilterOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMobileFilterOpen]);
+
+  const activeFilterCount =
+    (textSearch.trim() ? 1 : 0) +
+    (bestPriceOnly ? 1 : 0) +
+    (maxPrice < 15000 ? 1 : 0) +
+    (selectedStarRating !== null ? 1 : 0) +
+    (selectedPropType !== null ? 1 : 0) +
+    (filterFreeCancel ? 1 : 0) +
+    (filterFreeBreakfast ? 1 : 0) +
+    (filterCoupleFriendly ? 1 : 0) +
+    (filterExceptionalRating ? 1 : 0) +
+    (filterPool ? 1 : 0);
 
   // Update image carousel index for a hotel card
   const handleNextImage = (hotelId: string, totalImages: number, e: React.MouseEvent) => {
@@ -965,24 +997,32 @@ function AllHotelsContent() {
               momentum: true,
             }}
             slidesPerView={1.2}
-            spaceBetween={14}
+            spaceBetween={8}
             grabCursor={true}
             simulateTouch={true}
             watchOverflow={true}
             breakpoints={{
-              480: {
+              451: {
+                slidesPerView: 1.5,
+                spaceBetween: 10,
+              },
+              576: {
                 slidesPerView: 1.8,
+                spaceBetween: 12,
+              },
+              679: {
+                slidesPerView: 2.2,
+                spaceBetween: 12,
+              },
+              877: {
+                slidesPerView: 2.6,
                 spaceBetween: 14,
               },
-              768: {
-                slidesPerView: 2.5,
-                spaceBetween: 14,
-              },
-              1024: {
+              1100: {
                 slidesPerView: 3.5,
                 spaceBetween: 14,
               },
-              1280: {
+              1300: {
                 slidesPerView: 3.5,
                 spaceBetween: 14,
               },
@@ -1024,16 +1064,50 @@ function AllHotelsContent() {
       {/* 3. MAIN 1320px TWO-COLUMN BODY LAYOUT */}
       <main className="allhotels-body-section">
         <div className="allhotels-body-container">
-          
+          <div
+            className={`allhotels-filter-backdrop ${isMobileFilterOpen ? "is-open" : ""}`}
+            onClick={() => setIsMobileFilterOpen(false)}
+            aria-hidden={!isMobileFilterOpen}
+          />
+
           {/* ==============================================================
-              LEFT COLUMN: FILTERS (Screenshots 1, 2, 3, 4, 5)
+              LEFT COLUMN: FILTERS (OFF-CANVAS DRAWER BELOW 1100PX)
               ============================================================== */}
-          <aside className="allhotels-filters-sidebar">
-            
+          <aside
+            id="allhotels-filter-drawer"
+            className={`allhotels-filters-sidebar ${isMobileFilterOpen ? "is-open" : ""}`}
+            aria-label="Hotel Filters"
+          >
+            <div className="allhotels-drawer-header">
+              <div className="allhotels-drawer-title-group">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg>
+                <span>Filters &amp; Map</span>
+                {activeFilterCount > 0 && (
+                  <span className="allhotels-drawer-count-pill">{activeFilterCount}</span>
+                )}
+              </div>
+              <button
+                type="button"
+                className="allhotels-drawer-close-btn"
+                onClick={() => setIsMobileFilterOpen(false)}
+                aria-label="Close filters drawer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
             {/* Creative Interactive Mini-Map Preview Card (Screenshots 1 & 5) */}
             <div
               className="filter-map-card-creative"
-              onClick={() => setIsMapModalOpen(true)}
+              onClick={() => {
+                setIsMobileFilterOpen(false);
+                setIsMapModalOpen(true);
+              }}
               role="button"
               tabIndex={0}
               title={`Click to open full interactive map of ${selectedCity}`}
@@ -1394,6 +1468,16 @@ function AllHotelsContent() {
               </div>
             </div>
 
+            <div className="allhotels-drawer-footer">
+              <button
+                type="button"
+                className="allhotels-drawer-apply-btn"
+                onClick={() => setIsMobileFilterOpen(false)}
+              >
+                Show {filteredHotels.length} {filteredHotels.length === 1 ? "Property" : "Properties"}
+              </button>
+            </div>
+
           </aside>
 
           {/* ==============================================================
@@ -1401,7 +1485,7 @@ function AllHotelsContent() {
               ============================================================== */}
           <section className="allhotels-results-content">
             
-            {/* Header: Results Count + Sort Dropdown */}
+            {/* Header: Results Count + Filter & Sort Controls */}
             <div className="results-header-bar">
               <div className="results-title-group">
                 <h1 className="results-main-title">
@@ -1412,33 +1496,51 @@ function AllHotelsContent() {
                 </span>
               </div>
 
-              {/* Sort By Dropdown */}
-              <div className="sort-dropdown-wrap">
-                <label htmlFor="sort-select" className="sort-label">Sort by:</label>
-                <div className="select-with-arrow">
-                  <select
-                    id="sort-select"
-                    value={sortOption}
-                    onChange={(e) => setSortOption(e.target.value as SortOption)}
-                    className="sort-native-select"
-                  >
-                    <option value="popularity">Popularity (Most Booked)</option>
-                    <option value="price-low">Price: Low to High</option>
-                    <option value="price-high">Price: High to Low</option>
-                    <option value="rating-high">User Rating: High to Low</option>
-                    <option value="discount">Biggest Discount</option>
-                  </select>
-                  <svg
-                    className="select-chevron"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                  >
-                    <polyline points="6 9 12 15 18 9" />
+              {/* Controls: Filter Trigger (< 1100px) + Sort By Dropdown */}
+              <div className="results-controls-row">
+                <button
+                  type="button"
+                  className="allhotels-filter-trigger-btn"
+                  onClick={() => setIsMobileFilterOpen(true)}
+                  aria-expanded={isMobileFilterOpen}
+                  aria-controls="allhotels-filter-drawer"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
                   </svg>
+                  <span>Filters</span>
+                  {activeFilterCount > 0 && (
+                    <span className="filter-trigger-badge">{activeFilterCount}</span>
+                  )}
+                </button>
+
+                <div className="sort-dropdown-wrap">
+                  <label htmlFor="sort-select" className="sort-label">Sort by:</label>
+                  <div className="select-with-arrow">
+                    <select
+                      id="sort-select"
+                      value={sortOption}
+                      onChange={(e) => setSortOption(e.target.value as SortOption)}
+                      className="sort-native-select"
+                    >
+                      <option value="popularity">Popularity (Most Booked)</option>
+                      <option value="price-low">Price: Low to High</option>
+                      <option value="price-high">Price: High to Low</option>
+                      <option value="rating-high">User Rating: High to Low</option>
+                      <option value="discount">Biggest Discount</option>
+                    </select>
+                    <svg
+                      className="select-chevron"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
                 </div>
               </div>
             </div>

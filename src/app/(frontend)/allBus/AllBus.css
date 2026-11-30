@@ -208,31 +208,10 @@
    2. 2-COLUMN WORKSPACE (272px Sticky Filter Rail + Flexible Results Deck)
    ========================================================================== */
 
-.sb-mobile-filter-bar {
+.sb-filter-backdrop,
+.sb-mobile-drawer-header,
+.sb-mobile-drawer-footer {
   display: none;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.sb-mobile-filter-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 6px;
-  border: 1px solid #bfdbfe;
-  background: #ffffff;
-  color: #0b192c;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.sb-mobile-result-count {
-  font-size: 13px;
-  font-weight: 600;
-  color: #475569;
 }
 
 .sb-workspace {
@@ -534,6 +513,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 14px;
 }
 
@@ -541,6 +521,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1;
   min-width: 0;
 }
 
@@ -564,14 +545,16 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
+  flex: 1;
   min-width: 0;
 }
 
 .sb-rtc-title-row {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  min-width: 0;
 }
 
 .sb-rtc-title-row h3 {
@@ -579,12 +562,23 @@
   font-size: 16px;
   font-weight: 800;
   color: #0b192c;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .sb-rtc-fullname {
   font-size: 13px;
   font-weight: 500;
   color: #475569;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-rtc-title-row .sb-rating-pill {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .sb-rtc-stats {
@@ -592,6 +586,9 @@
   font-size: 12.5px;
   font-weight: 500;
   color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sb-rtc-price-box {
@@ -599,6 +596,7 @@
   flex-direction: column;
   align-items: flex-end;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .sb-rtc-from {
@@ -701,11 +699,79 @@
   color: #64748b;
 }
 
+.sb-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sb-filter-trigger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #bfdbfe;
+  background: #ffffff;
+  color: #075bd5;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.sb-filter-trigger-btn:hover {
+  background: #f0f6ff;
+  border-color: #93c5fd;
+}
+
+.sb-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #075bd5;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
 .sb-sort-pills {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   flex-wrap: wrap;
+}
+
+.sb-sort-select-wrap {
+  display: none;
+  align-items: center;
+  gap: 5px;
+}
+
+.sb-sort-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.sb-sort-select {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0b192c;
+  background: transparent;
+  border: 0;
+  outline: none;
+  cursor: pointer;
 }
 
 .sb-sort-pills button {
@@ -1526,7 +1592,7 @@
 .sb-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 1200;
   background: rgba(9, 25, 44, 0.56);
   backdrop-filter: blur(4px);
   display: flex;
@@ -1643,10 +1709,14 @@
 }
 
 /* ==========================================================================
-   RESPONSIVE ADAPTATIONS
+   RESPONSIVE BREAKPOINTS (1299 / 1099 / 876 / 678 / 575 / 450)
    ========================================================================== */
 
-@media (max-width: 1120px) {
+@media (max-width: 1299px) {
+  .sb-container {
+    max-width: 1024px;
+  }
+
   .sb-search-bar {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr) auto;
   }
@@ -1656,28 +1726,158 @@
     justify-content: flex-start;
   }
 
+  .sb-workspace {
+    grid-template-columns: 252px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .sb-bus-main-grid {
+    grid-template-columns: minmax(0, 1fr) 182px;
+  }
+
   .sb-journey-row {
     grid-template-columns: 1fr;
     gap: 12px;
   }
 }
 
-@media (max-width: 991px) {
-  .sb-mobile-filter-bar {
-    display: flex;
+@media (max-width: 1099px) {
+  .sb-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
   }
 
   .sb-workspace {
     grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .sb-filter-trigger-btn {
+    display: inline-flex;
+  }
+
+  .sb-filter-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    background: rgba(11, 25, 44, 0.45);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+
+  .sb-filter-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .sb-sidebar {
-    position: static;
-    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 1100;
+    width: 340px;
+    max-width: 90vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 8px 0 0 8px;
+    border: 0;
+    border-left: 1px solid #cbd5e1;
+    box-shadow: -12px 0 36px rgba(15, 23, 42, 0.18);
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translate3d(100%, 0, 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.65s ease;
+    will-change: transform;
   }
 
   .sb-sidebar.is-open {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .sb-mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+  }
+
+  .sb-mobile-drawer-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0b192c;
+  }
+
+  .sb-mobile-drawer-title svg {
+    color: #075bd5;
+  }
+
+  .sb-mobile-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .sb-mobile-drawer-close:hover {
+    background: #f1f5f9;
+    color: #0b192c;
+  }
+
+  .sb-sidebar-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #ffffff;
+  }
+
+  .sb-mobile-drawer-footer {
     display: block;
+    padding: 10px 15px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    flex-shrink: 0;
+  }
+
+  .sb-mobile-drawer-apply {
+    width: 100%;
+    height: 40px;
+    border: 0;
+    border-radius: 6px;
+    background: #075bd5;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
   }
 
   .sb-seat-drawer {
@@ -1685,9 +1885,174 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 876px) {
   .sb-page {
-    padding-top: 74px;
+    padding-top: 76px;
+    padding-bottom: 44px;
+  }
+
+  .sb-container {
+    padding: 0 30px;
+  }
+
+  .sb-command-section {
+    margin-bottom: 14px;
+  }
+
+  .sb-command-banner {
+    padding: 7px 10px;
+  }
+
+  .sb-search-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .sb-route-pair {
+    grid-column: 1 / -1;
+    gap: 8px;
+  }
+
+  .sb-input-tile {
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+
+  .sb-tile-label {
+    font-size: 10px;
+  }
+
+  .sb-text-input {
+    font-size: 13.5px;
+  }
+
+  .sb-date-input {
+    font-size: 13px;
+  }
+
+  .sb-swap-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .sb-quick-dates {
+    min-height: 42px;
+  }
+
+  .sb-quick-dates button {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .sb-search-btn {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  .sb-results-col,
+  .sb-card-list {
+    gap: 12px;
+  }
+
+  .sb-rtc-banner {
+    padding: 12px 14px;
+    gap: 9px;
+  }
+
+  .sb-rtc-crest {
+    width: 42px;
+    height: 42px;
+  }
+
+  .sb-rtc-title-row h3 {
+    font-size: 15px;
+  }
+
+  .sb-rtc-fullname,
+  .sb-rtc-stats {
+    font-size: 12px;
+  }
+
+  .sb-rtc-price-box strong {
+    font-size: 18px;
+  }
+
+  .sb-rtc-promo,
+  .sb-rtc-tag,
+  .sb-rtc-toggle-btn {
+    font-size: 11.5px;
+  }
+
+  .sb-sort-strip {
+    padding: 10px 13px;
+    gap: 10px;
+  }
+
+  .sb-route-summary h1 {
+    font-size: 15.5px;
+  }
+
+  .sb-route-summary p {
+    font-size: 12px;
+  }
+
+  .sb-sort-pills button {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+
+  .sb-bus-main-grid {
+    grid-template-columns: minmax(0, 1fr) 168px;
+  }
+
+  .sb-bus-body {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .sb-operator-name {
+    font-size: 15.5px;
+  }
+
+  .sb-coach-meta {
+    font-size: 12px;
+  }
+
+  .sb-time-node strong {
+    font-size: 17px;
+  }
+
+  .sb-time-node span {
+    font-size: 12px;
+  }
+
+  .sb-price-now {
+    font-size: 19px;
+  }
+
+  .sb-select-btn {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+  .sb-decks-grid {
+    gap: 10px;
+  }
+
+  .sb-drawer,
+  .sb-seat-drawer {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 678px) {
+  .sb-page {
+    padding-top: 72px;
+  }
+
+  .sb-container {
+    padding: 0 15px;
   }
 
   .sb-search-bar {
@@ -1709,8 +2074,23 @@
     transform: translateY(-50%) rotate(180deg);
   }
 
+  .sb-quick-dates {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sb-quick-dates button {
+    flex: 1;
+  }
+
   .sb-search-btn {
-    height: 44px;
+    width: 100%;
+    height: 42px;
+  }
+
+  .sb-rtc-top {
+    flex-wrap: nowrap;
+    gap: 10px;
   }
 
   .sb-bus-main-grid {
@@ -1722,6 +2102,8 @@
     border-top: 1.5px dashed #cbd5e1;
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
   }
 
   .sb-fare-top {
@@ -1730,12 +2112,938 @@
 
   .sb-fare-actions {
     width: auto;
-    min-width: 140px;
+    min-width: 136px;
+  }
+
+  .sb-drawer-tabs {
+    flex-wrap: wrap;
   }
 
   .sb-points-grid,
   .sb-policy-grid,
   .sb-decks-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575px) {
+  .sb-page {
+    padding-top: 66px;
+    padding-bottom: 68px;
+  }
+
+  .sb-command-section {
+    margin-bottom: 10px;
+  }
+
+  .sb-command-banner {
+    padding: 6px 8px;
+  }
+
+  .sb-search-bar,
+  .sb-route-pair {
+    gap: 6px;
+  }
+
+  .sb-input-tile {
+    min-height: 40px;
+    padding: 5px 9px;
+  }
+
+  .sb-tile-label {
+    font-size: 9.5px;
+  }
+
+  .sb-text-input {
+    font-size: 12.5px;
+  }
+
+  .sb-date-input {
+    font-size: 12px;
+  }
+
+  .sb-quick-dates {
+    min-height: 36px;
+    padding: 3px;
+  }
+
+  .sb-quick-dates button {
+    font-size: 11px;
+    padding: 0 6px;
+  }
+
+  .sb-search-btn {
+    min-height: 38px;
+    height: 38px;
+    font-size: 12.5px;
+  }
+
+  .sb-results-col,
+  .sb-card-list {
+    gap: 10px;
+  }
+
+  .sb-rtc-banner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .sb-rtc-crest {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sb-rtc-title-row {
+    gap: 6px;
+  }
+
+  .sb-rtc-title-row h3 {
+    font-size: 14px;
+  }
+
+  .sb-rtc-fullname,
+  .sb-rtc-stats {
+    font-size: 11px;
+  }
+
+  .sb-rtc-price-box strong {
+    font-size: 16px;
+  }
+
+  .sb-rtc-bottom {
+    padding-top: 8px;
+    gap: 8px;
+  }
+
+  .sb-rtc-perks {
+    gap: 6px;
+  }
+
+  .sb-rtc-promo {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .sb-rtc-tag {
+    padding: 3px 7px;
+    font-size: 10.5px;
+  }
+
+  .sb-rtc-toggle-btn {
+    width: 100%;
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .sb-sort-strip {
+    padding: 9px 12px;
+  }
+
+  .sb-route-summary h1 {
+    font-size: 14.5px;
+  }
+
+  .sb-route-summary p {
+    font-size: 11px;
+  }
+
+  .sb-sort-pills {
+    display: none;
+  }
+
+  /* Bottom Fixed Filter & Sort Action Bar (<= 575px) */
+  .sb-controls-row {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1050;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px 15px;
+    background: #ffffff;
+    border-top: 1px solid #cbd5e1;
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.12);
+  }
+
+  .sb-filter-trigger-btn {
+    width: 100%;
+    height: 38px;
+    font-size: 12.5px;
+  }
+
+  .sb-sort-select-wrap {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 38px;
+    padding: 0 8px;
+    gap: 4px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+
+  .sb-sort-label {
+    font-size: 11px;
+  }
+
+  .sb-sort-select {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    font-size: 11.5px;
+  }
+
+  /* Full-Width Filter Drawer & Compact Filter Internals (<= 575px) */
+  .sb-sidebar {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    border-left: 0;
+  }
+
+  .sb-mobile-drawer-header {
+    padding: 10px 14px;
+  }
+
+  .sb-mobile-drawer-title {
+    font-size: 14px;
+    gap: 6px;
+  }
+
+  .sb-mobile-drawer-close {
+    width: 28px;
+    height: 28px;
+  }
+
+  .sb-sidebar-header {
+    padding: 10px 14px;
+  }
+
+  .sb-sidebar-title h2 {
+    font-size: 14px;
+  }
+
+  .sb-filter-count {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+
+  .sb-reset-btn {
+    font-size: 11.5px;
+  }
+
+  .sb-filter-block {
+    padding: 10px 14px;
+  }
+
+  .sb-filter-heading {
+    margin-bottom: 7px;
+    font-size: 12px;
+  }
+
+  .sb-type-grid,
+  .sb-time-grid {
+    gap: 6px;
+  }
+
+  .sb-tile-btn {
+    padding: 6px 8px;
+    font-size: 11.5px;
+  }
+
+  .sb-feature-grid {
+    gap: 5px;
+  }
+
+  .sb-mini-chip {
+    padding: 5px 5px;
+    font-size: 10.5px;
+  }
+
+  .sb-price-val {
+    font-size: 12px;
+  }
+
+  .sb-range-scale {
+    font-size: 10.5px;
+  }
+
+  .sb-time-btn {
+    padding: 6px 8px;
+  }
+
+  .sb-time-btn small {
+    font-size: 9px;
+  }
+
+  .sb-time-btn strong {
+    font-size: 11px;
+  }
+
+  .sb-accordion-trigger {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .sb-check-list {
+    gap: 6px;
+    padding: 0 14px 10px;
+  }
+
+  .sb-check-item {
+    gap: 7px;
+    font-size: 11.5px;
+  }
+
+  .sb-check-item input {
+    width: 14px;
+    height: 14px;
+  }
+
+  .sb-mobile-drawer-footer {
+    padding: 8px 14px;
+  }
+
+  .sb-mobile-drawer-apply {
+    height: 36px;
+    font-size: 12.5px;
+  }
+
+  /* Compact Cards & Drawers */
+  .sb-bus-body {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .sb-badge,
+  .sb-rating-pill,
+  .sb-fleet-pill,
+  .sb-gps-pill {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .sb-operator-name {
+    font-size: 14.5px;
+  }
+
+  .sb-coach-meta {
+    font-size: 11px;
+  }
+
+  .sb-berth-chip {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .sb-timeline-col {
+    gap: 6px;
+  }
+
+  .sb-time-node strong {
+    font-size: 15px;
+  }
+
+  .sb-time-node span {
+    font-size: 11px;
+  }
+
+  .sb-time-node small {
+    font-size: 10px;
+  }
+
+  .sb-duration-track {
+    min-width: 74px;
+  }
+
+  .sb-duration-pill {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .sb-card-footbar {
+    padding-top: 8px;
+    gap: 8px;
+  }
+
+  .sb-amenity-chip,
+  .sb-amenity-more,
+  .sb-details-trigger {
+    font-size: 10.5px;
+  }
+
+  .sb-fare-stub {
+    padding: 9px 12px;
+  }
+
+  .sb-price-now {
+    font-size: 17px;
+  }
+
+  .sb-mrp,
+  .sb-per-seat,
+  .sb-seats-left {
+    font-size: 10.5px;
+  }
+
+  .sb-fare-actions {
+    min-width: 122px;
+  }
+
+  .sb-select-btn {
+    padding: 7px 10px;
+    font-size: 11.5px;
+  }
+
+  .sb-drawer,
+  .sb-seat-drawer {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .sb-drawer-tabs {
+    margin-bottom: 9px;
+    padding-bottom: 8px;
+  }
+
+  .sb-drawer-tabs button {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+
+  .sb-deck-box {
+    padding: 9px;
+  }
+
+  .sb-seat-row {
+    grid-template-columns: 1fr 1fr 12px 1fr;
+    gap: 5px;
+  }
+
+  .sb-seat-btn {
+    height: 28px;
+    font-size: 10px;
+  }
+
+  .sb-seat-summary {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .sb-modal-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 450px) {
+  .sb-page {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .sb-container {
+    padding: 0 10px;
+  }
+
+  .sb-command-section {
+    margin-bottom: 8px;
+  }
+
+  .sb-command-banner {
+    padding: 5px 7px;
+  }
+
+  .sb-search-bar,
+  .sb-route-pair {
+    gap: 5px;
+  }
+
+  .sb-input-tile {
+    min-height: 36px;
+    padding: 4px 8px;
+  }
+
+  .sb-tile-label {
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .sb-text-input {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .sb-date-input {
+    font-size: 11px;
+  }
+
+  .sb-swap-btn {
+    width: 24px;
+    height: 24px;
+    right: 8px;
+  }
+
+  .sb-quick-dates {
+    min-height: 32px;
+    gap: 3px;
+  }
+
+  .sb-quick-dates button {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .sb-search-btn {
+    min-height: 34px;
+    height: 34px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .sb-results-col,
+  .sb-card-list {
+    gap: 8px;
+  }
+
+  .sb-rtc-banner {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .sb-rtc-top {
+    gap: 8px;
+  }
+
+  .sb-rtc-brand {
+    gap: 8px;
+  }
+
+  .sb-rtc-title-row {
+    gap: 5px;
+  }
+
+  .sb-rtc-crest {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sb-rtc-title-row h3 {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .sb-rtc-fullname,
+  .sb-rtc-stats {
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .sb-rtc-from {
+    font-size: 10px;
+  }
+
+  .sb-rtc-price-box strong {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .sb-rtc-promo {
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .sb-rtc-tag {
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .sb-rtc-toggle-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .sb-sort-strip {
+    padding: 7px 10px;
+  }
+
+  .sb-route-summary h1 {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .sb-route-summary p {
+    font-size: 10.5px;
+  }
+
+  .sb-controls-row {
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .sb-filter-trigger-btn {
+    height: 34px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .sb-filter-badge {
+    min-width: 16px;
+    height: 16px;
+    font-size: 9.5px;
+    font-weight: 600;
+  }
+
+  .sb-sort-select-wrap {
+    height: 34px;
+    padding: 0 7px;
+  }
+
+  .sb-sort-label {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .sb-sort-select {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .sb-bus-body {
+    padding: 8px 10px;
+    gap: 7px;
+  }
+
+  .sb-card-topbar {
+    gap: 6px;
+  }
+
+  .sb-badges-left,
+  .sb-badges-right {
+    gap: 5px;
+  }
+
+  .sb-badge,
+  .sb-rating-pill,
+  .sb-fleet-pill,
+  .sb-gps-pill {
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .sb-journey-row {
+    gap: 8px;
+  }
+
+  .sb-operator-name {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .sb-coach-meta {
+    font-size: 10.5px;
+  }
+
+  .sb-berth-tags {
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .sb-berth-chip {
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .sb-timeline-col {
+    grid-template-columns: minmax(0, 1fr) minmax(62px, auto) minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .sb-time-node strong {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .sb-time-node span {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .sb-time-node small {
+    font-size: 9.5px;
+  }
+
+  .sb-duration-track {
+    min-width: 62px;
+    gap: 3px;
+  }
+
+  .sb-duration-pill {
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 1.5px 5px;
+  }
+
+  .sb-card-footbar {
+    padding-top: 6px;
+    gap: 6px;
+  }
+
+  .sb-amenity-list {
+    gap: 4px;
+  }
+
+  .sb-amenity-chip,
+  .sb-amenity-more {
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .sb-details-trigger {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .sb-fare-stub {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .sb-save-chip {
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 2px 5px;
+  }
+
+  .sb-price-now {
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  .sb-mrp,
+  .sb-per-seat {
+    font-size: 10px;
+  }
+
+  .sb-fare-actions {
+    min-width: 110px;
+    gap: 4px;
+  }
+
+  .sb-select-btn {
+    padding: 6px 8px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .sb-seats-left {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .sb-drawer,
+  .sb-seat-drawer {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .sb-drawer-tabs {
+    gap: 4px;
+    margin-bottom: 7px;
+    padding-bottom: 6px;
+  }
+
+  .sb-drawer-tabs button {
+    padding: 4px 8px;
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .sb-points-col h4,
+  .sb-deck-head span,
+  .sb-seat-summary h4 {
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .sb-points-col li {
+    padding: 6px 8px;
+    gap: 7px;
+  }
+
+  .sb-points-col li strong,
+  .sb-points-col li span,
+  .sb-policy-row,
+  .sb-drawer-am-pill {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .sb-seat-legend {
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .sb-deck-box {
+    padding: 7px;
+  }
+
+  .sb-deck-rows {
+    gap: 5px;
+  }
+
+  .sb-seat-row {
+    grid-template-columns: 1fr 1fr 10px 1fr;
+    gap: 4px;
+  }
+
+  .sb-seat-btn {
+    height: 25px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .sb-seat-summary {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .sb-select-field select {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+
+  .sb-sum-line {
+    font-size: 11px;
+  }
+
+  .sb-sum-total strong {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .sb-proceed-btn {
+    padding: 8px 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  /* Compact Filter Drawer internals & lighter weights at <= 450px */
+  .sb-mobile-drawer-header {
+    padding: 8px 10px;
+  }
+
+  .sb-mobile-drawer-title {
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .sb-mobile-drawer-close {
+    width: 26px;
+    height: 26px;
+  }
+
+  .sb-sidebar-header {
+    padding: 8px 10px;
+  }
+
+  .sb-sidebar-title h2 {
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .sb-filter-count {
+    font-weight: 600;
+  }
+
+  .sb-reset-btn {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .sb-filter-block {
+    padding: 8px 10px;
+  }
+
+  .sb-filter-heading {
+    margin-bottom: 5px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .sb-type-grid,
+  .sb-time-grid {
+    gap: 5px;
+  }
+
+  .sb-tile-btn {
+    padding: 5px 6px;
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .sb-mini-chip {
+    padding: 4px 4px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .sb-price-val {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .sb-time-btn {
+    padding: 5px 7px;
+  }
+
+  .sb-time-btn small {
+    font-size: 8.5px;
+    font-weight: 500;
+  }
+
+  .sb-time-btn strong {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .sb-accordion-trigger {
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .sb-check-list {
+    gap: 5px;
+    padding: 0 10px 8px;
+  }
+
+  .sb-check-item {
+    font-size: 10.5px;
+    font-weight: 400;
+  }
+
+  .sb-mobile-drawer-footer {
+    padding: 7px 10px;
+  }
+
+  .sb-mobile-drawer-apply {
+    height: 32px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .sb-modal-secondary,
+  .sb-modal-primary {
+    padding: 8px 10px;
+    font-size: 11.5px;
+    font-weight: 500;
   }
 }

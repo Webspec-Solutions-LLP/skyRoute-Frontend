@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import "./AllBus.css";
@@ -460,6 +460,29 @@ function AllBusContent() {
   });
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileFiltersOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileFiltersOpen(false);
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 1100) {
+        setMobileFiltersOpen(false);
+      }
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [mobileFiltersOpen]);
+
   // Per-card interactive drawers (Seat Deck & Bus Details)
   const [openSeatBusId, setOpenSeatBusId] = useState<string | null>(null);
   const [openDetailBusId, setOpenDetailBusId] = useState<string | null>(null);
@@ -830,29 +853,44 @@ function AllBusContent() {
 
       {/* 2. Main 2-Column Listing Workspace inside 1320px Container */}
       <div className="sb-container">
-        <div className="sb-mobile-filter-bar">
-          <button
-            type="button"
-            className="sb-mobile-filter-toggle"
-            onClick={() => setMobileFiltersOpen((prev) => !prev)}
-          >
-            <span>{mobileFiltersOpen ? "Hide Filters" : "Filter Buses"}</span>
-            {activeFilterCount > 0 && (
-              <span className="sb-filter-count">{activeFilterCount}</span>
-            )}
-          </button>
-          <span className="sb-mobile-result-count">
-            {visibleBuses.length} {visibleBuses.length === 1 ? "Bus" : "Buses"} Found
-          </span>
-        </div>
-
         <div className="sb-workspace">
-          {/* LEFT: Sticky SkyRoute Filter Rail */}
+          <div
+            className={`sb-filter-backdrop ${mobileFiltersOpen ? "is-open" : ""}`}
+            onClick={() => setMobileFiltersOpen(false)}
+            aria-hidden={!mobileFiltersOpen}
+          />
+
+          {/* LEFT: Sticky SkyRoute Filter Rail (Off-Canvas Drawer below 1100px) */}
           <aside
+            id="sb-filter-drawer"
             className={`sb-sidebar ${mobileFiltersOpen ? "is-open" : ""}`}
             aria-label="Bus filters"
           >
-            <div className="sb-sidebar-header">
+            <div className="sb-mobile-drawer-header">
+              <div className="sb-mobile-drawer-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg>
+                <span>Bus Filters</span>
+                {activeFilterCount > 0 && (
+                  <span className="sb-filter-count">{activeFilterCount}</span>
+                )}
+              </div>
+              <button
+                type="button"
+                className="sb-mobile-drawer-close"
+                onClick={() => setMobileFiltersOpen(false)}
+                aria-label="Close bus filters drawer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="sb-sidebar-scroll">
+              <div className="sb-sidebar-header">
               <div className="sb-sidebar-title">
                 <h2>Filters</h2>
                 {activeFilterCount > 0 && (
@@ -1087,6 +1125,17 @@ function AllBusContent() {
                 </div>
               )}
             </div>
+            </div>
+
+            <div className="sb-mobile-drawer-footer">
+              <button
+                type="button"
+                className="sb-mobile-drawer-apply"
+                onClick={() => setMobileFiltersOpen(false)}
+              >
+                Show {visibleBuses.length} {visibleBuses.length === 1 ? "Bus" : "Buses"}
+              </button>
+            </div>
           </aside>
 
           {/* RIGHT: Govt RTC Spotlight + Sort Strip + Bus Ticket Cards */}
@@ -1143,7 +1192,7 @@ function AllBusContent() {
               </div>
             </div>
 
-            {/* Route Summary & Sort Bar */}
+            {/* Route Summary & Filter / Sort Controls */}
             <div className="sb-sort-strip">
               <div className="sb-route-summary">
                 <h1>
@@ -1155,27 +1204,61 @@ function AllBusContent() {
                 </p>
               </div>
 
-              <div className="sb-sort-pills" role="tablist" aria-label="Sort buses">
-                {(
-                  [
-                    { id: "recommended", label: "Recommended" },
-                    { id: "cheapest", label: "Cheapest" },
-                    { id: "fastest", label: "Fastest" },
-                    { id: "top-rated", label: "Top Rated" },
-                    { id: "earliest", label: "Earliest" },
-                  ] as const
-                ).map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={sortBy === opt.id}
-                    className={sortBy === opt.id ? "is-active" : ""}
-                    onClick={() => setSortBy(opt.id)}
+              <div className="sb-controls-row">
+                <button
+                  type="button"
+                  className="sb-filter-trigger-btn"
+                  onClick={() => setMobileFiltersOpen(true)}
+                  aria-expanded={mobileFiltersOpen}
+                  aria-controls="sb-filter-drawer"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                  </svg>
+                  <span>Filters</span>
+                  {activeFilterCount > 0 && (
+                    <span className="sb-filter-badge">{activeFilterCount}</span>
+                  )}
+                </button>
+
+                <div className="sb-sort-pills" role="tablist" aria-label="Sort buses">
+                  {(
+                    [
+                      { id: "recommended", label: "Recommended" },
+                      { id: "cheapest", label: "Cheapest" },
+                      { id: "fastest", label: "Fastest" },
+                      { id: "top-rated", label: "Top Rated" },
+                      { id: "earliest", label: "Earliest" },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={sortBy === opt.id}
+                      className={sortBy === opt.id ? "is-active" : ""}
+                      onClick={() => setSortBy(opt.id)}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="sb-sort-select-wrap">
+                  <span className="sb-sort-label">Sort by:</span>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as SortOption)}
+                    className="sb-sort-select"
+                    aria-label="Sort buses"
                   >
-                    {opt.label}
-                  </button>
-                ))}
+                    <option value="recommended">Recommended</option>
+                    <option value="cheapest">Cheapest</option>
+                    <option value="fastest">Fastest</option>
+                    <option value="top-rated">Top Rated</option>
+                    <option value="earliest">Earliest</option>
+                  </select>
+                </div>
               </div>
             </div>
 

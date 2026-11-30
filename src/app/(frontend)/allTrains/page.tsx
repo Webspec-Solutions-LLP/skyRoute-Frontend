@@ -1,8 +1,13 @@
 "use client";
 
-import React, { Suspense, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { FreeMode } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/free-mode";
 import "./AllTrains.css";
 
 /* ==========================================================================
@@ -435,6 +440,33 @@ function AllTrainsContent() {
   const [selectedQuotaMap, setSelectedQuotaMap] = useState<Record<string, string>>({});
   const [expandedScheduleId, setExpandedScheduleId] = useState<string | null>(null);
   const [bookingNotice, setBookingNotice] = useState<string | null>(null);
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isMobileFilterOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileFilterOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMobileFilterOpen]);
+
+  const activeFilterCount =
+    (showAvailableOnly ? 1 : 0) +
+    (showAcOnly ? 1 : 0) +
+    (filterClass !== "ALL" ? 1 : 0) +
+    (filterTimeWindow !== "ALL" ? 1 : 0) +
+    (filterTrainType !== "ALL" ? 1 : 0);
 
   // Handle Search Swap
   const handleSwapStations = () => {
@@ -886,9 +918,41 @@ function AllTrainsContent() {
             4. MAIN 2-COLUMN LAYOUT: SIDEBAR FILTERS + TRAIN RESULTS
             ===================================================================== */}
         <div className="alltrains-main-layout">
+          <div
+            className={`alltrains-filter-backdrop ${isMobileFilterOpen ? "is-open" : ""}`}
+            onClick={() => setIsMobileFilterOpen(false)}
+            aria-hidden={!isMobileFilterOpen}
+          />
 
-          {/* 4A. LEFT SIDEBAR FILTERS */}
-          <aside className="alltrains-sidebar" aria-label="Filters">
+          {/* 4A. LEFT SIDEBAR FILTERS (OFF-CANVAS DRAWER BELOW 1100PX) */}
+          <aside
+            id="alltrains-filter-drawer"
+            className={`alltrains-sidebar ${isMobileFilterOpen ? "is-open" : ""}`}
+            aria-label="Filters"
+          >
+            <div className="alltrains-mobile-drawer-header">
+              <div className="alltrains-mobile-drawer-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg>
+                <span>Train Filters</span>
+                {activeFilterCount > 0 && (
+                  <span className="alltrains-drawer-count-pill">{activeFilterCount}</span>
+                )}
+              </div>
+              <button
+                type="button"
+                className="alltrains-mobile-drawer-close"
+                onClick={() => setIsMobileFilterOpen(false)}
+                aria-label="Close filters drawer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
             <div className="alltrains-filter-card">
               <div className="alltrains-filter-card-header">
                 <h3 className="alltrains-filter-title">Filter By</h3>
@@ -976,11 +1040,21 @@ function AllTrainsContent() {
                 </div>
               </div>
             </div>
+
+            <div className="alltrains-mobile-drawer-footer">
+              <button
+                type="button"
+                className="alltrains-mobile-drawer-apply"
+                onClick={() => setIsMobileFilterOpen(false)}
+              >
+                Show {filteredTrains.length} {filteredTrains.length === 1 ? "Train" : "Trains"}
+              </button>
+            </div>
           </aside>
 
           {/* 4B. RIGHT TRAIN RESULTS LIST */}
           <section className="alltrains-results-column" aria-label="Train Search Results">
-            {/* Results Header: Route Summary & Sorting Controls */}
+            {/* Results Header: Route Summary & Filter / Sorting Controls */}
             <div className="alltrains-results-header">
               <div className="alltrains-route-title-wrap">
                 <h1 className="alltrains-route-heading">
@@ -991,19 +1065,37 @@ function AllTrainsContent() {
                 </p>
               </div>
 
-              <div className="alltrains-sort-wrap">
-                <span className="alltrains-sort-label">Sort by:</span>
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as any)}
-                  className="alltrains-sort-select"
-                  aria-label="Sort trains list"
+              <div className="alltrains-controls-row">
+                <button
+                  type="button"
+                  className="alltrains-filter-trigger-btn"
+                  onClick={() => setIsMobileFilterOpen(true)}
+                  aria-expanded={isMobileFilterOpen}
+                  aria-controls="alltrains-filter-drawer"
                 >
-                  <option value="recommended">Popularity (Recommended)</option>
-                  <option value="fastest">Fastest Journey</option>
-                  <option value="cheapest">Lowest Fare</option>
-                  <option value="earliest">Earliest Departure</option>
-                </select>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                  </svg>
+                  <span>Filters</span>
+                  {activeFilterCount > 0 && (
+                    <span className="alltrains-filter-badge">{activeFilterCount}</span>
+                  )}
+                </button>
+
+                <div className="alltrains-sort-wrap">
+                  <span className="alltrains-sort-label">Sort by:</span>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as any)}
+                    className="alltrains-sort-select"
+                    aria-label="Sort trains list"
+                  >
+                    <option value="recommended">Popularity (Recommended)</option>
+                    <option value="fastest">Fastest Journey</option>
+                    <option value="cheapest">Lowest Fare</option>
+                    <option value="earliest">Earliest Departure</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -1115,46 +1207,88 @@ function AllTrainsContent() {
                         </div>
                       </div>
 
-                      {/* Coach Classes Availability Row (Clicking any opens next 5 dates panel) */}
-                      <div className="alltrains-classes-row">
-                        {train.classes.map((cls) => {
-                          const isSelected = activeClassCode === cls.classCode;
-                          const isAvailable = cls.status === "AVAILABLE";
-                          const isWL = cls.status === "WL";
+                      {/* Coach Classes Availability Row (1-Line Swiper Carousel) */}
+                      <div className="alltrains-classes-swiper-wrap">
+                        <Swiper
+                          modules={[FreeMode]}
+                          freeMode={{
+                            enabled: true,
+                            sticky: true,
+                            momentum: true,
+                          }}
+                          slidesPerView={Math.min(train.classes.length, 1.85)}
+                          spaceBetween={6}
+                          grabCursor={true}
+                          simulateTouch={true}
+                          watchOverflow={true}
+                          breakpoints={{
+                            451: {
+                              slidesPerView: Math.min(train.classes.length, 2.3),
+                              spaceBetween: 7,
+                            },
+                            576: {
+                              slidesPerView: Math.min(train.classes.length, 2.6),
+                              spaceBetween: 8,
+                            },
+                            679: {
+                              slidesPerView: Math.min(train.classes.length, 3.2),
+                              spaceBetween: 9,
+                            },
+                            877: {
+                              slidesPerView: Math.min(train.classes.length, 3.6),
+                              spaceBetween: 10,
+                            },
+                            1100: {
+                              slidesPerView: Math.min(train.classes.length, 5),
+                              spaceBetween: 10,
+                            },
+                            1300: {
+                              slidesPerView: Math.min(train.classes.length, 5),
+                              spaceBetween: 10,
+                            },
+                          }}
+                          className="alltrains-classes-swiper"
+                        >
+                          {train.classes.map((cls) => {
+                            const isSelected = activeClassCode === cls.classCode;
+                            const isAvailable = cls.status === "AVAILABLE";
+                            const isWL = cls.status === "WL";
 
-                          return (
-                            <button
-                              key={cls.classCode}
-                              type="button"
-                              className={`alltrains-class-tile ${isSelected ? "is-selected" : ""} ${isAvailable ? "status-avail" : isWL ? "status-wl" : "status-regret"}`}
-                              onClick={() => handleSelectCoach(train.id, cls.classCode)}
-                              aria-expanded={isSelected}
-                            >
-                              <div className="alltrains-tile-top">
-                                <strong className="alltrains-class-name">{cls.classCode}</strong>
-                                <span className="alltrains-class-price">₹{cls.fare}</span>
-                              </div>
+                            return (
+                              <SwiperSlide key={cls.classCode} className="alltrains-class-slide">
+                                <button
+                                  type="button"
+                                  className={`alltrains-class-tile ${isSelected ? "is-selected" : ""} ${isAvailable ? "status-avail" : isWL ? "status-wl" : "status-regret"}`}
+                                  onClick={() => handleSelectCoach(train.id, cls.classCode)}
+                                  aria-expanded={isSelected}
+                                >
+                                  <div className="alltrains-tile-top">
+                                    <strong className="alltrains-class-name">{cls.classCode}</strong>
+                                    <span className="alltrains-class-price">₹{cls.fare}</span>
+                                  </div>
 
-                              <div className="alltrains-tile-status">
-                                <span className="status-label">{cls.statusText}</span>
-                                {cls.confirmationProbability && cls.confirmationProbability < 100 && (
-                                  <span className="cnf-chance-tag">
-                                    {cls.confirmationProbability}% Chance
-                                  </span>
-                                )}
-                              </div>
+                                  <div className="alltrains-tile-status">
+                                    <span className="status-label">{cls.statusText}</span>
+                                    {cls.confirmationProbability && cls.confirmationProbability < 100 && (
+                                      <span className="cnf-chance-tag">
+                                        {cls.confirmationProbability}% Chance
+                                      </span>
+                                    )}
+                                  </div>
 
-                              <div className="alltrains-tile-bottom">
-                                <span className="tile-update-time">{cls.lastUpdated}</span>
-                                {cls.isConfirmed2xRefund && (
-                                  <span className="confirmed-guarantee-tag" title="Confirmed or 2X Refund Guaranteed">
-                                    2X Refund
-                                  </span>
-                                )}
-                              </div>
-                            </button>
-                          );
-                        })}
+                                  <div className="alltrains-tile-bottom">
+                                    <span className="tile-update-time">{cls.lastUpdated}</span>
+                                    {cls.isConfirmed2xRefund && (
+                                      <span className="confirmed-guarantee-tag" title="Confirmed or 2X Refund Guaranteed">
+                                        2X Refund
+                                      </span>
+                                    )}
+                                  </div>
+                                </button>
+                              </SwiperSlide>
+                            );
+                          })}
+                        </Swiper>
                       </div>
 
                       {/* =========================================================================
