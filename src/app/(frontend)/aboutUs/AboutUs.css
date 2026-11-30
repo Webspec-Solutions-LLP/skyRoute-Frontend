@@ -23,6 +23,11 @@
   gap: 36px;
 }
 
+.sky-about-container .sky-team-container {
+  max-width: 100%;
+  padding: 0;
+}
+
 /* ==========================================================================
    1. Hero Banner
    ========================================================================== */
@@ -291,6 +296,10 @@
   box-shadow: 0 4px 16px rgba(9, 35, 71, 0.04);
 }
 
+.about-timeline-header {
+  margin-bottom: 16px;
+}
+
 .about-timeline-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -477,46 +486,838 @@
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 1024px) {
-  .about-hero-stats {
-    grid-template-columns: repeat(3, 1fr);
+@media (max-width: 1299px) {
+  .sky-about-container {
+    max-width: 1024px;
+    gap: 30px;
   }
+
+  .about-hero-card {
+    padding: 40px 36px;
+    gap: 24px;
+  }
+
+  .about-hero-title {
+    font-size: 30px;
+  }
+
+  .about-mission-card {
+    padding: 28px 30px;
+  }
+
   .about-features-grid {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
+
+  .about-feature-box {
+    padding: 22px 20px;
+  }
+
+  .about-timeline-card {
+    padding: 30px 32px;
+  }
+
   .about-values-grid {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
   }
-  .about-timeline-grid {
-    grid-template-columns: 1fr;
+
+  .about-cta-card {
+    padding: 32px 36px;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1099px) {
   .sky-about-page {
-    padding: 76px 12px 48px;
+    padding: 80px 0 52px;
   }
+
+  .sky-about-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+    gap: 26px;
+  }
+
+  .sky-about-container .sky-team-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+
   .about-hero-card {
-    padding: 32px 24px;
+    padding: 34px 28px;
+    gap: 22px;
   }
+
   .about-hero-title {
-    font-size: 26px;
+    font-size: 28px;
   }
+
   .about-hero-stats {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
+
+  .about-mission-grid {
+    gap: 18px;
+  }
+
+  .about-mission-card {
+    padding: 24px 26px;
+  }
+
+  .about-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .about-timeline-grid {
+    gap: 20px;
+  }
+
+  .about-values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .about-cta-card {
+    padding: 28px 30px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 876px) {
+  .sky-about-page {
+    padding: 72px 0 42px;
+  }
+
+  .sky-about-container {
+    padding: 0 30px;
+    gap: 22px;
+  }
+
+  .about-hero-card {
+    padding: 28px 24px;
+    gap: 18px;
+  }
+
+  .about-hero-badge {
+    padding: 4px 11px;
+    font-size: 11px;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .about-hero-title {
+    font-size: 25px;
+    margin-bottom: 10px;
+  }
+
+  .about-hero-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .about-hero-stats {
+    padding-top: 14px;
+    gap: 10px;
+  }
+
+  .about-stat-box {
+    padding: 13px 10px;
+  }
+
+  .about-stat-number {
+    font-size: 20px;
+  }
+
+  .about-stat-label {
+    font-size: 11px;
+  }
+
   .about-mission-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
+
+  .about-mission-card {
+    padding: 22px 24px;
+  }
+
+  .about-card-icon-pill {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 14px;
+  }
+
+  .about-card-icon-pill svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .about-mission-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .about-mission-card p {
+    font-size: 13px;
+    line-height: 1.58;
+  }
+
+  .about-section {
+    gap: 18px;
+  }
+
+  .about-section-tag {
+    font-size: 10.5px;
+    padding: 3.5px 10px;
+    margin-bottom: 8px;
+  }
+
+  .about-section-title {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .about-section-sub {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
   .about-features-grid {
-    grid-template-columns: 1fr;
+    gap: 14px;
   }
+
+  .about-feature-box {
+    padding: 20px 18px;
+    gap: 9px;
+  }
+
+  .about-feature-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .about-feature-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .about-feature-title {
+    font-size: 15px;
+  }
+
+  .about-feature-desc {
+    font-size: 12px;
+    line-height: 1.52;
+  }
+
+  .about-timeline-card {
+    padding: 24px;
+  }
+
+  .about-timeline-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .about-timeline-item {
+    gap: 7px;
+    padding-left: 16px;
+  }
+
+  .about-timeline-year {
+    font-size: 12px;
+  }
+
+  .about-timeline-title {
+    font-size: 15px;
+  }
+
+  .about-timeline-text {
+    font-size: 12px;
+    line-height: 1.52;
+  }
+
   .about-values-grid {
-    grid-template-columns: 1fr;
+    gap: 14px;
   }
+
+  .about-value-card {
+    padding: 18px 16px;
+  }
+
+  .about-value-icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 10px;
+  }
+
+  .about-value-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .about-value-title {
+    font-size: 14px;
+  }
+
+  .about-value-desc {
+    font-size: 12px;
+  }
+
   .about-cta-card {
-    padding: 28px 24px;
+    padding: 24px;
     flex-direction: column;
     align-items: flex-start;
+    gap: 18px;
+  }
+
+  .about-cta-text h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .about-cta-text p {
+    font-size: 13px;
+  }
+
+  .about-cta-buttons {
+    gap: 10px;
+  }
+
+  .about-cta-btn-primary,
+  .about-cta-btn-secondary {
+    padding: 10px 18px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 678px) {
+  .sky-about-page {
+    padding: 66px 0 34px;
+  }
+
+  .sky-about-container {
+    padding: 0 15px;
+    gap: 18px;
+  }
+
+  .about-hero-card {
+    padding: 22px 18px;
+    gap: 16px;
+  }
+
+  .about-hero-title {
+    font-size: 22px;
+  }
+
+  .about-hero-desc {
+    font-size: 12.5px;
+  }
+
+  .about-hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .about-stat-box:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .about-mission-card {
+    padding: 18px 16px;
+  }
+
+  .about-features-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .about-timeline-card {
+    padding: 18px 16px;
+  }
+
+  .about-values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .about-cta-card {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 575px) {
+  .sky-about-page {
+    padding: 60px 0 26px;
+  }
+
+  .sky-about-container {
+    gap: 14px;
+  }
+
+  .about-hero-card {
+    padding: 18px 14px;
+    gap: 13px;
+  }
+
+  .about-hero-badge {
+    font-size: 10px;
+    padding: 3.5px 9px;
+    margin-bottom: 9px;
+  }
+
+  .about-hero-badge svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .about-hero-title {
+    font-size: 19.5px;
+    margin-bottom: 7px;
+  }
+
+  .about-hero-desc {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .about-hero-stats {
+    padding-top: 12px;
+    gap: 8px;
+  }
+
+  .about-stat-box {
+    padding: 10px 8px;
+  }
+
+  .about-stat-number {
+    font-size: 17px;
+    margin-bottom: 2px;
+  }
+
+  .about-stat-label {
+    font-size: 10.5px;
+  }
+
+  .about-mission-grid {
+    gap: 11px;
+  }
+
+  .about-mission-card {
+    padding: 15px 14px;
+  }
+
+  .about-card-icon-pill {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 10px;
+  }
+
+  .about-card-icon-pill svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .about-mission-card h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .about-mission-card p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .about-section {
+    gap: 12px;
+  }
+
+  .about-section-tag {
+    font-size: 10px;
+    padding: 3px 9px;
+    margin-bottom: 7px;
+  }
+
+  .about-section-title {
+    font-size: 18.5px;
+    margin-bottom: 5px;
+  }
+
+  .about-section-sub {
+    font-size: 11.5px;
+    line-height: 1.48;
+  }
+
+  .about-features-grid {
+    gap: 10px;
+  }
+
+  .about-feature-box {
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .about-feature-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .about-feature-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .about-feature-title {
+    font-size: 14px;
+  }
+
+  .about-feature-desc {
+    font-size: 11.5px;
+    line-height: 1.46;
+  }
+
+  .about-timeline-card {
+    padding: 15px 14px;
+  }
+
+  .about-timeline-header {
+    margin-bottom: 12px;
+  }
+
+  .about-timeline-grid {
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .about-timeline-item {
+    gap: 5px;
+    padding-left: 12px;
+    border-left-width: 2.5px;
+  }
+
+  .about-timeline-year {
+    font-size: 11px;
+  }
+
+  .about-timeline-title {
+    font-size: 14px;
+  }
+
+  .about-timeline-text {
+    font-size: 11.5px;
+    line-height: 1.46;
+  }
+
+  .about-values-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .about-value-card {
+    padding: 14px;
+  }
+
+  .about-value-icon {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 8px;
+  }
+
+  .about-value-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .about-value-title {
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+
+  .about-value-desc {
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+
+  .about-cta-card {
+    padding: 18px 14px;
+    gap: 14px;
+  }
+
+  .about-cta-text h3 {
+    font-size: 17.5px;
+    margin-bottom: 5px;
+  }
+
+  .about-cta-text p {
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  .about-cta-buttons {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .about-cta-btn-primary,
+  .about-cta-btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 450px) {
+  .sky-about-page {
+    padding: 56px 0 20px;
+  }
+
+  .sky-about-container {
+    padding: 0 10px;
+    gap: 10px;
+  }
+
+  .about-hero-card {
+    padding: 15px 12px;
+    gap: 10px;
+  }
+
+  .about-hero-badge {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    padding: 3px 8px;
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+
+  .about-hero-badge svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .about-hero-title {
+    font-size: 17.5px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    margin-bottom: 5px;
+  }
+
+  .about-hero-desc {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.44;
+  }
+
+  .about-hero-stats {
+    padding-top: 10px;
+    gap: 6px;
+  }
+
+  .about-stat-box {
+    padding: 8px 6px;
+  }
+
+  .about-stat-number {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 1px;
+  }
+
+  .about-stat-label {
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .about-mission-grid {
+    gap: 8px;
+  }
+
+  .about-mission-card {
+    padding: 12px;
+  }
+
+  .about-card-icon-pill {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 8px;
+  }
+
+  .about-card-icon-pill svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .about-mission-card h3 {
+    font-size: 14.5px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .about-mission-card p {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.44;
+  }
+
+  .about-section {
+    gap: 9px;
+  }
+
+  .about-section-tag {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    padding: 2.5px 8px;
+    margin-bottom: 5px;
+  }
+
+  .about-section-title {
+    font-size: 16.5px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    margin-bottom: 3px;
+  }
+
+  .about-section-sub {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.42;
+  }
+
+  .about-features-grid {
+    gap: 8px;
+  }
+
+  .about-feature-box {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .about-feature-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .about-feature-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .about-feature-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .about-feature-desc {
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.42;
+  }
+
+  .about-timeline-card {
+    padding: 12px;
+  }
+
+  .about-timeline-header {
+    margin-bottom: 8px;
+  }
+
+  .about-timeline-grid {
+    gap: 9px;
+    margin-top: 8px;
+  }
+
+  .about-timeline-item {
+    gap: 3px;
+    padding-left: 10px;
+    border-left-width: 2px;
+  }
+
+  .about-timeline-year {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  .about-timeline-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .about-timeline-text {
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.42;
+  }
+
+  .about-values-grid {
+    gap: 8px;
+  }
+
+  .about-value-card {
+    padding: 12px;
+  }
+
+  .about-value-icon {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 6px;
+  }
+
+  .about-value-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .about-value-title {
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+
+  .about-value-desc {
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .about-cta-card {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+
+  .about-cta-text h3 {
+    font-size: 15.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .about-cta-text p {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.42;
+  }
+
+  .about-cta-buttons {
+    gap: 6px;
+  }
+
+  .about-cta-btn-primary,
+  .about-cta-btn-secondary {
+    padding: 8.5px 12px;
+    font-size: 11.5px;
+    font-weight: 500;
+    gap: 6px;
+  }
+
+  .about-cta-btn-primary svg,
+  .about-cta-btn-secondary svg {
+    width: 13px;
+    height: 13px;
   }
 }

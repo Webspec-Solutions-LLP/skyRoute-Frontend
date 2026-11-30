@@ -29,6 +29,7 @@
   align-items: flex-start;
   gap: 6px;
   margin-bottom: 18px;
+  width: 100%;
 }
 
 .bus-info-heading {
@@ -53,6 +54,10 @@
   color: #64748b;
   margin: 0;
   line-height: 1.5;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ==========================================================================
@@ -291,7 +296,7 @@
 
 .bus-lasthour-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 8px;
   padding-top: 14px;
@@ -302,6 +307,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .bus-stat-number {
@@ -614,19 +620,49 @@
    Responsive Breakpoints
    ========================================================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1299px) {
+  .skyroute-bus-info-container {
+    max-width: 1024px;
+    gap: 32px;
+  }
+
+  .bus-steps-grid {
+    gap: 14px;
+  }
+
+  .bus-lasthour-card {
+    padding: 22px;
+    gap: 24px;
+  }
+
+  .bus-tips-wrapper {
+    gap: 18px;
+  }
+
+  .bus-advantages-grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .skyroute-bus-info-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+  }
+
   .bus-steps-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .bus-lasthour-card {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 22px;
   }
 
   .bus-tips-wrapper {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 18px;
   }
 
   .bus-advantages-grid {
@@ -634,37 +670,579 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 876px) {
   .skyroute-bus-info-section {
-    padding: 24px 0 16px;
+    padding: 22px 0 16px;
   }
 
   .skyroute-bus-info-container {
-    gap: 32px;
+    padding: 0 30px;
+    gap: 26px;
+  }
+
+  .bus-info-header {
+    gap: 4px;
+    margin-bottom: 14px;
   }
 
   .bus-info-heading {
-    font-size: 23px;
+    font-size: 22px;
   }
 
-  .bus-steps-grid {
-    grid-template-columns: 1fr;
+  .bus-info-subtitle {
+    font-size: 13px;
+  }
+
+  .bus-step-card {
+    padding: 16px 14px;
+    gap: 10px;
+  }
+
+  .bus-step-badge {
+    font-size: 12px;
+    padding: 2.5px 8px;
+  }
+
+  .bus-step-icon-wrap {
+    width: 32px;
+    height: 32px;
+  }
+
+  .bus-step-title {
+    font-size: 15px;
+  }
+
+  .bus-step-desc {
+    font-size: 13px;
   }
 
   .bus-steps-showcase-row {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .bus-feature-card {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .bus-feature-media {
+    width: 118px;
+    height: 94px;
+  }
+
+  .bus-lasthour-card {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .bus-lasthour-image-wrap {
+    height: 200px;
+  }
+
+  .bus-tips-visual-card {
+    padding: 18px 16px;
+  }
+
+  .bus-tips-visual-media {
+    height: 205px;
   }
 
   .bus-tips-grid {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .bus-advantages-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .bus-advantage-card {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .bus-advantage-media,
+  .bus-advantage-rtc-showcase {
+    height: 150px;
+  }
+}
+
+@media (max-width: 678px) {
+  .skyroute-bus-info-container {
+    padding: 0 15px;
+    gap: 22px;
+  }
+
+  .bus-info-heading {
+    font-size: 19.5px;
+  }
+
+  .bus-info-subtitle {
+    font-size: 12.5px;
+  }
+
+  .bus-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+
+  .bus-feature-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .bus-feature-media {
+    width: 102px;
+    height: 82px;
+  }
+
+  .bus-lasthour-card {
+    padding: 16px;
   }
 
   .bus-lasthour-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
+    padding-top: 11px;
+  }
+
+  .bus-lasthour-image-wrap {
+    height: 180px;
+  }
+
+  .bus-overview-intro {
+    padding: 15px 16px;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 575px) {
+  .skyroute-bus-info-section {
+    padding: 16px 0 12px;
+  }
+
+  .skyroute-bus-info-container {
+    gap: 18px;
+  }
+
+  .bus-info-header {
+    gap: 3px;
+    margin-bottom: 11px;
+  }
+
+  .bus-info-heading {
+    font-size: 17.5px;
+  }
+
+  .bus-info-subtitle {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .bus-steps-grid {
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+
+  .bus-step-card {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .bus-step-badge {
+    font-size: 11px;
+    padding: 2px 7px;
+  }
+
+  .bus-step-icon-wrap {
+    width: 29px;
+    height: 29px;
+  }
+
+  .bus-step-icon-wrap svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .bus-step-title {
+    font-size: 14px;
+  }
+
+  .bus-step-desc {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .bus-steps-showcase-row {
+    gap: 10px;
+  }
+
+  .bus-feature-card {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .bus-feature-media {
+    width: 86px;
+    height: 72px;
+  }
+
+  .bus-feature-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .bus-feature-title {
+    font-size: 14px;
+  }
+
+  .bus-feature-desc {
+    font-size: 12px;
+  }
+
+  .bus-lasthour-card {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .bus-lasthour-content {
+    gap: 10px;
+  }
+
+  .bus-lasthour-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  .bus-lasthour-text {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .bus-lasthour-pill {
+    padding: 4.5px 9px;
+    font-size: 11.5px;
+  }
+
+  .bus-lasthour-stats {
+    gap: 6px;
+    padding-top: 10px;
+  }
+
+  .bus-stat-number {
+    font-size: 14px;
+  }
+
+  .bus-stat-label {
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+
+  .bus-lasthour-visual {
+    padding: 11px;
+  }
+
+  .bus-lasthour-image-wrap {
+    height: 160px;
+  }
+
+  .bus-lasthour-visual-tag {
+    font-size: 11.5px;
+    padding: 5px 10px;
+  }
+
+  .bus-tips-wrapper {
+    gap: 12px;
+  }
+
+  .bus-tips-visual-card {
+    padding: 14px 12px;
+  }
+
+  .bus-tips-visual-media {
+    height: 165px;
+  }
+
+  .bus-tips-visual-title {
+    font-size: 14.5px;
+  }
+
+  .bus-tips-visual-desc {
+    font-size: 12px;
+  }
+
+  .bus-tip-card {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .bus-tip-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .bus-tip-title {
+    font-size: 13px;
+  }
+
+  .bus-tip-desc {
+    font-size: 12px;
+  }
+
+  .bus-overview-intro {
+    padding: 13px 14px;
+    margin-bottom: 13px;
+  }
+
+  .bus-overview-intro-text {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .bus-advantages-grid {
+    gap: 11px;
+  }
+
+  .bus-advantage-card {
+    padding: 14px;
+    gap: 11px;
+  }
+
+  .bus-advantage-media,
+  .bus-advantage-rtc-showcase {
+    height: 140px;
+  }
+
+  .bus-advantage-title {
+    font-size: 15px;
+  }
+
+  .bus-advantage-desc {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 450px) {
+  .skyroute-bus-info-section {
+    padding: 12px 0 10px;
+  }
+
+  .skyroute-bus-info-container {
+    padding: 0 10px;
+    gap: 14px;
+  }
+
+  .bus-info-header {
+    gap: 2px;
+    margin-bottom: 9px;
+  }
+
+  .bus-info-heading {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .bus-info-highlight {
+    font-weight: 500;
+  }
+
+  .bus-info-subtitle {
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .bus-steps-grid {
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+
+  .bus-step-card {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .bus-step-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 6px;
+  }
+
+  .bus-step-icon-wrap {
+    width: 26px;
+    height: 26px;
+  }
+
+  .bus-step-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .bus-step-desc {
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .bus-feature-card {
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .bus-feature-media {
+    width: 74px;
+    height: 64px;
+  }
+
+  .bus-feature-tag {
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .bus-feature-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .bus-feature-desc {
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .bus-lasthour-card {
+    padding: 11px;
+    gap: 11px;
+  }
+
+  .bus-lasthour-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2.5px 7px;
+  }
+
+  .bus-lasthour-text {
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  .bus-lasthour-pill {
+    padding: 4px 8px;
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .bus-lasthour-stats {
+    gap: 4px;
+    margin-top: 4px;
+    padding-top: 8px;
+  }
+
+  .bus-stat-number {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .bus-stat-label {
+    font-size: 9.5px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .bus-lasthour-visual {
+    padding: 9px;
+  }
+
+  .bus-lasthour-image-wrap {
+    height: 140px;
+  }
+
+  .bus-lasthour-visual-tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4.5px 8px;
+  }
+
+  .bus-tips-visual-card {
+    padding: 11px;
+  }
+
+  .bus-tips-visual-media {
+    height: 145px;
+  }
+
+  .bus-tips-visual-title {
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .bus-tips-visual-desc {
+    font-size: 11.5px;
+  }
+
+  .bus-tip-card {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .bus-tip-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .bus-tip-title {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .bus-tip-desc {
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .bus-overview-intro {
+    padding: 10px 11px;
+    margin-bottom: 11px;
+  }
+
+  .bus-overview-intro-text {
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .bus-advantage-card {
+    padding: 11px;
+    gap: 9px;
+  }
+
+  .bus-advantage-media,
+  .bus-advantage-rtc-showcase {
+    height: 125px;
+    padding: 10px;
+  }
+
+  .bus-rtc-pill {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 6px;
+  }
+
+  .bus-advantage-tag {
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .bus-advantage-title {
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .bus-advantage-desc {
+    font-size: 11.5px;
+    font-weight: 400;
   }
 }

@@ -26,6 +26,7 @@ function TripDetailsContent() {
 
   // Track copied state for feedback
   const [copiedPnr, setCopiedPnr] = useState<boolean>(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
 
   const copyToClipboard = (text: string) => {
     if (navigator.clipboard) {
@@ -35,12 +36,40 @@ function TripDetailsContent() {
     }
   };
 
+  useEffect(() => {
+    if (!isMobileSidebarOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileSidebarOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMobileSidebarOpen]);
+
   // Sync if URL query changes
   useEffect(() => {
     if (qType === "train" || qType === "bus" || qType === "hotel" || qType === "flight") {
       setActiveType(qType);
     }
   }, [qType]);
+
+  const totalAmountDisplay =
+    activeType === "flight"
+      ? "₹35,431"
+      : activeType === "train"
+        ? "₹1,614"
+        : activeType === "bus"
+          ? "₹1,792"
+          : "₹8,400";
 
   return (
     <div className="td-page">
@@ -97,12 +126,68 @@ function TripDetailsContent() {
           })}
         </div>
 
+        {/* RESPONSIVE FARE & SUPPORT BAR (< 1100PX) */}
+        <div className="td-mobile-summary-bar">
+          <div className="td-mobile-summary-meta">
+            <span className="td-mobile-summary-label">Total Fare:</span>
+            <span className="td-mobile-summary-val">{totalAmountDisplay}</span>
+            <span className="td-mobile-summary-tag">UPI Paid</span>
+          </div>
+
+          <button
+            type="button"
+            className="td-summary-trigger-btn"
+            onClick={() => setIsMobileSidebarOpen(true)}
+            aria-expanded={isMobileSidebarOpen}
+            aria-controls="td-summary-drawer"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <line x1="8" y1="9" x2="16" y2="9" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="12" y2="17" />
+            </svg>
+            <span>Fare &amp; Help</span>
+          </button>
+        </div>
+
+        <div
+          className={`td-sidebar-backdrop ${isMobileSidebarOpen ? "is-open" : ""}`}
+          onClick={() => setIsMobileSidebarOpen(false)}
+          aria-hidden={!isMobileSidebarOpen}
+        />
+
         {/* TWO-COLUMN GRID LAYOUT (320px Sticky Sidebar + 1fr Main Content) */}
         <div className="td-layout-grid">
           {/* ================================================================
-             LEFT STICKY SIDEBAR (Screenshots 1, 2, 3 & 5)
+             LEFT STICKY SIDEBAR (OFF-CANVAS DRAWER BELOW 1100PX)
              ================================================================ */}
-          <aside className="td-sidebar">
+          <aside
+            id="td-summary-drawer"
+            className={`td-sidebar ${isMobileSidebarOpen ? "is-open" : ""}`}
+            aria-label="Fare Summary and Support"
+          >
+            <div className="td-drawer-header">
+              <div className="td-drawer-title-group">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <line x1="8" y1="9" x2="16" y2="9" />
+                  <line x1="8" y1="13" x2="14" y2="13" />
+                </svg>
+                <span>Fare Summary &amp; Support</span>
+              </div>
+              <button
+                type="button"
+                className="td-drawer-close-btn"
+                onClick={() => setIsMobileSidebarOpen(false)}
+                aria-label="Close summary drawer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
             {/* FARE SUMMARY CARD */}
             <div className="td-card">
               <h2 className="td-card-title">
@@ -276,12 +361,12 @@ function TripDetailsContent() {
               <>
                 <article className="td-journey-card">
                   <div className="td-journey-header">
-                    <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <div className="td-journey-head-main">
+                      <div className="td-journey-tag-row">
                         <span className="td-service-tag">Saver • Economy</span>
-                        <span style={{ fontSize: "12px", color: "#16a34a", fontWeight: 600 }}>Scheduled ✓</span>
+                        <span className="td-journey-status">Scheduled ✓</span>
                       </div>
-                      <h2 className="td-route-title" style={{ marginTop: "4px" }}>
+                      <h2 className="td-route-title">
                         Chennai (MAA) ➔ Agartala (IXA)
                       </h2>
                       <div className="td-meta-sub">
@@ -289,9 +374,9 @@ function TripDetailsContent() {
                       </div>
                     </div>
 
-                    <div style={{ textAlign: "right" }}>
-                      <strong style={{ fontSize: "14px", color: "#0f172a" }}>IndiGo • 6E 6662, 6E 994</strong>
-                      <div style={{ fontSize: "12px", color: "#64748b" }}>PNR: Z7H5HL</div>
+                    <div className="td-journey-operator">
+                      <strong className="td-operator-name">IndiGo • 6E 6662, 6E 994</strong>
+                      <div className="td-operator-sub">PNR: Z7H5HL</div>
                     </div>
                   </div>
 
@@ -378,7 +463,7 @@ function TripDetailsContent() {
                       </table>
                     </div>
 
-                    <div style={{ marginTop: "8px", fontSize: "12px", color: "#64748b" }}>
+                    <div className="td-aircraft-note">
                       ⚙️ Aircraft: Airbus A320-200 • Narrow-body • Standard seat pitch • In-seat USB power
                     </div>
                   </div>
@@ -426,15 +511,15 @@ function TripDetailsContent() {
 
                 {/* CONTACT DETAILS (Screenshots 2 & 3 - With CHANGED user phone/email!) */}
                 <div className="td-contact-card">
-                  <div>
-                    <h4 style={{ fontSize: "13px", fontWeight: 600, color: "#0f172a", margin: "0 0 4px" }}>
+                  <div className="td-contact-intro">
+                    <h4 className="td-contact-heading">
                       Contact Details
                     </h4>
-                    <p style={{ fontSize: "12px", color: "#64748b", margin: 0 }}>
+                    <p className="td-contact-sub">
                       Booking confirmation and live SMS updates delivered to:
                     </p>
                   </div>
-                  <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+                  <div className="td-contact-items-wrap">
                     <div className="td-contact-item">
                       <span>📞 Phone:</span>
                       <strong>+91 9749708386</strong>
@@ -455,14 +540,14 @@ function TripDetailsContent() {
               <>
                 <article className="td-journey-card">
                   <div className="td-journey-header">
-                    <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <div className="td-journey-head-main">
+                      <div className="td-journey-tag-row">
                         <span className="td-service-tag" style={{ background: "#ede9fe", color: "#6d28d9" }}>
                           CC - AC Chair Car | General
                         </span>
-                        <span style={{ fontSize: "12px", color: "#16a34a", fontWeight: 600 }}>Confirmed ✓</span>
+                        <span className="td-journey-status">Confirmed ✓</span>
                       </div>
-                      <h2 className="td-route-title" style={{ marginTop: "4px" }}>
+                      <h2 className="td-route-title">
                         20663 Mas Vande Bharat
                       </h2>
                       <div className="td-meta-sub">
@@ -470,9 +555,9 @@ function TripDetailsContent() {
                       </div>
                     </div>
 
-                    <div style={{ textAlign: "right" }}>
-                      <strong style={{ fontSize: "14px", color: "#0f172a" }}>Indian Railways IRCTC</strong>
-                      <div style={{ fontSize: "12px", color: "#64748b" }}>Live Status: On Time</div>
+                    <div className="td-journey-operator">
+                      <strong className="td-operator-name">Indian Railways IRCTC</strong>
+                      <div className="td-operator-sub">Live Status: On Time</div>
                     </div>
                   </div>
 
@@ -504,31 +589,30 @@ function TripDetailsContent() {
                   </div>
 
                   {/* PNR CARD (Screenshot 4) */}
-                  <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "6px", padding: "12px 14px", marginBottom: "14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div className="td-train-pnr-card">
                     <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                        <span style={{ fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>
+                      <div className="td-train-pnr-row">
+                        <span className="td-train-pnr-code">
                           PNR: 4447763827
                         </span>
                         <button
                           type="button"
                           onClick={() => copyToClipboard("4447763827")}
-                          style={{ background: "none", border: "none", cursor: "pointer", fontSize: "13px" }}
+                          className="td-pnr-copy-btn"
                           title="Copy PNR"
                         >
                           📋
                         </button>
                       </div>
-                      <div style={{ fontSize: "12px", color: "#16a34a", fontWeight: 500, marginTop: "2px" }}>
+                      <div className="td-train-pnr-sub">
                         Chart prepared (Synced live with IRCTC Gateway)
                       </div>
                     </div>
 
                     <button
                       type="button"
-                      className="td-btn-blue-outline"
+                      className="td-btn-blue-outline td-compact-action-btn"
                       onClick={() => alert("Refreshed live PNR status from Indian Railways!")}
-                      style={{ fontSize: "12px", padding: "6px 12px" }}
                     >
                       🔄 Refresh Status
                     </button>
@@ -566,42 +650,40 @@ function TripDetailsContent() {
                   </div>
 
                   {/* BUTTONS (Screenshot 4) */}
-                  <div style={{ display: "flex", gap: "10px", marginTop: "14px" }}>
+                  <div className="td-dual-actions-row">
                     <button
                       type="button"
-                      className="td-btn-blue"
+                      className="td-btn-blue td-dual-btn"
                       onClick={() => alert("Downloading official IRCTC E-Ticket PDF...")}
-                      style={{ flex: 1, justifyContent: "center" }}
                     >
                       📥 Download E-Ticket
                     </button>
                     <button
                       type="button"
-                      className="td-btn-blue-outline"
+                      className="td-btn-blue-outline td-dual-btn"
                       onClick={() => alert("Displaying Indian Railways verification QR Code for TTE checking.")}
-                      style={{ flex: 1, justifyContent: "center" }}
                     >
                       📱 Show QR Code
                     </button>
                   </div>
 
                   {/* DISCLAIMER (Screenshot 5) */}
-                  <div className="td-note-box" style={{ marginTop: "14px" }}>
+                  <div className="td-note-box">
                     <strong>Please note:</strong> Train timings and platform numbers are subject to operational changes without prior notice. Carrying an original Government Photo ID (Aadhaar / Voter ID / Passport) is mandatory during the journey.
                   </div>
                 </article>
 
                 {/* CONTACT DETAILS */}
                 <div className="td-contact-card">
-                  <div>
-                    <h4 style={{ fontSize: "13px", fontWeight: 600, color: "#0f172a", margin: "0 0 4px" }}>
+                  <div className="td-contact-intro">
+                    <h4 className="td-contact-heading">
                       Registered Contact
                     </h4>
-                    <p style={{ fontSize: "12px", color: "#64748b", margin: 0 }}>
+                    <p className="td-contact-sub">
                       PNR updates &amp; chart preparation alerts sent to:
                     </p>
                   </div>
-                  <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+                  <div className="td-contact-items-wrap">
                     <div className="td-contact-item">
                       <span>📞 Mobile:</span>
                       <strong>+91 9749708386</strong>
@@ -622,14 +704,14 @@ function TripDetailsContent() {
               <>
                 <article className="td-journey-card">
                   <div className="td-journey-header">
-                    <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <div className="td-journey-head-main">
+                      <div className="td-journey-tag-row">
                         <span className="td-service-tag" style={{ background: "#dcfce7", color: "#15803d" }}>
                           Volvo AC Sleeper (2+1)
                         </span>
-                        <span style={{ fontSize: "12px", color: "#16a34a", fontWeight: 600 }}>Confirmed ✓</span>
+                        <span className="td-journey-status">Confirmed ✓</span>
                       </div>
-                      <h2 className="td-route-title" style={{ marginTop: "4px" }}>
+                      <h2 className="td-route-title">
                         Kolkata (Babughat) ➔ Puri (Near Stand)
                       </h2>
                       <div className="td-meta-sub">
@@ -637,9 +719,9 @@ function TripDetailsContent() {
                       </div>
                     </div>
 
-                    <div style={{ textAlign: "right" }}>
-                      <strong style={{ fontSize: "14px", color: "#0f172a" }}>Dolphin Express</strong>
-                      <div style={{ fontSize: "12px", color: "#64748b" }}>Bus No: WB-02-AK-9142</div>
+                    <div className="td-journey-operator">
+                      <strong className="td-operator-name">Dolphin Express</strong>
+                      <div className="td-operator-sub">Bus No: WB-02-AK-9142</div>
                     </div>
                   </div>
 
@@ -701,16 +783,15 @@ function TripDetailsContent() {
                   </div>
 
                   {/* BOARDING DETAILS & DRIVER CONTACT */}
-                  <div style={{ marginTop: "14px", background: "#f8fafc", padding: "12px", borderRadius: "6px", border: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "10px" }}>
+                  <div className="td-bus-driver-card">
                     <div>
-                      <div style={{ fontSize: "11px", color: "#64748b" }}>Bus Driver &amp; Conductor:</div>
-                      <strong style={{ fontSize: "13px", color: "#0f172a" }}>Ramesh Kumar (+91 98301-22941)</strong>
+                      <div className="td-bus-driver-label">Bus Driver &amp; Conductor:</div>
+                      <strong className="td-bus-driver-name">Ramesh Kumar (+91 98301-22941)</strong>
                     </div>
                     <button
                       type="button"
-                      className="td-btn-blue"
+                      className="td-btn-blue td-compact-action-btn"
                       onClick={() => alert("Opening SkyRoute live GPS bus tracking map...")}
-                      style={{ fontSize: "12px", padding: "6px 12px" }}
                     >
                       📍 Live GPS Bus Tracking
                     </button>
@@ -718,15 +799,15 @@ function TripDetailsContent() {
                 </article>
 
                 <div className="td-contact-card">
-                  <div>
-                    <h4 style={{ fontSize: "13px", fontWeight: 600, color: "#0f172a", margin: "0 0 4px" }}>
+                  <div className="td-contact-intro">
+                    <h4 className="td-contact-heading">
                       Registered Contact
                     </h4>
-                    <p style={{ fontSize: "12px", color: "#64748b", margin: 0 }}>
+                    <p className="td-contact-sub">
                       M-Ticket SMS &amp; GPS pickup link delivered to:
                     </p>
                   </div>
-                  <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+                  <div className="td-contact-items-wrap">
                     <div className="td-contact-item">
                       <span>📞 Mobile:</span>
                       <strong>+91 9749708386</strong>
@@ -747,14 +828,14 @@ function TripDetailsContent() {
               <>
                 <article className="td-journey-card">
                   <div className="td-journey-header">
-                    <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <div className="td-journey-head-main">
+                      <div className="td-journey-tag-row">
                         <span className="td-service-tag" style={{ background: "#fef3c7", color: "#b45309" }}>
                           ⭐⭐⭐⭐⭐ 5-Star Luxury
                         </span>
-                        <span style={{ fontSize: "12px", color: "#16a34a", fontWeight: 600 }}>Booking Confirmed ✓</span>
+                        <span className="td-journey-status">Booking Confirmed ✓</span>
                       </div>
-                      <h2 className="td-route-title" style={{ marginTop: "4px" }}>
+                      <h2 className="td-route-title">
                         The Grand Palace Beach Resort &amp; Spa
                       </h2>
                       <div className="td-meta-sub">
@@ -762,9 +843,9 @@ function TripDetailsContent() {
                       </div>
                     </div>
 
-                    <div style={{ textAlign: "right" }}>
-                      <strong style={{ fontSize: "14px", color: "#0f172a" }}>Room 304</strong>
-                      <div style={{ fontSize: "12px", color: "#64748b" }}>Deluxe Ocean View</div>
+                    <div className="td-journey-operator">
+                      <strong className="td-operator-name">Room 304</strong>
+                      <div className="td-operator-sub">Deluxe Ocean View</div>
                     </div>
                   </div>
 
@@ -825,20 +906,18 @@ function TripDetailsContent() {
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", gap: "10px", marginTop: "14px" }}>
+                  <div className="td-dual-actions-row">
                     <button
                       type="button"
-                      className="td-btn-blue"
+                      className="td-btn-blue td-dual-btn"
                       onClick={() => alert("Downloading official Hotel Stay Voucher...")}
-                      style={{ flex: 1, justifyContent: "center" }}
                     >
                       📥 Download Hotel Voucher
                     </button>
                     <button
                       type="button"
-                      className="td-btn-blue-outline"
+                      className="td-btn-blue-outline td-dual-btn"
                       onClick={() => alert("Resort reception direct phone: +91 6752-224810")}
-                      style={{ flex: 1, justifyContent: "center" }}
                     >
                       📞 Call Front Desk
                     </button>
@@ -846,15 +925,15 @@ function TripDetailsContent() {
                 </article>
 
                 <div className="td-contact-card">
-                  <div>
-                    <h4 style={{ fontSize: "13px", fontWeight: 600, color: "#0f172a", margin: "0 0 4px" }}>
+                  <div className="td-contact-intro">
+                    <h4 className="td-contact-heading">
                       Registered Contact
                     </h4>
-                    <p style={{ fontSize: "12px", color: "#64748b", margin: 0 }}>
+                    <p className="td-contact-sub">
                       Check-in voucher &amp; digital room key delivered to:
                     </p>
                   </div>
-                  <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+                  <div className="td-contact-items-wrap">
                     <div className="td-contact-item">
                       <span>📞 Mobile:</span>
                       <strong>+91 9749708386</strong>

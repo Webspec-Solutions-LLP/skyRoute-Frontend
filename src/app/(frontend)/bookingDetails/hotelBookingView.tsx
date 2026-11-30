@@ -621,7 +621,7 @@ export default function HotelBookingView() {
               alt={`${hotel.name} Facade`}
               fill
               priority
-              sizes="(max-width: 992px) 100vw, 480px"
+              sizes="(max-width: 1099px) 100vw, 480px"
               className="sr-hero-cover-img"
             />
             <div className="sr-gallery-badge-overlay">
@@ -642,7 +642,7 @@ export default function HotelBookingView() {
                 src={allHotelPhotos[1]}
                 alt={`${hotel.name} Deluxe Room`}
                 fill
-                sizes="(max-width: 992px) 50vw, 240px"
+                sizes="(max-width: 1099px) 50vw, 240px"
                 className="sr-hero-cover-img"
               />
               <span className="sr-sub-tile-tag">Rooms &amp; Suites</span>
@@ -659,7 +659,7 @@ export default function HotelBookingView() {
                 src={allHotelPhotos[2]}
                 alt={`${hotel.name} Modern Architecture`}
                 fill
-                sizes="(max-width: 992px) 50vw, 240px"
+                sizes="(max-width: 1099px) 50vw, 240px"
                 className="sr-hero-cover-img"
               />
               <button

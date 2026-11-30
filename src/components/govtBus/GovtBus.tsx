@@ -106,7 +106,7 @@ export default function GovtBus() {
     >
       {/* 1320px Standard Container */}
       <div className="skyroute-govtbus-container">
-        {/* Clean Heading Row (No Description, No Pagination Buttons) */}
+        {/* Section Header */}
         <div className="govtbus-section-header">
           <h2 className="govtbus-section-heading">
             Government{" "}
@@ -114,9 +114,13 @@ export default function GovtBus() {
               Bus Ticket Booking
             </span>
           </h2>
+
+          <p className="govtbus-section-desc">
+            Book verified state road transport corporation buses directly with official fares and live schedules.
+          </p>
         </div>
 
-        {/* Swiper Carousel Bounded Inside 1320px Container */}
+        {/* Swiper Carousel Bounded Inside Container */}
         <div className="govtbus-swiper-wrapper">
           <Swiper
             modules={[FreeMode]}
@@ -125,25 +129,29 @@ export default function GovtBus() {
               sticky: true,
               momentum: true,
             }}
-            slidesPerView={1.25}
-            spaceBetween={12}
+            slidesPerView={1.6}
+            spaceBetween={8}
             grabCursor={true}
             simulateTouch={true}
             watchOverflow={true}
             breakpoints={{
-              480: {
-                slidesPerView: 1.9,
+              451: {
+                slidesPerView: 2.4,
+                spaceBetween: 10,
+              },
+              679: {
+                slidesPerView: 3.1,
+                spaceBetween: 12,
+              },
+              877: {
+                slidesPerView: 3.5,
                 spaceBetween: 14,
               },
-              768: {
-                slidesPerView: 2.8,
+              1100: {
+                slidesPerView: 4.35,
                 spaceBetween: 16,
               },
-              992: {
-                slidesPerView: 3.6,
-                spaceBetween: 16,
-              },
-              1200: {
+              1300: {
                 slidesPerView: 4.35,
                 spaceBetween: 16,
               },
@@ -167,7 +175,7 @@ export default function GovtBus() {
                       src={item.cityImage}
                       alt={item.cityAlt}
                       fill
-                      sizes="(max-width: 480px) 80vw, (max-width: 992px) 36vw, 300px"
+                      sizes="(max-width: 450px) 64vw, (max-width: 678px) 44vw, (max-width: 876px) 34vw, (max-width: 1099px) 30vw, 300px"
                       className="govtbus-city-img"
                     />
                     <div className="govtbus-media-tint" aria-hidden="true" />

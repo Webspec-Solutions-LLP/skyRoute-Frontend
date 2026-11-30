@@ -63,6 +63,10 @@
   overflow: hidden;
 }
 
+.train-services-swiper .swiper-wrapper {
+  align-items: stretch !important;
+}
+
 .train-services-slide {
   height: auto;
   display: flex;
@@ -572,31 +576,30 @@
 }
 
 /* ==========================================================================
-   Responsive Adaptations
+   Responsive Breakpoints - Train Services Section
    ========================================================================== */
 
-@media (max-width: 992px) {
-  .train-services-heading {
-    font-size: 24px;
-  }
-
-  .train-service-card {
-    min-height: 192px;
-    padding: 18px 16px 14px;
-  }
-
-  .train-card-title {
-    font-size: 15.5px;
-  }
-
-  .train-card-sub {
-    font-size: 12.5px;
+@media (max-width: 1299px) {
+  .skyroute-train-services-container {
+    max-width: 1024px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1099px) {
+  .skyroute-train-services-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 876px) {
   .skyroute-train-services-section {
-    padding: 8px 0;
+    padding: 8px 0 12px;
+  }
+
+  .skyroute-train-services-container {
+    padding: 0 30px;
   }
 
   .train-services-section-header {
@@ -604,21 +607,80 @@
   }
 
   .train-services-heading {
-    font-size: 21px;
+    font-size: 22px;
   }
 
   .train-service-card {
-    min-height: 184px;
-    padding: 16px 14px 12px;
+    min-height: 176px;
+    padding: 15px 13px 12px;
+  }
+
+  .train-card-top {
+    margin-bottom: 10px;
+    gap: 8px;
   }
 
   .train-card-icon-box {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .train-card-icon-box svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .train-card-badge {
+    font-size: 10px;
+    padding: 2.5px 7px;
+  }
+
+  .train-card-content {
+    margin-bottom: 10px;
   }
 
   .train-card-title {
-    font-size: 15px;
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+
+  .train-card-sub {
+    font-size: 12px;
+  }
+
+  .train-card-footer {
+    padding-top: 9px;
+  }
+
+  .train-card-cta {
+    font-size: 11.5px;
+  }
+
+  .train-card-arrow {
+    width: 23px;
+    height: 23px;
+  }
+
+  .train-utility-drawer {
+    padding: 18px 18px;
+  }
+
+  .train-drawer-title {
+    font-size: 16.5px;
+  }
+
+  .train-drawer-desc {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 678px) {
+  .skyroute-train-services-container {
+    padding: 0 15px;
+  }
+
+  .train-services-heading {
+    font-size: 19.5px;
   }
 
   .train-drawer-input-row {
@@ -632,6 +694,217 @@
 
   .tatkal-timing-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 575px) {
+  .skyroute-train-services-section {
+    padding: 6px 0 8px;
+  }
+
+  .train-services-section-header {
+    margin-bottom: 6px;
+  }
+
+  .train-services-heading {
+    font-size: 17.5px;
+  }
+
+  .train-service-card {
+    min-height: 158px;
+    padding: 13px 11px 10px;
+  }
+
+  .train-card-top {
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+
+  .train-card-icon-box {
+    width: 38px;
+    height: 38px;
+  }
+
+  .train-card-icon-box svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .train-card-badge {
+    font-size: 9.5px;
+    padding: 2px 6px;
+    gap: 4px;
+  }
+
+  .live-pulse-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .train-card-content {
+    margin-bottom: 8px;
+  }
+
+  .train-card-title {
+    font-size: 13.5px;
+  }
+
+  .train-card-sub {
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .train-card-footer {
+    padding-top: 8px;
+  }
+
+  .train-card-cta {
+    font-size: 11px;
+  }
+
+  .train-card-arrow {
+    width: 21px;
+    height: 21px;
+  }
+
+  .train-card-arrow svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .train-utility-drawer {
+    padding: 14px;
+    margin-top: 8px;
+  }
+
+  .train-drawer-close-btn {
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .train-drawer-title {
+    font-size: 15.5px;
+  }
+
+  .train-drawer-desc {
+    font-size: 12px;
+  }
+
+  .train-drawer-input,
+  .train-drawer-btn {
+    height: 40px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 450px) {
+  .skyroute-train-services-section {
+    padding: 4px 0 6px;
+  }
+
+  .skyroute-train-services-container {
+    padding: 0 10px;
+  }
+
+  .train-services-heading {
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .train-heading-highlight {
+    font-weight: 500;
+  }
+
+  .train-service-card {
+    min-height: 146px;
+    padding: 11px 10px 9px;
+    border-width: 1px;
+  }
+
+  .train-card-top {
+    margin-bottom: 7px;
+  }
+
+  .train-card-icon-box {
+    width: 34px;
+    height: 34px;
+  }
+
+  .train-card-icon-box svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .train-card-badge {
+    font-size: 9px;
+    font-weight: 500;
+    padding: 2px 5px;
+  }
+
+  .train-card-title {
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+
+  .train-card-sub {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .train-card-footer {
+    padding-top: 7px;
+  }
+
+  .train-card-cta {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .train-card-arrow {
+    width: 19px;
+    height: 19px;
+  }
+
+  .train-utility-drawer {
+    padding: 12px;
+  }
+
+  .train-drawer-tag {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .train-drawer-title {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .train-drawer-desc {
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .train-drawer-input,
+  .train-drawer-btn {
+    height: 38px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .tatkal-time-val {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .holiday-pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 9px;
   }
 }
 
@@ -1466,42 +1739,80 @@
 }
 
 /* ==========================================================================
-   Responsive Adaptations for Guide Section
+   Responsive Breakpoints - Train Guide Section
    ========================================================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1299px) {
+  .skyroute-train-guide-container {
+    max-width: 1024px;
+  }
+
+  .train-guide-blocks-stack {
+    gap: 28px;
+  }
+
+  .guide-steps-grid {
+    gap: 12px;
+  }
+
+  .guide-accounts-triplet-grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .skyroute-train-guide-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+  }
+
   .guide-steps-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .guide-accounts-triplet-grid {
+    grid-template-columns: 1fr;
   }
 
   .guide-timings-glance-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 992px) {
-  .guide-accounts-triplet-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 900px) {
   .guide-split-layout {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 876px) {
   .skyroute-train-guide-section {
-    padding: 24px 0 16px;
+    padding: 22px 0 16px;
+  }
+
+  .skyroute-train-guide-container {
+    padding: 0 30px;
+  }
+
+  .train-guide-section-header {
+    margin-bottom: 12px;
+  }
+
+  .train-guide-section-heading {
+    font-size: 22px;
   }
 
   .train-guide-blocks-stack {
     gap: 24px;
   }
 
-  .train-guide-section-heading {
-    font-size: 22px;
+  .train-guide-block {
+    gap: 12px;
+  }
+
+  .guide-block-badge {
+    font-size: 10px;
+    padding: 2.5px 8px;
   }
 
   .guide-block-title {
@@ -1509,25 +1820,611 @@
   }
 
   .guide-steps-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  .guide-timings-glance-grid {
-    grid-template-columns: 1fr;
+  .guide-step-card {
+    padding: 14px 13px;
   }
 
-  .guide-rule-row {
-    grid-template-columns: 1fr;
+  .guide-step-number {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .guide-step-title {
+    font-size: 13.5px;
+    margin-bottom: 6px;
+  }
+
+  .guide-step-desc {
+    font-size: 11.5px;
+  }
+
+  .guide-highlight-card {
+    padding: 18px;
+  }
+
+  .guide-highlight-title {
+    font-size: 16px;
+  }
+
+  .guide-highlight-text {
+    font-size: 12.5px;
+  }
+
+  .guide-network-strip {
+    padding: 10px 14px;
     gap: 8px;
   }
 
-  .rule-value-wrap {
-    text-align: left;
+  .network-status-text {
+    font-size: 12px;
   }
 
   .guide-triplet-card,
   .guide-ids-card,
   .guide-features-card {
     padding: 16px;
+    gap: 12px;
+  }
+
+  .glance-card {
+    padding: 12px 13px;
+  }
+
+  .glance-time {
+    font-size: 14.5px;
+  }
+
+  .guide-rule-row {
+    padding: 12px 15px;
+    gap: 12px;
+  }
+
+  .rule-title {
+    font-size: 13px;
+  }
+
+  .rule-value-badge {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  .guide-fares-table th,
+  .guide-fares-table td {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .class-full-name,
+  .fare-cell {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 678px) {
+  .skyroute-train-guide-container {
+    padding: 0 15px;
+  }
+
+  .train-guide-section-heading {
+    font-size: 19.5px;
+  }
+
+  .guide-block-title {
+    font-size: 16px;
+  }
+
+  .guide-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-rule-row {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .rule-value-wrap {
+    text-align: left;
+  }
+
+  .guide-network-strip {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 575px) {
+  .skyroute-train-guide-section {
+    padding: 16px 0 12px;
+  }
+
+  .train-guide-section-header {
+    margin-bottom: 10px;
+  }
+
+  .train-guide-section-heading {
+    font-size: 17.5px;
+  }
+
+  .train-guide-blocks-stack {
+    gap: 18px;
+  }
+
+  .train-guide-block {
+    gap: 10px;
+  }
+
+  .guide-block-header {
+    gap: 4px;
+  }
+
+  .guide-block-badge {
+    font-size: 9.5px;
+    padding: 2px 7px;
+  }
+
+  .guide-block-title {
+    font-size: 15px;
+  }
+
+  .guide-step-card {
+    padding: 12px;
+  }
+
+  .guide-step-header {
+    margin-bottom: 9px;
+  }
+
+  .guide-step-number {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  .guide-step-tag {
+    font-size: 9.5px;
+  }
+
+  .guide-step-title {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .guide-highlight-card {
+    padding: 14px;
+    gap: 7px;
+  }
+
+  .guide-highlight-title {
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+
+  .guide-highlight-text {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .guide-network-strip {
+    padding: 9px 12px;
+  }
+
+  .network-status-text {
+    font-size: 11.5px;
+  }
+
+  .network-sync-pill {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .guide-triplet-card,
+  .guide-ids-card,
+  .guide-features-card {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .triplet-title,
+  .guide-card-title {
+    font-size: 14px;
+  }
+
+  .triplet-desc,
+  .guide-card-desc,
+  .triplet-txt,
+  .id-name-text,
+  .feat-desc {
+    font-size: 11.5px;
+  }
+
+  .triplet-step-row,
+  .guide-id-item,
+  .guide-feature-box {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .guide-tip-banner {
+    padding: 11px 13px;
+    gap: 10px;
+  }
+
+  .tip-text-wrap {
+    font-size: 12px;
+  }
+
+  .guide-timings-glance-grid {
+    gap: 8px;
+  }
+
+  .glance-card {
+    padding: 10px 11px;
+  }
+
+  .glance-tag {
+    font-size: 10px;
+  }
+
+  .glance-time {
+    font-size: 13px;
+  }
+
+  .glance-sub {
+    font-size: 10.5px;
+  }
+
+  .guide-rule-row {
+    padding: 10px 12px;
+  }
+
+  .rule-title {
+    font-size: 12.5px;
+  }
+
+  .rule-detail {
+    font-size: 11.5px;
+  }
+
+  .rule-value-badge {
+    font-size: 11.5px;
+    padding: 3.5px 9px;
+  }
+
+  .table-intro-text {
+    font-size: 12px;
+  }
+
+  .guide-fares-table th,
+  .guide-fares-table td {
+    padding: 8px 10px;
+    font-size: 11.5px;
+  }
+
+  .class-identity-cell {
+    gap: 7px;
+  }
+
+  .class-code-tag {
+    width: 28px;
+    height: 22px;
+    font-size: 10.5px;
+  }
+
+  .class-full-name,
+  .fare-cell {
+    font-size: 12px;
+  }
+
+  .guide-table-footnote {
+    padding: 11px 13px;
+  }
+
+  .footnote-item {
+    font-size: 11.5px;
+  }
+
+  .feat-title {
+    font-size: 13px;
+  }
+
+  .feat-icon {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 450px) {
+  .skyroute-train-guide-section {
+    padding: 12px 0 10px;
+  }
+
+  .skyroute-train-guide-container {
+    padding: 0 10px;
+  }
+
+  .train-guide-section-header {
+    margin-bottom: 8px;
+  }
+
+  .train-guide-section-heading {
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .train-guide-heading-highlight {
+    font-weight: 500;
+  }
+
+  .train-guide-blocks-stack {
+    gap: 14px;
+  }
+
+  .train-guide-block {
+    gap: 8px;
+  }
+
+  .guide-block-badge {
+    font-size: 9px;
+    font-weight: 500;
+    padding: 2px 6px;
+  }
+
+  .guide-block-title {
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .guide-title-highlight {
+    font-weight: 500;
+  }
+
+  .guide-steps-grid {
+    gap: 8px;
+  }
+
+  .guide-step-card {
+    padding: 10px;
+    border-width: 1px;
+  }
+
+  .guide-step-header {
+    margin-bottom: 7px;
+  }
+
+  .guide-step-number {
+    width: 25px;
+    height: 25px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .guide-step-tag {
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .guide-step-title {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .guide-step-desc {
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .guide-highlight-card {
+    padding: 11px 12px;
+    gap: 6px;
+  }
+
+  .guide-highlight-badge {
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .guide-highlight-title {
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .guide-highlight-text {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  .guide-network-strip {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .network-status-text {
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .network-status-text strong {
+    font-weight: 500;
+  }
+
+  .network-sync-pill {
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .guide-triplet-card,
+  .guide-ids-card,
+  .guide-features-card {
+    padding: 11px;
+    gap: 8px;
+    border-width: 1px;
+  }
+
+  .triplet-step-pill,
+  .guide-card-pill {
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .triplet-title,
+  .guide-card-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .triplet-desc,
+  .guide-card-desc,
+  .triplet-txt,
+  .id-name-text,
+  .feat-desc {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.38;
+  }
+
+  .triplet-step-row,
+  .guide-id-item,
+  .guide-feature-box {
+    padding: 7px 8px;
+    gap: 7px;
+  }
+
+  .triplet-num {
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .guide-id-note {
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .guide-tip-banner {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .tip-text-wrap,
+  .tip-text-wrap strong {
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .tip-text-wrap strong {
+    font-weight: 500;
+  }
+
+  .guide-timings-glance-grid {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .glance-card {
+    padding: 9px 10px;
+    border-width: 1px;
+  }
+
+  .glance-tag {
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .glance-time {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .glance-sub {
+    font-size: 10px;
+  }
+
+  .guide-rules-table-wrap,
+  .guide-fares-table-container {
+    border-width: 1px;
+  }
+
+  .guide-rule-row {
+    padding: 9px 10px;
+    gap: 6px;
+  }
+
+  .rule-category-pill {
+    font-size: 8.5px;
+    font-weight: 500;
+  }
+
+  .rule-title {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .rule-detail {
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .rule-value-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+  }
+
+  .table-intro-text {
+    font-size: 11px;
+  }
+
+  .guide-fares-table th,
+  .guide-fares-table td {
+    padding: 7px 8px;
+    font-size: 10.5px;
+    font-weight: 400;
+  }
+
+  .guide-fares-table th {
+    font-weight: 500;
+  }
+
+  .class-code-tag {
+    width: 24px;
+    height: 20px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .class-full-name,
+  .fare-cell {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .guide-table-footnote {
+    padding: 9px 10px;
+  }
+
+  .footnote-item {
+    font-size: 10.5px;
+    font-weight: 400;
+  }
+
+  .footnote-item strong {
+    font-weight: 500;
+  }
+
+  .feat-title {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .feat-badge {
+    font-size: 9px;
+    font-weight: 500;
   }
 }

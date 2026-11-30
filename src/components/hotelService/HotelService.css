@@ -47,14 +47,31 @@
 }
 
 /* ==========================================================================
-   5-Card Grid Layout (1320px Width Constrained)
+   5-Card Swiper Layout (1320px Width Constrained)
    ========================================================================== */
 
-.hotel-services-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 18px;
+.hotel-service-swiper-wrapper {
+  position: relative;
   width: 100%;
+  overflow: hidden;
+  padding: 4px 0 8px;
+}
+
+.hotel-service-swiper {
+  width: 100%;
+  overflow: visible !important;
+}
+
+.hotel-service-swiper .swiper-wrapper {
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.hotel-service-swiper .hotel-service-swiper-slide {
+  height: auto !important;
+  display: flex !important;
+  align-items: stretch !important;
+  align-self: stretch !important;
 }
 
 /* ==========================================================================
@@ -62,8 +79,12 @@
    ========================================================================== */
 
 .hotel-service-card {
+  box-sizing: border-box;
   position: relative;
   display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
   flex-direction: column;
   background: #ffffff;
   border-radius: 6px; /* User strictly requested 6px */
@@ -197,6 +218,8 @@
 .hotel-service-icon-wrap {
   position: relative;
   z-index: 2;
+  max-width: 100%;
+  max-height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -208,6 +231,10 @@
 }
 
 .hotel-service-3d-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 120px;
   object-fit: contain;
   filter: drop-shadow(0 6px 12px rgba(11, 25, 44, 0.1));
   transition: filter 0.35s ease;
@@ -284,56 +311,22 @@
    Responsive Breakpoints
    ========================================================================== */
 
-/* Tablet & Mid Screens (768px - 1080px) */
-@media (max-width: 1080px) and (min-width: 641px) {
-  .hotel-services-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-
-  .hotel-service-card:nth-child(4) {
-    grid-column: span 1;
-  }
-
-  .hotel-service-card:nth-child(5) {
-    grid-column: span 1;
-  }
-
-  .hotel-service-section-heading {
-    font-size: 24px;
-  }
-}
-
-/* Mobile Screens (<= 640px) */
-@media (max-width: 640px) {
-  .skyroute-hotel-service-section {
-    padding: 10px 0 24px;
-  }
-
-  .hotel-service-section-header {
-    margin-bottom: 14px;
-  }
-
-  .hotel-service-section-heading {
-    font-size: 20px;
-  }
-
-  .hotel-services-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  /* Make 5th card span 2 columns on mobile so it looks centered and balanced */
-  .hotel-service-card:nth-child(5) {
-    grid-column: span 2;
+@media (max-width: 1299px) {
+  .skyroute-hotel-service-container {
+    max-width: 1024px;
   }
 
   .hotel-service-card {
-    padding: 14px 12px;
+    padding: 15px 12px 14px;
   }
 
   .hotel-service-visual-stage {
-    height: 110px;
+    height: 112px;
+  }
+
+  .hotel-service-3d-img {
+    max-height: 104px;
+    width: auto;
   }
 
   .hotel-service-title {
@@ -342,5 +335,244 @@
 
   .hotel-service-desc {
     font-size: 12px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .skyroute-hotel-service-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 876px) {
+  .skyroute-hotel-service-section {
+    padding: 8px 0;
+  }
+
+  .skyroute-hotel-service-container {
+    padding: 0 30px;
+  }
+
+  .hotel-service-section-header {
+    margin-bottom: 14px;
+  }
+
+  .hotel-service-section-heading {
+    font-size: 23px;
+  }
+
+  .hotel-service-card {
+    padding: 14px 12px 12px;
+  }
+
+  .hotel-service-tag {
+    font-size: 10.5px;
+    padding: 2px 6px;
+  }
+
+  .hotel-service-visual-stage {
+    height: 105px;
+    margin-bottom: 4px;
+  }
+
+  .hotel-service-podium-glow {
+    width: 100px;
+    height: 68px;
+  }
+
+  .hotel-service-3d-img {
+    max-height: 96px;
+  }
+
+  .hotel-service-title {
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+
+  .hotel-service-desc {
+    font-size: 11.5px;
+    margin-bottom: 10px;
+  }
+
+  .hotel-service-seal {
+    font-size: 10.5px;
+    padding: 3.5px 7px;
+  }
+}
+
+@media (max-width: 678px) {
+  .skyroute-hotel-service-container {
+    padding: 0 15px;
+  }
+
+  .hotel-service-section-heading {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 575px) {
+  .skyroute-hotel-service-section {
+    padding: 6px 0;
+  }
+
+  .hotel-service-section-header {
+    margin-bottom: 10px;
+  }
+
+  .hotel-service-section-heading {
+    font-size: 18px;
+  }
+
+  .hotel-service-swiper-wrapper {
+    padding: 3px 0 6px;
+  }
+
+  .hotel-service-card {
+    padding: 11px 10px 10px;
+  }
+
+  .hotel-service-top-bar {
+    margin-bottom: 5px;
+  }
+
+  .hotel-service-tag {
+    font-size: 10px;
+    padding: 1.5px 5px;
+  }
+
+  .hotel-service-visual-stage {
+    height: 90px;
+    margin-bottom: 4px;
+  }
+
+  .hotel-service-podium-glow {
+    width: 84px;
+    height: 56px;
+    bottom: 4px;
+  }
+
+  .hotel-service-3d-img {
+    max-height: 82px;
+  }
+
+  .hotel-service-title {
+    font-size: 13.5px;
+    margin-bottom: 3px;
+  }
+
+  .hotel-service-desc {
+    font-size: 11px;
+    line-height: 1.38;
+    margin-bottom: 8px;
+  }
+
+  .hotel-service-seal {
+    font-size: 10px;
+    padding: 3px 6px;
+    gap: 4px;
+  }
+
+  .seal-check-icon {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@media (max-width: 450px) {
+  .skyroute-hotel-service-section {
+    padding: 4px 0;
+  }
+
+  .skyroute-hotel-service-container {
+    padding: 0 10px;
+  }
+
+  .hotel-service-section-header {
+    margin-bottom: 8px;
+  }
+
+  .hotel-service-section-heading {
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .hotel-service-heading-highlight {
+    font-weight: 500;
+  }
+
+  .hotel-service-swiper-wrapper {
+    padding: 2px 0 5px;
+  }
+
+  .hotel-service-card {
+    padding: 9px 8px;
+  }
+
+  .hotel-service-top-bar {
+    margin-bottom: 4px;
+  }
+
+  .hotel-service-status-dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .status-ping {
+    width: 8px;
+    height: 8px;
+  }
+
+  .status-core {
+    width: 5px;
+    height: 5px;
+  }
+
+  .hotel-service-tag {
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 1.5px 5px;
+  }
+
+  .hotel-service-visual-stage {
+    height: 78px;
+    margin-bottom: 3px;
+  }
+
+  .hotel-service-podium-glow {
+    width: 72px;
+    height: 48px;
+  }
+
+  .hotel-service-3d-img {
+    max-height: 70px;
+  }
+
+  .hotel-service-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .hotel-service-desc {
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.35;
+    margin-bottom: 7px;
+  }
+
+  .hotel-service-seal {
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 2.5px 5.5px;
+    gap: 3px;
+  }
+
+  .seal-check-icon {
+    width: 10px;
+    height: 10px;
   }
 }

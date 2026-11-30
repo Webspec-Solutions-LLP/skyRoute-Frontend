@@ -7,7 +7,8 @@
   min-height: 100vh;
   color: #1e293b;
   position: relative;
-  padding-bottom: 60px;
+  padding-top: 65px;
+  padding-bottom: 30px;
 }
 
 /* 1. STICKY SUB-NAVIGATION BAR */
@@ -23,6 +24,7 @@
 .sr-hotel-subnav-container {
   max-width: 1320px;
   margin: 0 auto;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -91,6 +93,7 @@
   max-width: 1320px;
   margin: 0 auto;
   padding-top: 25px;
+  box-sizing: border-box;
 }
 
 /* Toast Bubble */
@@ -137,6 +140,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 auto;
 }
 
 .sr-hotel-name-row {
@@ -176,16 +182,24 @@
   gap: 8px;
   font-size: 13.5px;
   color: #475569;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sr-address-icon-box {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .sr-address-text {
   color: #475569;
+  min-width: 0;
+  flex: 0 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sr-address-map-link {
@@ -196,6 +210,8 @@
   cursor: pointer;
   padding: 0;
   text-decoration: underline;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .sr-hotel-header-actions {
@@ -847,6 +863,7 @@
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: 18px;
+  background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 6px;
   padding: 18px;
@@ -2104,103 +2121,1185 @@
   border-color: #006ce4;
 }
 
-/* RESPONSIVE BREAKPOINTS */
-@media (max-width: 1080px) {
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1299px) {
+  .sr-hotel-subnav-container,
+  .sr-hotel-container {
+    max-width: 1024px;
+  }
+
+  .sr-hotel-gallery-grid {
+    height: 350px;
+    gap: 12px;
+  }
+
+  .sr-gallery-stacked-col {
+    gap: 12px;
+  }
+
+  .sr-hotel-about-section {
+    gap: 18px;
+  }
+
+  .sr-room-table-head {
+    grid-template-columns: 260px 1fr 200px;
+    gap: 12px;
+  }
+
+  .sr-room-card {
+    grid-template-columns: 260px 1fr;
+    gap: 14px;
+  }
+
+  .sr-room-tier-row {
+    grid-template-columns: 1fr 200px;
+    gap: 12px;
+  }
+
+  .sr-map-hotel-marker-pin {
+    left: 42%;
+  }
+}
+
+@media (max-width: 1099px) {
+  .sr-hotel-subnav-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+  }
+
+  .sr-hotel-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 22px 40px 0;
+  }
+
   .sr-hotel-gallery-grid {
     grid-template-columns: 1fr 1fr;
     height: auto;
   }
+
+  .sr-gallery-hero-tile {
+    min-height: 250px;
+  }
+
   .sr-recommended-deal-card {
     grid-column: span 2;
   }
+
   .sr-hotel-about-section {
     grid-template-columns: 1fr;
   }
+
   .sr-facility-icons-strip {
     grid-template-columns: repeat(3, 1fr);
   }
+
   .sr-facilities-category-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .sr-room-table-head {
     display: none;
   }
+
   .sr-room-card {
     grid-template-columns: 1fr;
   }
+
   .sr-room-col-left {
     border-right: none;
     border-bottom: 1px solid #f1f5f9;
     padding-right: 0;
-    padding-bottom: 16px;
+    padding-bottom: 14px;
+  }
+
+  .sr-map-hotel-marker-pin {
+    left: 34%;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 876px) {
+  .sr-hotel-detail-page {
+    padding-top: 54px;
+    padding-bottom: 44px;
+  }
+
+  .sr-hotel-subnav-strip {
+    top: 54px;
+  }
+
+  .sr-hotel-subnav-container {
+    padding: 0 30px;
+    min-height: 46px;
+    gap: 10px;
+  }
+
+  .sr-hotel-nav-tab {
+    padding: 12px 11px;
+    font-size: 12.5px;
+  }
+
+  .sr-hotel-nav-book-btn {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+
+  .sr-hotel-container {
+    padding: 16px 30px 0;
+  }
+
   .sr-hotel-header-section {
     flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
   }
+
+  .sr-hotel-h1 {
+    font-size: 23px;
+  }
+
+  .sr-verified-badge {
+    font-size: 11px;
+    padding: 2.5px 7px;
+  }
+
+  .sr-hotel-address-line {
+    font-size: 12.5px;
+    gap: 6px;
+  }
+
+  .sr-action-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
   .sr-hotel-gallery-grid {
-    grid-template-columns: 1fr;
-    height: auto;
+    gap: 10px;
+    margin-bottom: 20px;
   }
+
   .sr-gallery-hero-tile {
-    height: 240px;
+    min-height: 220px;
   }
-  .sr-recommended-deal-card {
-    grid-column: span 1;
-  }
+
   .sr-gallery-stacked-col {
-    flex-direction: row;
-    height: 160px;
+    gap: 10px;
   }
+
+  .sr-deal-room-title {
+    font-size: 15.5px;
+  }
+
+  .sr-deal-current {
+    font-size: 19.5px;
+  }
+
   .sr-hotel-highlights-grid {
     grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
   }
+
+  .sr-highlight-card {
+    padding: 13px;
+    gap: 11px;
+  }
+
+  .sr-highlight-icon-wrap {
+    width: 38px;
+    height: 38px;
+  }
+
+  .sr-about-main-col,
+  .sr-hotel-rooms-section,
+  .sr-hotel-area-section,
+  .sr-hotel-reviews-section,
+  .sr-hotel-facilities-section,
+  .sr-hotel-policies-section {
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+
+  .sr-section-title {
+    font-size: 18px;
+    margin-bottom: 11px;
+  }
+
   .sr-reviews-overview-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
   }
+
   .sr-category-meters-col {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
+
   .sr-facilities-category-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
-  .sr-facility-icons-strip {
-    grid-template-columns: repeat(2, 1fr);
-  }
+
   .sr-room-tier-row {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
+
   .sr-tier-price-col {
     border-left: none;
     border-top: 1px dashed #e2e8f0;
     padding-left: 0;
-    padding-top: 12px;
+    padding-top: 10px;
     align-items: flex-start;
     text-align: left;
   }
-  .sr-checkin-hours-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
+
+  .sr-tier-final-price {
+    justify-content: flex-start;
+    font-size: 19px;
   }
-  .sr-hours-divider {
-    display: none;
+
+  .sr-amount {
+    font-size: 19px;
   }
-  .sr-fields-grid-2 {
-    grid-template-columns: 1fr;
-  }
-  .sr-checkout-drawer {
-    width: 100%;
-  }
+
   .sr-around-property-card {
     position: static;
     width: 100%;
-    margin-top: 12px;
+    margin-top: 10px;
   }
+
   .sr-map-canvas-frame {
     height: 220px;
+  }
+
+  .sr-map-hotel-marker-pin {
+    top: 130px;
+    left: 50%;
+  }
+}
+
+@media (max-width: 678px) {
+  .sr-hotel-subnav-container {
+    padding: 0 15px;
+  }
+
+  .sr-hotel-nav-tab {
+    padding: 11px 9px;
+    font-size: 12px;
+  }
+
+  .sr-hotel-nav-book-btn {
+    padding: 6px 11px;
+    font-size: 11.5px;
+  }
+
+  .sr-hotel-container {
+    padding: 14px 15px 0;
+  }
+
+  .sr-hotel-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sr-gallery-hero-tile {
+    min-height: 210px;
+    height: 210px;
+  }
+
+  .sr-recommended-deal-card {
+    grid-column: span 1;
+  }
+
+  .sr-gallery-stacked-col {
+    flex-direction: row;
+    height: 140px;
+    gap: 10px;
+  }
+
+  .sr-facility-icons-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .sr-hotel-rooms-section {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .sr-room-card:last-child {
+    margin-bottom: 0;
+  }
+
+  .sr-checkin-hours-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .sr-hours-divider {
+    display: none;
+  }
+
+  .sr-fields-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sr-checkout-drawer {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .sr-lightbox-main-view {
+    height: 340px;
+  }
+}
+
+@media (max-width: 575px) {
+  .sr-hotel-detail-page {
+    padding-bottom: 15px;
+  }
+
+  .sr-hotel-subnav-container {
+    min-height: 42px;
+    gap: 8px;
+  }
+
+  .sr-hotel-tabs-scroll {
+    gap: 4px;
+  }
+
+  .sr-hotel-nav-tab {
+    padding: 10px 8px;
+    font-size: 11.5px;
+    border-bottom-width: 2px;
+  }
+
+  .sr-hotel-nav-book-btn {
+    padding: 5.5px 10px;
+    font-size: 11px;
+  }
+
+  .sr-hotel-container {
+    padding-top: 12px;
+  }
+
+  .sr-hotel-header-section {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .sr-hotel-title-left {
+    gap: 6px;
+  }
+
+  .sr-hotel-name-row {
+    gap: 8px;
+  }
+
+  .sr-hotel-h1 {
+    font-size: 19px;
+  }
+
+  .sr-hotel-address-line {
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  .sr-hotel-header-actions {
+    gap: 8px;
+  }
+
+  .sr-action-btn {
+    padding: 6px 10px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+
+  .sr-hotel-gallery-grid {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .sr-gallery-hero-tile {
+    min-height: 185px;
+    height: 185px;
+  }
+
+  .sr-gallery-stacked-col {
+    height: 120px;
+    gap: 8px;
+  }
+
+  .sr-all-photos-pill-btn {
+    padding: 5px 9px;
+    font-size: 11px;
+    bottom: 8px;
+    right: 8px;
+  }
+
+  .sr-deal-thumb-frame {
+    height: 120px;
+  }
+
+  .sr-deal-content {
+    padding: 10px 12px;
+  }
+
+  .sr-deal-room-title {
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+
+  .sr-deal-perk {
+    font-size: 11.5px;
+  }
+
+  .sr-deal-current {
+    font-size: 18px;
+  }
+
+  .sr-deal-buttons-row {
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .sr-deal-primary-btn,
+  .sr-deal-secondary-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .sr-hotel-highlights-grid {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .sr-highlight-card {
+    padding: 11px;
+    gap: 9px;
+  }
+
+  .sr-highlight-title {
+    font-size: 13.5px;
+  }
+
+  .sr-highlight-desc {
+    font-size: 11.5px;
+  }
+
+  .sr-about-main-col,
+  .sr-hotel-area-section,
+  .sr-hotel-reviews-section,
+  .sr-hotel-facilities-section,
+  .sr-hotel-policies-section {
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .sr-hotel-rooms-section {
+    padding: 0;
+    margin-bottom: 14px;
+  }
+
+  .sr-hotel-policies-section {
+    margin-bottom: 0;
+  }
+
+  .sr-section-title {
+    font-size: 16.5px;
+    margin-bottom: 9px;
+  }
+
+  .sr-about-subtabs,
+  .sr-room-filters-row,
+  .sr-review-filter-tabs {
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .sr-about-tab,
+  .sr-filter-pill,
+  .sr-review-pill {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+
+  .sr-about-prose {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .sr-popular-facilities-block {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+
+  .sr-facilities-subhead {
+    font-size: 14.5px;
+    margin-bottom: 10px;
+  }
+
+  .sr-facility-badge {
+    padding: 9px 6px;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .sr-guest-rating-box {
+    padding: 14px;
+  }
+
+  .sr-score-number {
+    font-size: 19px;
+    padding: 6px 10px;
+  }
+
+  .sr-score-word {
+    font-size: 14.5px;
+  }
+
+  .sr-rooms-header-row,
+  .sr-area-header-row {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .sr-rooms-subhead,
+  .sr-area-address-text {
+    font-size: 12px;
+  }
+
+  .sr-room-card {
+    padding: 13px;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .sr-room-col-left {
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+
+  .sr-room-photo-frame {
+    height: 150px;
+  }
+
+  .sr-room-title {
+    font-size: 16px;
+  }
+
+  .sr-room-col-right {
+    gap: 10px;
+  }
+
+  .sr-room-tier-row {
+    padding: 11px;
+    gap: 10px;
+  }
+
+  .sr-plan-name {
+    font-size: 14px;
+  }
+
+  .sr-plan-perk-item {
+    font-size: 11.5px;
+  }
+
+  .sr-reserve-tier-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .sr-reviews-score-hero {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .sr-big-score {
+    font-size: 23px;
+  }
+
+  .sr-hero-score-word {
+    font-size: 16px;
+  }
+
+  .sr-single-review-card {
+    padding: 12px;
+  }
+
+  .sr-fac-category-card,
+  .sr-property-rules-card {
+    padding: 13px;
+  }
+
+  .sr-hours-val {
+    font-size: 16px;
+  }
+
+  .sr-rules-list {
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .sr-checkout-drawer {
+    padding: 14px;
+  }
+
+  .sr-drawer-stay-meta {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+
+  .sr-drawer-actions,
+  .sr-success-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 450px) {
+  .sr-hotel-detail-page {
+    padding-bottom: 15px;
+  }
+
+  .sr-hotel-subnav-container {
+    padding: 0 10px;
+    gap: 6px;
+    min-height: 40px;
+  }
+
+  .sr-hotel-tabs-scroll {
+    gap: 2px;
+  }
+
+  .sr-hotel-nav-tab {
+    padding: 9px 7px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .sr-hotel-nav-tab.is-active {
+    font-weight: 600;
+  }
+
+  .sr-hotel-nav-book-btn {
+    padding: 5px 8px;
+    font-size: 10.5px;
+    font-weight: 500;
+    gap: 3px;
+  }
+
+  .sr-hotel-container {
+    padding: 10px 10px 0;
+  }
+
+  .sr-hotel-header-section {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .sr-hotel-title-left {
+    gap: 5px;
+  }
+
+  .sr-hotel-name-row {
+    gap: 6px;
+  }
+
+  .sr-hotel-h1 {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .sr-verified-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 6px;
+  }
+
+  .sr-hotel-address-line {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .sr-address-map-link {
+    font-weight: 500;
+  }
+
+  .sr-hotel-header-actions {
+    gap: 6px;
+  }
+
+  .sr-action-btn {
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .sr-hotel-gallery-grid {
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .sr-gallery-hero-tile {
+    min-height: 165px;
+    height: 165px;
+  }
+
+  .sr-gallery-badge-overlay,
+  .sr-sub-tile-tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2.5px 7px;
+  }
+
+  .sr-gallery-stacked-col {
+    height: 105px;
+    gap: 7px;
+  }
+
+  .sr-all-photos-pill-btn {
+    padding: 4px 7px;
+    font-size: 10px;
+    font-weight: 500;
+    gap: 4px;
+  }
+
+  .sr-deal-thumb-frame {
+    height: 110px;
+  }
+
+  .sr-deal-floating-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+  }
+
+  .sr-deal-content {
+    padding: 9px 10px;
+  }
+
+  .sr-deal-room-title {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .sr-deal-perks-list {
+    gap: 3px;
+    margin-bottom: 7px;
+  }
+
+  .sr-deal-perk {
+    font-size: 11px;
+    font-weight: 400;
+    gap: 4px;
+  }
+
+  .sr-deal-more-link {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .sr-deal-current {
+    font-size: 16.5px;
+    font-weight: 600;
+  }
+
+  .sr-deal-taxes-note {
+    font-size: 10px;
+  }
+
+  .sr-deal-primary-btn,
+  .sr-deal-secondary-btn {
+    padding: 7px 9px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .sr-hotel-highlights-grid {
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .sr-highlight-card {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .sr-highlight-icon-wrap {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sr-highlight-title {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .sr-highlight-desc {
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .sr-about-main-col,
+  .sr-hotel-area-section,
+  .sr-hotel-reviews-section,
+  .sr-hotel-facilities-section,
+  .sr-hotel-policies-section {
+    padding: 11px;
+    margin-bottom: 12px;
+  }
+
+  .sr-hotel-rooms-section {
+    padding: 0;
+    margin-bottom: 12px;
+  }
+
+  .sr-hotel-policies-section {
+    margin-bottom: 0;
+  }
+
+  .sr-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .sr-about-subtabs,
+  .sr-room-filters-row,
+  .sr-review-filter-tabs {
+    gap: 5px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .sr-about-tab,
+  .sr-filter-pill,
+  .sr-review-pill {
+    padding: 4.5px 8px;
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .sr-about-prose {
+    font-size: 11.5px;
+    font-weight: 400;
+    gap: 6px;
+  }
+
+  .sr-popular-facilities-block {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .sr-facilities-subhead {
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .sr-facility-icons-strip {
+    gap: 6px;
+  }
+
+  .sr-facility-badge {
+    padding: 8px 5px;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .sr-about-sidebar-col {
+    gap: 10px;
+  }
+
+  .sr-guest-rating-box {
+    padding: 11px;
+  }
+
+  .sr-score-number {
+    font-size: 17px;
+    font-weight: 600;
+    padding: 5px 8px;
+  }
+
+  .sr-score-word {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .sr-score-sub,
+  .sr-quote-body {
+    font-size: 11px;
+  }
+
+  .sr-rating-highlight-pill,
+  .sr-quote-lead {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .sr-mini-map-btn-row {
+    padding: 8px 11px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .sr-rooms-subhead,
+  .sr-area-address-text,
+  .sr-facilities-intro {
+    font-size: 11px;
+  }
+
+  .sr-facilities-intro {
+    margin-top: -4px;
+    margin-bottom: 12px;
+  }
+
+  .sr-room-card {
+    padding: 10px;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .sr-room-photo-frame {
+    height: 135px;
+  }
+
+  .sr-room-title {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .sr-room-specs-line,
+  .sr-room-amenities-checklist {
+    gap: 4px;
+    font-size: 10.5px;
+  }
+
+  .sr-room-details-btn {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .sr-room-col-right {
+    gap: 8px;
+  }
+
+  .sr-room-tier-row {
+    padding: 9px;
+    gap: 8px;
+  }
+
+  .sr-plan-name {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .sr-plan-badge,
+  .sr-discount-tag,
+  .sr-rooms-left-tag {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .sr-plan-perks-list {
+    gap: 3px;
+  }
+
+  .sr-plan-perk-item {
+    font-size: 11px;
+    font-weight: 400;
+    gap: 5px;
+  }
+
+  .sr-tier-price-col {
+    padding-top: 8px;
+  }
+
+  .sr-tier-final-price,
+  .sr-amount {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .sr-currency {
+    font-size: 13.5px;
+  }
+
+  .sr-reserve-tier-btn {
+    padding: 6.5px 11px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .sr-google-maps-btn {
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .sr-map-canvas-frame {
+    height: 185px;
+  }
+
+  .sr-around-property-card {
+    padding: 10px;
+    margin-top: 8px;
+  }
+
+  .sr-around-card-header {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .sr-around-landmarks-scroll {
+    gap: 6px;
+  }
+
+  .sr-around-landmark-item {
+    font-size: 11px;
+  }
+
+  .sr-landmark-name {
+    font-weight: 500;
+  }
+
+  .sr-distance-tag {
+    font-weight: 500;
+    font-size: 10px;
+  }
+
+  .sr-reviews-score-hero {
+    padding: 11px;
+    gap: 10px;
+  }
+
+  .sr-score-ring {
+    padding: 9px 11px;
+  }
+
+  .sr-big-score {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .sr-hero-score-word {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .sr-meter-labels {
+    font-size: 11.5px;
+  }
+
+  .sr-reviews-cards-stream {
+    gap: 10px;
+  }
+
+  .sr-single-review-card {
+    padding: 10px;
+  }
+
+  .sr-avatar-initial {
+    width: 30px;
+    height: 30px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .sr-reviewer-name,
+  .sr-review-headline {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .sr-review-text {
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .sr-single-rating-badge {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .sr-facilities-category-grid {
+    gap: 9px;
+  }
+
+  .sr-fac-category-card,
+  .sr-property-rules-card {
+    padding: 10px;
+  }
+
+  .sr-fac-cat-title,
+  .sr-rules-head {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .sr-fac-items-list,
+  .sr-rules-list {
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .sr-checkin-hours-banner {
+    padding: 11px 12px;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .sr-hours-val {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .sr-checkout-drawer {
+    padding: 12px;
+  }
+
+  .sr-drawer-hotel-name,
+  .sr-success-heading {
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  .sr-meta-val,
+  .sr-fields-block-title,
+  .sr-coupon-label,
+  .sr-coupon-apply-btn,
+  .sr-drawer-cancel-btn,
+  .sr-drawer-confirm-btn {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .sr-lightbox-main-view {
+    height: 250px;
+  }
+
+  .sr-lightbox-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
   }
 }

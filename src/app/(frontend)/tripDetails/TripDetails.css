@@ -328,6 +328,13 @@
   margin: 0 0 8px;
 }
 
+/* Mobile Summary Trigger Bar & Drawer Controls (Hidden >= 1100px) */
+.td-mobile-summary-bar,
+.td-sidebar-backdrop,
+.td-drawer-header {
+  display: none;
+}
+
 /* ==========================================================================
    RIGHT MAIN CONTENT AREA
    ========================================================================== */
@@ -413,11 +420,45 @@
   border-bottom: 1px solid var(--td-slate-100);
 }
 
+.td-journey-head-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.td-journey-tag-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.td-journey-status {
+  font-size: 12px;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.td-journey-operator {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.td-operator-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.td-operator-sub {
+  font-size: 12px;
+  color: #64748b;
+}
+
 .td-route-title {
   font-size: 17px;
   font-weight: 600;
   color: var(--td-slate-900);
-  margin: 0;
+  margin: 4px 0 0;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -575,16 +616,104 @@
   font-weight: 600;
   color: var(--td-slate-700);
   border-bottom: 1px solid var(--td-slate-200);
+  white-space: nowrap;
 }
 
 .td-table td {
   padding: 8px 12px;
   border-bottom: 1px solid var(--td-slate-100);
   color: var(--td-slate-900);
+  white-space: nowrap;
 }
 
 .td-table tr:last-child td {
   border-bottom: none;
+}
+
+.td-aircraft-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.td-train-pnr-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.td-train-pnr-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.td-train-pnr-code {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.td-pnr-copy-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0;
+}
+
+.td-train-pnr-sub {
+  font-size: 12px;
+  color: #16a34a;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.td-compact-action-btn {
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+.td-dual-actions-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.td-dual-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.td-bus-driver-card {
+  margin-top: 14px;
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.td-bus-driver-label {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.td-bus-driver-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
 }
 
 /* NOTICE / ADVISORY BOX */
@@ -688,6 +817,25 @@
   gap: 12px;
 }
 
+.td-contact-heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.td-contact-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+}
+
+.td-contact-items-wrap {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
 .td-contact-item {
   display: flex;
   align-items: center;
@@ -744,29 +892,1124 @@
   border-color: #0369a1;
 }
 
-/* RESPONSIVE BREAKPOINTS */
-@media (max-width: 960px) {
-  .td-layout-grid {
-    grid-template-columns: 1fr;
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1299px) {
+  .td-container {
+    max-width: 1024px;
   }
+
+  .td-layout-grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 16px;
+  }
+
   .td-sidebar {
-    position: static;
+    width: 280px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1099px) {
   .td-container {
-    padding: 0 16px;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
   }
-  .td-quick-actions-bar {
-    grid-template-columns: 1fr;
+
+  .td-mobile-summary-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    margin-bottom: 14px;
+    background: #ffffff;
+    border: 1px solid var(--td-slate-200);
+    border-radius: var(--td-radius);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
   }
-  .td-timeline-grid {
+
+  .td-mobile-summary-meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .td-mobile-summary-label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--td-slate-500);
+  }
+
+  .td-mobile-summary-val {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--td-blue-600);
+  }
+
+  .td-mobile-summary-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #16a34a;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 1.5px 6px;
+    border-radius: var(--td-radius);
+  }
+
+  .td-summary-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border: 0;
+    border-radius: var(--td-radius);
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.22);
+    transition: background 0.16s ease, transform 0.15s ease;
+  }
+
+  .td-summary-trigger-btn:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+  }
+
+  .td-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+
+  .td-sidebar-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .td-layout-grid {
     grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Move Sidebar Section Off-Canvas: Opens Right-to-Left in Slow Motion */
+  .td-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 1100;
+    box-sizing: border-box;
+    width: 340px;
+    max-width: 92vw;
+    height: 100vh;
+    max-height: 100vh;
+    padding: 14px;
+    background: #f8fafc;
+    border-left: 1px solid var(--td-slate-200);
+    border-radius: 6px 0 0 6px;
+    box-shadow: -12px 0 36px rgba(15, 23, 42, 0.2);
+    overflow-y: auto;
+    transform: translate3d(100%, 0, 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.65s ease;
+    will-change: transform;
+    scrollbar-width: none;
+  }
+
+  .td-sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .td-sidebar.is-open {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .td-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--td-slate-200);
+  }
+
+  .td-drawer-title-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--td-slate-900);
+  }
+
+  .td-drawer-title-group svg {
+    color: var(--td-blue-600);
+  }
+
+  .td-drawer-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--td-radius);
+    border: 1px solid var(--td-slate-200);
+    background: #ffffff;
+    color: var(--td-slate-700);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .td-drawer-close-btn:hover {
+    background: #f1f5f9;
+    color: var(--td-slate-900);
+  }
+}
+
+@media (max-width: 876px) {
+  .td-page {
+    padding: 78px 0 36px;
+  }
+
+  .td-container {
+    padding: 0 30px;
+  }
+
+  .td-top-bar {
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+
+  .td-back-arrow-btn {
+    width: 26px;
+    height: 26px;
+  }
+
+  .td-back-text {
+    font-size: 12.5px;
+  }
+
+  .td-status-badge,
+  .td-ref-pill {
+    font-size: 11px;
+    padding: 2.5px 8px;
+  }
+
+  .td-type-switcher {
+    gap: 4px;
+    padding: 3px;
+    margin-bottom: 12px;
+  }
+
+  .td-type-tab {
+    padding: 5.5px 11px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .td-main-content {
     gap: 12px;
   }
+
+  .td-quick-actions-bar {
+    gap: 10px;
+  }
+
+  .td-quick-card {
+    padding: 10px 12px;
+  }
+
+  .td-quick-icon-wrap {
+    width: 29px;
+    height: 29px;
+    font-size: 14px;
+  }
+
+  .td-quick-title {
+    font-size: 12.5px;
+  }
+
+  .td-quick-sub {
+    font-size: 11px;
+  }
+
+  .td-journey-card {
+    padding: 14px;
+  }
+
+  .td-journey-header {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .td-service-tag {
+    font-size: 10.5px;
+  }
+
+  .td-journey-status,
+  .td-operator-sub,
+  .td-meta-sub {
+    font-size: 11.5px;
+  }
+
+  .td-operator-name {
+    font-size: 13px;
+  }
+
+  .td-route-title {
+    font-size: 15.5px;
+    gap: 6px;
+  }
+
+  .td-timeline-grid {
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .td-time-val {
+    font-size: 16px;
+  }
+
+  .td-station-title {
+    font-size: 12px;
+  }
+
+  .td-sub-info {
+    font-size: 11px;
+  }
+
+  .td-track-col {
+    min-width: 92px;
+  }
+
+  .td-amenities-row {
+    gap: 10px;
+    padding: 7px 10px;
+    margin-bottom: 12px;
+    font-size: 11.5px;
+  }
+
+  .td-manifest-title {
+    font-size: 12.5px;
+    margin-bottom: 6px;
+  }
+
+  .td-table {
+    font-size: 12px;
+  }
+
+  .td-table th,
+  .td-table td {
+    padding: 7px 10px;
+  }
+
+  .td-train-pnr-card,
+  .td-bus-driver-card {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .td-train-pnr-code {
+    font-size: 14.5px;
+  }
+
+  .td-note-box {
+    padding: 9px 11px;
+    font-size: 11.5px;
+  }
+
+  .td-return-strip,
+  .td-contact-card {
+    padding: 12px;
+  }
+
+  .td-date-card {
+    min-width: 92px;
+    padding: 7px 9px;
+  }
+
+  .td-btn-blue,
+  .td-btn-blue-outline {
+    font-size: 12px;
+    padding: 7px 13px;
+  }
+}
+
+@media (max-width: 678px) {
+  .td-page {
+    padding: 72px 0 28px;
+  }
+
+  .td-container {
+    padding: 0 15px;
+  }
+
+  .td-quick-actions-bar {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .td-journey-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .td-journey-operator {
+    text-align: left;
+  }
+
+  .td-timeline-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
   .td-time-block.is-dest {
     align-items: flex-start;
     text-align: left;
+  }
+
+  .td-track-col {
+    align-items: flex-start;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .td-dual-actions-row {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 575px) {
+  .td-page {
+    padding: 66px 0 22px;
+  }
+
+  .td-top-bar {
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .td-back-arrow-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .td-back-text {
+    font-size: 12px;
+  }
+
+  .td-status-badge,
+  .td-ref-pill {
+    font-size: 10.5px;
+    padding: 2px 7px;
+  }
+
+  .td-type-switcher {
+    gap: 3px;
+    padding: 2.5px;
+    margin-bottom: 10px;
+  }
+
+  .td-type-tab {
+    padding: 4.5px 9px;
+    font-size: 11.5px;
+  }
+
+  .td-main-content {
+    gap: 10px;
+  }
+
+  .td-mobile-summary-bar {
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .td-mobile-summary-label {
+    font-size: 11.5px;
+  }
+
+  .td-mobile-summary-val {
+    font-size: 14.5px;
+  }
+
+  .td-mobile-summary-tag {
+    font-size: 10px;
+  }
+
+  .td-summary-trigger-btn {
+    padding: 5.5px 10px;
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  /* Full-width Sidebar Drawer when opened at <= 575px */
+  .td-sidebar {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    border-left: 0;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .td-card,
+  .td-promo-box {
+    padding: 11px;
+  }
+
+  .td-card-title {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .td-fare-total-val {
+    font-size: 18px;
+  }
+
+  .td-quick-card {
+    padding: 8.5px 10px;
+  }
+
+  .td-quick-left {
+    gap: 8px;
+  }
+
+  .td-quick-icon-wrap {
+    width: 27px;
+    height: 27px;
+  }
+
+  .td-quick-title {
+    font-size: 12px;
+  }
+
+  .td-quick-sub {
+    font-size: 10.5px;
+  }
+
+  .td-journey-card {
+    padding: 11px;
+  }
+
+  .td-journey-header {
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+  }
+
+  .td-journey-tag-row {
+    gap: 6px;
+  }
+
+  .td-service-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .td-journey-status,
+  .td-operator-sub,
+  .td-meta-sub {
+    font-size: 11px;
+  }
+
+  .td-operator-name {
+    font-size: 12.5px;
+  }
+
+  .td-route-title {
+    font-size: 14px;
+  }
+
+  .td-timeline-grid {
+    gap: 8px;
+    padding: 9px 10px;
+    margin-bottom: 10px;
+  }
+
+  .td-time-val {
+    font-size: 15px;
+  }
+
+  .td-station-title {
+    font-size: 11.5px;
+  }
+
+  .td-sub-info {
+    font-size: 10.5px;
+  }
+
+  .td-duration-pill {
+    font-size: 10px;
+    padding: 1.5px 7px;
+  }
+
+  .td-amenities-row {
+    gap: 7px;
+    padding: 6px 9px;
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+
+  .td-manifest-wrap {
+    margin-top: 9px;
+  }
+
+  .td-manifest-title {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+
+  .td-table {
+    font-size: 11.5px;
+  }
+
+  .td-table th,
+  .td-table td {
+    padding: 6px 8px;
+  }
+
+  .td-aircraft-note {
+    margin-top: 6px;
+    font-size: 11px;
+  }
+
+  .td-train-pnr-card,
+  .td-bus-driver-card {
+    padding: 9px 10px;
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  .td-train-pnr-code {
+    font-size: 13.5px;
+  }
+
+  .td-train-pnr-sub,
+  .td-bus-driver-label {
+    font-size: 11px;
+  }
+
+  .td-bus-driver-name {
+    font-size: 12px;
+  }
+
+  .td-dual-actions-row {
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .td-btn-blue,
+  .td-btn-blue-outline {
+    font-size: 11.5px;
+    padding: 6.5px 10px;
+  }
+
+  .td-note-box {
+    padding: 8px 10px;
+    font-size: 11px;
+    margin-top: 10px;
+  }
+
+  .td-return-strip,
+  .td-contact-card {
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .td-return-header,
+  .td-contact-heading {
+    font-size: 12.5px;
+  }
+
+  .td-return-sub,
+  .td-contact-sub {
+    font-size: 11px;
+    margin-bottom: 7px;
+  }
+
+  .td-contact-sub {
+    margin-bottom: 0;
+  }
+
+  .td-contact-items-wrap {
+    gap: 8px 12px;
+  }
+
+  .td-contact-item {
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  .td-date-cards-scroll {
+    gap: 6px;
+  }
+
+  .td-date-card {
+    min-width: 84px;
+    padding: 6px 8px;
+  }
+
+  .td-date-label {
+    font-size: 11px;
+  }
+
+  .td-date-price {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 450px) {
+  .td-page {
+    padding: 60px 0 16px;
+  }
+
+  .td-container {
+    padding: 0 10px;
+  }
+
+  .td-top-bar {
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+  }
+
+  .td-back-link {
+    gap: 6px;
+  }
+
+  .td-back-arrow-btn {
+    width: 22px;
+    height: 22px;
+  }
+
+  .td-back-arrow-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .td-back-text {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .td-top-actions {
+    gap: 5px;
+  }
+
+  .td-status-badge,
+  .td-ref-pill {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 6px;
+    gap: 4px;
+  }
+
+  .td-type-switcher {
+    gap: 2px;
+    padding: 2px;
+    margin-bottom: 8px;
+  }
+
+  .td-type-tab {
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 400;
+    gap: 4px;
+  }
+
+  .td-type-tab.is-active {
+    font-weight: 500;
+  }
+
+  .td-main-content {
+    gap: 8px;
+  }
+
+  .td-mobile-summary-bar {
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+
+  .td-mobile-summary-meta {
+    gap: 4px;
+  }
+
+  .td-mobile-summary-label {
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .td-mobile-summary-val {
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .td-mobile-summary-tag {
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .td-summary-trigger-btn {
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 500;
+    gap: 4px;
+  }
+
+  .td-summary-trigger-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .td-sidebar {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .td-drawer-header {
+    padding-bottom: 8px;
+  }
+
+  .td-drawer-title-group {
+    font-size: 13.5px;
+    font-weight: 500;
+    gap: 6px;
+  }
+
+  .td-drawer-close-btn {
+    width: 27px;
+    height: 27px;
+  }
+
+  .td-card,
+  .td-promo-box {
+    padding: 10px;
+  }
+
+  .td-card-title {
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-bottom: 7px;
+  }
+
+  .td-fare-total-label,
+  .td-fare-breakdown,
+  .td-promo-text {
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .td-fare-total-val {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .td-saving-pill {
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 4px 7px;
+    margin-bottom: 8px;
+  }
+
+  .td-fare-row strong,
+  .td-promo-heading {
+    font-weight: 500;
+  }
+
+  .td-action-item {
+    padding: 7px 9px;
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .td-quick-actions-bar {
+    gap: 6px;
+  }
+
+  .td-quick-card {
+    padding: 7px 9px;
+  }
+
+  .td-quick-left {
+    gap: 7px;
+  }
+
+  .td-quick-icon-wrap {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+
+  .td-quick-title {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .td-quick-sub {
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .td-journey-card {
+    padding: 9px 10px;
+  }
+
+  .td-journey-header {
+    gap: 5px;
+    margin-bottom: 7px;
+    padding-bottom: 6px;
+  }
+
+  .td-journey-tag-row {
+    gap: 5px;
+  }
+
+  .td-service-tag {
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 1.5px 5.5px;
+  }
+
+  .td-journey-status {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .td-route-title {
+    font-size: 13px;
+    font-weight: 500;
+    gap: 4px;
+    margin-top: 3px;
+  }
+
+  .td-meta-sub {
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .td-operator-name {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .td-operator-sub {
+    font-size: 10.5px;
+    font-weight: 400;
+  }
+
+  .td-timeline-grid {
+    gap: 6px;
+    padding: 8px 9px;
+    margin-bottom: 8px;
+  }
+
+  .td-time-val {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .td-station-title {
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  .td-sub-info {
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .td-track-col {
+    gap: 2px;
+  }
+
+  .td-duration-pill {
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 1px 6px;
+  }
+
+  .td-amenities-row {
+    gap: 4px 8px;
+    padding: 5.5px 8px;
+    margin-bottom: 8px;
+    font-size: 10.5px;
+  }
+
+  .td-amenity-item {
+    font-weight: 400;
+    gap: 4px;
+  }
+
+  .td-amenity-item strong {
+    font-weight: 500;
+  }
+
+  .td-manifest-wrap {
+    margin-top: 7px;
+  }
+
+  .td-manifest-title {
+    font-size: 11.5px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .td-table {
+    font-size: 10.5px;
+  }
+
+  .td-table th {
+    padding: 5.5px 7px;
+    font-weight: 500;
+  }
+
+  .td-table td {
+    padding: 5.5px 7px;
+    font-weight: 400;
+  }
+
+  .td-table td strong {
+    font-weight: 500;
+  }
+
+  .td-aircraft-note {
+    margin-top: 5px;
+    font-size: 10px;
+  }
+
+  .td-train-pnr-card,
+  .td-bus-driver-card {
+    padding: 8px 9px;
+    gap: 6px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+
+  .td-train-pnr-row {
+    gap: 5px;
+  }
+
+  .td-train-pnr-code {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .td-train-pnr-sub,
+  .td-bus-driver-label {
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .td-bus-driver-name {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .td-dual-actions-row {
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .td-btn-blue,
+  .td-btn-blue-outline {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 9px;
+    gap: 4px;
+  }
+
+  .td-compact-action-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .td-note-box {
+    padding: 7px 8px;
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.38;
+    margin-top: 8px;
+  }
+
+  .td-return-strip,
+  .td-contact-card {
+    padding: 9px;
+    gap: 6px;
+  }
+
+  .td-return-header,
+  .td-contact-heading {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .td-return-sub,
+  .td-contact-sub {
+    font-size: 10.5px;
+    font-weight: 400;
+  }
+
+  .td-return-sub {
+    margin-bottom: 6px;
+  }
+
+  .td-date-cards-scroll {
+    gap: 5px;
+    padding-bottom: 2px;
+  }
+
+  .td-date-card {
+    min-width: 78px;
+    padding: 5.5px 7px;
+  }
+
+  .td-date-label,
+  .td-date-price {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .td-contact-items-wrap {
+    gap: 4px 10px;
+  }
+
+  .td-contact-item {
+    font-size: 10.5px;
+    gap: 4px;
+  }
+
+  .td-contact-item strong {
+    font-weight: 500;
   }
 }

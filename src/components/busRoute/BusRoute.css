@@ -23,29 +23,10 @@
    ========================================================================== */
 
 .busroute-section-header {
-  margin-bottom: 16px;
-}
-
-.busroute-header-top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.busroute-title-group {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  max-width: 780px;
-}
-
-.busroute-title-track-wrap {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
+  gap: 5px;
+  margin-bottom: 16px;
 }
 
 .busroute-section-heading {
@@ -67,11 +48,24 @@
   -webkit-text-fill-color: transparent;
 }
 
+.busroute-header-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .busroute-section-desc {
+  flex: 1;
+  min-width: 0;
   font-size: 14.5px;
   color: #64748b;
   line-height: 1.5;
   margin: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Interactive Route Filter Pills (6px Radius) */
@@ -345,9 +339,10 @@
   line-height: 1.1;
 }
 
-/* Footer Row: Operator + Starting Fare + View Buses CTA */
+/* Footer Row: Operator + Starting Fare + View Buses CTA (Always 1 Flex Line) */
 .busroute-card-footer {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -357,14 +352,16 @@
 
 .busroute-meta-left {
   display: flex;
+  flex: 1;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
   min-width: 0;
 }
 
 .busroute-operator-pill {
   display: inline-flex;
+  flex: 0 1 auto;
   align-items: center;
   gap: 5px;
   padding: 4px 8px;
@@ -375,6 +372,7 @@
   font-weight: 500;
   color: #475569;
   min-width: 0;
+  overflow: hidden;
 }
 
 .busroute-operator-pill svg {
@@ -390,6 +388,7 @@
 
 .busroute-fare-badge {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 4px;
   padding: 4px 8px;
@@ -445,13 +444,16 @@
 }
 
 /* ==========================================================================
-   Responsive Adaptations
+   Responsive Breakpoints
    ========================================================================== */
 
-@media (max-width: 1080px) {
-  .busroute-header-top {
-    flex-direction: column;
-    align-items: flex-start;
+@media (max-width: 1299px) {
+  .skyroute-busroute-container {
+    max-width: 1024px;
+  }
+
+  .busroute-card {
+    padding: 10px 12px 10px 10px;
     gap: 12px;
   }
 
@@ -467,35 +469,110 @@
   .busroute-track-mid {
     min-width: 88px;
   }
-}
 
-@media (max-width: 991px) {
-  .skyroute-busroute-section {
-    padding: 16px 0 20px 0;
+  .busroute-operator-pill,
+  .busroute-fare-badge {
+    padding: 3.5px 7px;
+    font-size: 11px;
   }
 
-  .busroute-section-heading {
-    font-size: 24px;
+  .busroute-view-btn {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .skyroute-busroute-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+  }
+
+  .busroute-header-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .busroute-section-desc {
+    width: 100%;
   }
 
   .busroute-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 876px) {
+  .skyroute-busroute-section {
+    padding: 8px 0;
+  }
+
+  .skyroute-busroute-container {
+    padding: 0 30px;
+  }
+
+  .busroute-section-header {
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
   .busroute-section-heading {
-    font-size: 22px;
-    white-space: normal;
+    font-size: 23px;
   }
 
   .busroute-section-desc {
     font-size: 13.5px;
   }
 
+  .busroute-filter-pill {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .busroute-grid {
+    gap: 12px;
+  }
+
+  .busroute-card {
+    padding: 10px 12px 10px 10px;
+    gap: 12px;
+  }
+
+  .busroute-card-media {
+    width: 98px;
+    height: 98px;
+  }
+
+  .busroute-fleet-badge {
+    font-size: 10px;
+    padding: 2.5px 5px;
+  }
+
+  .busroute-city-name {
+    font-size: 15.5px;
+  }
+}
+
+@media (max-width: 678px) {
+  .skyroute-busroute-container {
+    padding: 0 15px;
+  }
+
+  .busroute-section-heading {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  .busroute-section-desc {
+    font-size: 13px;
+  }
+
   .busroute-filter-bar {
-    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -503,25 +580,82 @@
   .busroute-filter-bar::-webkit-scrollbar {
     display: none;
   }
+
+  .busroute-card-media {
+    width: 92px;
+    height: 92px;
+  }
+
+  .busroute-corridor {
+    gap: 8px;
+  }
+
+  .busroute-city-name {
+    font-size: 15px;
+  }
+
+  .busroute-track-mid {
+    min-width: 74px;
+  }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 575px) {
+  .skyroute-busroute-section {
+    padding: 6px 0;
+  }
+
+  .busroute-section-header {
+    gap: 3px;
+    margin-bottom: 10px;
+  }
+
+  .busroute-section-heading {
+    font-size: 18px;
+  }
+
+  .busroute-header-bottom {
+    gap: 8px;
+  }
+
+  .busroute-section-desc {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .busroute-filter-bar {
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .busroute-filter-pill {
+    padding: 4.5px 9px;
+    font-size: 11.5px;
+  }
+
+  .busroute-grid {
+    gap: 10px;
+  }
+
   .busroute-card {
-    padding: 10px;
-    gap: 11px;
+    padding: 9px;
+    gap: 10px;
   }
 
   .busroute-card-media {
-    width: 90px;
-    height: 90px;
+    width: 84px;
+    height: 84px;
   }
 
   .busroute-fleet-badge {
     left: 4px;
     right: 4px;
     bottom: 4px;
-    font-size: 9.5px;
     padding: 2px 4px;
+    font-size: 9px;
+  }
+
+  .busroute-card-body {
+    gap: 7px;
   }
 
   .busroute-corridor {
@@ -529,20 +663,186 @@
   }
 
   .busroute-city-name {
-    font-size: 14.5px;
+    font-size: 14px;
   }
 
   .busroute-track-mid {
-    min-width: 68px;
+    min-width: 64px;
+  }
+
+  .busroute-bus-badge {
+    width: 19px;
+    height: 19px;
   }
 
   .busroute-card-footer {
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-wrap: nowrap;
+    padding-top: 7px;
+    gap: 6px;
+  }
+
+  .busroute-meta-left {
+    gap: 5px;
+  }
+
+  .busroute-operator-pill,
+  .busroute-fare-badge {
+    padding: 3px 6.5px;
+    font-size: 10.5px;
+  }
+
+  .busroute-fare-badge strong {
+    font-size: 11.5px;
   }
 
   .busroute-view-btn {
-    padding: 6px 11px;
-    font-size: 12px;
+    padding: 5.5px 10px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 450px) {
+  .skyroute-busroute-section {
+    padding: 4px 0;
+  }
+
+  .skyroute-busroute-container {
+    padding: 0 10px;
+  }
+
+  .busroute-section-header {
+    gap: 2px;
+    margin-bottom: 8px;
+  }
+
+  .busroute-section-heading {
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .busroute-heading-highlight {
+    font-weight: 500;
+  }
+
+  .busroute-header-bottom {
+    gap: 6px;
+  }
+
+  .busroute-section-desc {
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .busroute-filter-pill {
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .busroute-grid {
+    gap: 8px;
+  }
+
+  .busroute-card {
+    padding: 8px;
+    gap: 9px;
+  }
+
+  .busroute-card-media {
+    width: 76px;
+    height: 76px;
+  }
+
+  .busroute-fleet-badge {
+    font-size: 8.5px;
+    font-weight: 500;
+    padding: 2px 3px;
+    gap: 3.5px;
+  }
+
+  .busroute-live-dot {
+    width: 4.5px;
+    height: 4.5px;
+  }
+
+  .busroute-card-body {
+    gap: 6px;
+  }
+
+  .busroute-stop-label {
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .busroute-city-name {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .busroute-track-mid {
+    min-width: 56px;
+    gap: 2px;
+  }
+
+  .busroute-duration-tag {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .busroute-distance-tag {
+    font-size: 9.5px;
+    font-weight: 400;
+  }
+
+  .busroute-bus-badge {
+    width: 18px;
+    height: 18px;
+  }
+
+  .busroute-bus-badge svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .busroute-card-footer {
+    flex-wrap: nowrap;
+    padding-top: 5px;
+    gap: 4px;
+  }
+
+  .busroute-meta-left {
+    gap: 4px;
+  }
+
+  .busroute-operator-pill,
+  .busroute-fare-badge {
+    padding: 2px 4.5px;
+    font-size: 9px;
+    font-weight: 400;
+    gap: 3px;
+  }
+
+  .busroute-operator-pill svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .busroute-fare-badge strong {
+    font-size: 9.5px;
+    font-weight: 600;
+  }
+
+  .busroute-view-btn {
+    padding: 4px 7px;
+    font-size: 9.5px;
+    font-weight: 500;
+    gap: 3px;
+  }
+
+  .busroute-btn-arrow {
+    width: 10px;
+    height: 10px;
   }
 }

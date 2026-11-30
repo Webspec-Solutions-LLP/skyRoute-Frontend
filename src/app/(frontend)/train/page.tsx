@@ -531,29 +531,29 @@ export default function TrainPage() {
                 sticky: true,
                 momentum: true,
               }}
-              slidesPerView={1.25}
-              spaceBetween={14}
+              slidesPerView={1.5}
+              spaceBetween={8}
               grabCursor={true}
               simulateTouch={true}
               watchOverflow={true}
               breakpoints={{
-                480: {
-                  slidesPerView: 1.85,
+                451: {
+                  slidesPerView: 2.1,
+                  spaceBetween: 10,
+                },
+                576: {
+                  slidesPerView: 3.1,
+                  spaceBetween: 12,
+                },
+                877: {
+                  slidesPerView: 3.6,
                   spaceBetween: 14,
                 },
-                640: {
-                  slidesPerView: 2.4,
+                1100: {
+                  slidesPerView: 4.85,
                   spaceBetween: 16,
                 },
-                768: {
-                  slidesPerView: 3.1,
-                  spaceBetween: 16,
-                },
-                992: {
-                  slidesPerView: 4.1,
-                  spaceBetween: 16,
-                },
-                1200: {
+                1300: {
                   slidesPerView: 4.85,
                   spaceBetween: 16,
                 },
@@ -851,14 +851,7 @@ export default function TrainPage() {
           )}
         </div>
       </section>
-
-      {/* Popular Train Routes in India */}
       <TrainRoute />
-
-      {/* =========================================================================
-          IRCTC TRAIN TICKET BOOKING GUIDE & RULES (1320px Standard Container)
-          Sequential (Por Por) Layout with Mini Headings | No Tab System | No Description
-          ========================================================================= */}
       <section className="skyroute-train-guide-section" aria-label="IRCTC Train Ticket Booking Guide & Rules">
         <div className="skyroute-train-guide-container">
           {/* Main Section Header (Clean Title Only, No Description) */}

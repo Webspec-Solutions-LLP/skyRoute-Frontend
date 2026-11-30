@@ -193,7 +193,7 @@ export default function AboutUsPage() {
             4. Milestones & Journey
             ========================================================================== */}
         <section className="about-timeline-card">
-          <div className="about-section-header" style={{ marginBottom: "16px" }}>
+          <div className="about-section-header about-timeline-header">
             <span className="about-section-tag">Our Growth</span>
             <h2 className="about-section-title">The SkyRoute Journey</h2>
             <p className="about-section-sub">

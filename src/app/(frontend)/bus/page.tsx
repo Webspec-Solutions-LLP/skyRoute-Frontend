@@ -30,7 +30,8 @@ export default function BusPage() {
           <div className="bus-info-block">
             <div className="bus-info-header">
               <h2 className="bus-info-heading">
-                How to Book Bus Tickets Online on <span className="bus-info-highlight">SkyRoute</span>
+                How to Book Bus Tickets Online on{" "}
+                <span className="bus-info-highlight">SkyRoute</span>
               </h2>
               <p className="bus-info-subtitle">
                 Booking bus tickets on SkyRoute is fast, simple, and secure. Follow these 6 quick steps to complete your reservation in minutes.
@@ -193,7 +194,8 @@ export default function BusPage() {
           <div className="bus-info-block">
             <div className="bus-info-header">
               <h2 className="bus-info-heading">
-                Last Hour <span className="bus-info-highlight">Bus Ticket Booking</span>
+                Last Hour{" "}
+                <span className="bus-info-highlight">Bus Ticket Booking</span>
               </h2>
             </div>
 
@@ -284,7 +286,8 @@ export default function BusPage() {
           <div className="bus-info-block">
             <div className="bus-info-header">
               <h2 className="bus-info-heading">
-                Bus Ticket Booking Tips for a <span className="bus-info-highlight">Better Travel Experience</span>
+                Bus Ticket Booking Tips for a{" "}
+                <span className="bus-info-highlight">Better Travel Experience</span>
               </h2>
               <p className="bus-info-subtitle">
                 Keep these essential travel points in mind to secure the best seats, avoid rush-hour delays, and travel with peace of mind.
@@ -434,7 +437,8 @@ export default function BusPage() {
           <div className="bus-info-block">
             <div className="bus-info-header">
               <h2 className="bus-info-heading">
-                Online Bus Booking on SkyRoute: <span className="bus-info-highlight">Key Advantages</span>
+                Online Bus Booking on SkyRoute:{" "}
+                <span className="bus-info-highlight">Key Advantages</span>
               </h2>
             </div>
 

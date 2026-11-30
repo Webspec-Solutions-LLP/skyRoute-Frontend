@@ -241,6 +241,28 @@
   font-weight: 600;
 }
 
+.mytrips-nav-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.mytrips-nav-count.is-active {
+  color: #0284c7;
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+}
+
+/* Mobile Filter Controls (Hidden on Desktop >= 1100px) */
+.mytrips-mobile-filter-bar,
+.mytrips-filter-backdrop,
+.mytrips-drawer-header {
+  display: none;
+}
+
 .mytrips-nav-item-left {
   display: flex;
   align-items: center;
@@ -688,39 +710,855 @@
   color: var(--mytrips-blue-700);
 }
 
-/* RESPONSIVE BREAKPOINTS */
-@media (max-width: 960px) {
-  .mytrips-grid-layout {
-    grid-template-columns: 1fr;
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1299px) {
+  .mytrips-container {
+    max-width: 1024px;
   }
-  .mytrips-sidebar {
-    position: static;
-    max-height: none;
-    overflow-y: visible;
+
+  .mytrips-grid-layout {
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .mytrips-trip-card {
+    padding: 11px 14px;
+    gap: 14px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1099px) {
   .mytrips-container {
-    padding: 0 16px;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
   }
+
+  .mytrips-mobile-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    margin-bottom: 14px;
+    background: #ffffff;
+    border: 1px solid var(--mytrips-slate-200);
+    border-radius: var(--mytrips-radius);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+
+  .mytrips-mobile-filter-summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  .mytrips-mobile-filter-label {
+    color: var(--mytrips-slate-500);
+    font-weight: 500;
+  }
+
+  .mytrips-mobile-filter-value {
+    color: var(--mytrips-slate-900);
+    font-weight: 600;
+  }
+
+  .mytrips-mobile-filter-count {
+    color: var(--mytrips-blue-600);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .mytrips-filter-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 0;
+    border-radius: var(--mytrips-radius);
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.22);
+    transition: background 0.16s ease, transform 0.15s ease;
+  }
+
+  .mytrips-filter-trigger-btn:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+  }
+
+  .mytrips-filter-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+
+  .mytrips-filter-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mytrips-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Move Sidebar Section Off-Canvas: Opens Right-to-Left in Slow Motion */
+  .mytrips-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 1100;
+    box-sizing: border-box;
+    width: 340px;
+    max-width: 92vw;
+    height: 100vh;
+    max-height: 100vh;
+    padding: 14px;
+    background: #f8fafc;
+    border-left: 1px solid var(--mytrips-slate-200);
+    border-radius: 6px 0 0 6px;
+    box-shadow: -12px 0 36px rgba(15, 23, 42, 0.2);
+    overflow-y: auto;
+    transform: translate3d(100%, 0, 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.65s ease;
+    will-change: transform;
+  }
+
+  .mytrips-sidebar.is-open {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mytrips-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--mytrips-slate-200);
+  }
+
+  .mytrips-drawer-heading-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--mytrips-slate-900);
+  }
+
+  .mytrips-drawer-heading-group svg {
+    color: var(--mytrips-blue-600);
+  }
+
+  .mytrips-drawer-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--mytrips-radius);
+    border: 1px solid var(--mytrips-slate-200);
+    background: #ffffff;
+    color: var(--mytrips-slate-700);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .mytrips-drawer-close-btn:hover {
+    background: #f1f5f9;
+    color: var(--mytrips-slate-900);
+  }
+}
+
+@media (max-width: 876px) {
+  .mytrips-page {
+    padding: 82px 0 36px;
+  }
+
+  .mytrips-container {
+    padding: 0 30px;
+  }
+
+  .mytrips-header-bar {
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+
+  .mytrips-page-title {
+    font-size: 18px;
+    gap: 7px;
+  }
+
+  .mytrips-page-title-badge {
+    width: 28px;
+    height: 28px;
+  }
+
+  .mytrips-page-title-badge svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .mytrips-page-subtitle {
+    font-size: 12px;
+  }
+
+  .mytrips-status-tab {
+    padding: 5px 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .mytrips-count-badge {
+    font-size: 10.5px;
+    padding: 1px 5px;
+  }
+
+  .mytrips-mobile-filter-bar {
+    padding: 8px 11px;
+    margin-bottom: 12px;
+  }
+
+  .mytrips-mobile-filter-summary {
+    font-size: 12.5px;
+  }
+
+  .mytrips-filter-trigger-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .mytrips-content-area {
+    gap: 13px;
+  }
+
+  .mytrips-trip-card {
+    padding: 11px 13px;
+    gap: 12px;
+  }
+
+  .mytrips-trip-main {
+    gap: 11px;
+  }
+
+  .mytrips-avatar-circle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mytrips-avatar-circle svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .mytrips-route-title {
+    font-size: 14px;
+  }
+
+  .mytrips-route-arrow {
+    font-size: 12.5px;
+  }
+
+  .mytrips-type-pill,
+  .mytrips-status-chip {
+    font-size: 10px;
+  }
+
+  .mytrips-details-row,
+  .mytrips-passengers-row {
+    font-size: 11.5px;
+  }
+
+  .mytrips-seat-tag {
+    font-size: 11px;
+  }
+
+  .mytrips-date-text,
+  .mytrips-view-btn {
+    font-size: 12px;
+  }
+
+  .mytrips-empty-state {
+    padding: 28px 16px;
+  }
+
+  .mytrips-footer-callout {
+    margin-top: 16px;
+    padding-top: 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 678px) {
+  .mytrips-page {
+    padding: 74px 0 30px;
+  }
+
+  .mytrips-container {
+    padding: 0 15px;
+  }
+
   .mytrips-header-bar {
     flex-direction: column;
     align-items: flex-start;
   }
+
   .mytrips-status-tabs {
     width: 100%;
     overflow-x: auto;
     justify-content: flex-start;
+    scrollbar-width: none;
   }
+
+  .mytrips-status-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
   .mytrips-trip-card {
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
   }
+
+  .mytrips-trip-main {
+    width: 100%;
+  }
+
   .mytrips-trip-aside {
     width: 100%;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    text-align: left;
     border-top: 1px solid var(--mytrips-slate-100);
+    padding-top: 8px;
+  }
+}
+
+@media (max-width: 575px) {
+  .mytrips-page {
+    padding: 68px 0 22px;
+  }
+
+  .mytrips-header-bar {
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .mytrips-page-title {
+    font-size: 16.5px;
+  }
+
+  .mytrips-page-title-badge {
+    width: 26px;
+    height: 26px;
+  }
+
+  .mytrips-page-subtitle {
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .mytrips-status-tabs {
+    gap: 3px;
+    padding: 2.5px;
+  }
+
+  .mytrips-status-tab {
+    padding: 4.5px 9px;
+    font-size: 11.5px;
+  }
+
+  .mytrips-mobile-filter-bar {
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .mytrips-mobile-filter-summary {
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .mytrips-mobile-filter-count {
+    font-size: 11px;
+  }
+
+  .mytrips-filter-trigger-btn {
+    padding: 5.5px 10px;
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  /* Full-width Sidebar Drawer when opened at <= 575px */
+  .mytrips-sidebar {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    border-left: 0;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .mytrips-nav-card {
+    padding: 8px;
+  }
+
+  .mytrips-nav-header {
+    padding: 3px 4px 8px;
+    margin-bottom: 5px;
+  }
+
+  .mytrips-nav-title {
+    font-size: 13px;
+  }
+
+  .mytrips-nav-btn {
+    padding: 5px 7px;
+    font-size: 12.5px;
+  }
+
+  .mytrips-icon-box {
+    width: 27px;
+    height: 27px;
+  }
+
+  .mytrips-support-card {
+    padding: 10px;
+  }
+
+  .mytrips-content-area {
+    gap: 11px;
+  }
+
+  .mytrips-month-section {
+    gap: 6px;
+  }
+
+  .mytrips-month-header {
+    font-size: 11px;
+  }
+
+  .mytrips-trip-card {
+    padding: 10px 11px;
+    gap: 8px;
+  }
+
+  .mytrips-trip-main {
+    gap: 10px;
+  }
+
+  .mytrips-avatar-circle {
+    width: 33px;
+    height: 33px;
+  }
+
+  .mytrips-avatar-circle svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .mytrips-route-row {
+    gap: 6px;
+  }
+
+  .mytrips-route-title {
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  .mytrips-details-row {
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .mytrips-passengers-row {
+    font-size: 11px;
+  }
+
+  .mytrips-seat-tag {
+    font-size: 10.5px;
+    padding: 1.5px 5px;
+  }
+
+  .mytrips-trip-aside {
+    padding-top: 7px;
+    gap: 6px;
+  }
+
+  .mytrips-date-text,
+  .mytrips-view-btn {
+    font-size: 11.5px;
+  }
+
+  .mytrips-empty-state {
+    padding: 22px 12px;
+  }
+
+  .mytrips-empty-icon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 9px;
+  }
+
+  .mytrips-empty-title {
+    font-size: 14.5px;
+  }
+
+  .mytrips-empty-desc {
+    font-size: 11.5px;
+    margin-bottom: 12px;
+  }
+
+  .mytrips-btn-blue,
+  .mytrips-btn-blue-outline {
+    font-size: 12px;
+    padding: 6.5px 12px;
+  }
+
+  .mytrips-footer-callout {
+    margin-top: 12px;
     padding-top: 10px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 450px) {
+  .mytrips-page {
+    padding: 62px 0 16px;
+  }
+
+  .mytrips-container {
+    padding: 0 10px;
+  }
+
+  .mytrips-header-bar {
+    gap: 7px;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+  }
+
+  .mytrips-title-area {
+    gap: 1px;
+  }
+
+  .mytrips-page-title {
+    font-size: 15px;
+    font-weight: 500;
+    gap: 6px;
+  }
+
+  .mytrips-page-title-badge {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mytrips-page-title-badge svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .mytrips-page-subtitle {
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .mytrips-status-tabs {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .mytrips-status-tab {
+    padding: 4px 7.5px;
+    font-size: 11px;
+    font-weight: 400;
+    gap: 3px;
+  }
+
+  .mytrips-status-tab.is-active {
+    font-weight: 500;
+  }
+
+  .mytrips-count-badge {
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 1px 4.5px;
+  }
+
+  .mytrips-mobile-filter-bar {
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+
+  .mytrips-mobile-filter-summary {
+    font-size: 11px;
+    gap: 3px;
+  }
+
+  .mytrips-mobile-filter-label {
+    font-weight: 400;
+  }
+
+  .mytrips-mobile-filter-value,
+  .mytrips-mobile-filter-count {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .mytrips-filter-trigger-btn {
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 500;
+    gap: 4px;
+  }
+
+  .mytrips-filter-trigger-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .mytrips-sidebar {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .mytrips-drawer-header {
+    padding-bottom: 8px;
+  }
+
+  .mytrips-drawer-heading-group {
+    font-size: 13.5px;
+    font-weight: 500;
+    gap: 6px;
+  }
+
+  .mytrips-drawer-close-btn {
+    width: 27px;
+    height: 27px;
+  }
+
+  .mytrips-nav-card {
+    padding: 7px;
+  }
+
+  .mytrips-nav-header {
+    padding: 2px 4px 6px;
+    margin-bottom: 4px;
+  }
+
+  .mytrips-nav-title {
+    font-size: 12.5px;
+    font-weight: 500;
+    gap: 6px;
+  }
+
+  .mytrips-nav-list {
+    gap: 2px;
+  }
+
+  .mytrips-nav-btn {
+    padding: 5px 6px;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .mytrips-nav-btn.is-active {
+    font-weight: 500;
+  }
+
+  .mytrips-nav-item-left {
+    gap: 6px;
+  }
+
+  .mytrips-icon-box {
+    width: 25px;
+    height: 25px;
+  }
+
+  .mytrips-nav-count {
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 1.5px 6px;
+  }
+
+  .mytrips-support-card {
+    padding: 9px;
+  }
+
+  .mytrips-support-title {
+    font-size: 12px;
+    font-weight: 500;
+    gap: 5px;
+  }
+
+  .mytrips-support-desc {
+    font-size: 11px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+
+  .mytrips-support-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    gap: 4px;
+  }
+
+  .mytrips-content-area {
+    gap: 9px;
+  }
+
+  .mytrips-month-section {
+    gap: 5px;
+  }
+
+  .mytrips-month-header {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .mytrips-trip-card {
+    padding: 9px 10px;
+    gap: 7px;
+  }
+
+  .mytrips-trip-main {
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .mytrips-avatar-circle {
+    width: 30px;
+    height: 30px;
+  }
+
+  .mytrips-avatar-circle svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .mytrips-trip-info {
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .mytrips-route-row {
+    gap: 5px;
+  }
+
+  .mytrips-route-title {
+    font-size: 12.5px;
+    font-weight: 500;
+    gap: 4px;
+  }
+
+  .mytrips-route-arrow {
+    font-size: 11.5px;
+  }
+
+  .mytrips-type-pill,
+  .mytrips-status-chip {
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 1.5px 5.5px;
+  }
+
+  .mytrips-details-row {
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 400;
+  }
+
+  .mytrips-passengers-row {
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 400;
+  }
+
+  .mytrips-seat-tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 1.5px 5px;
+    gap: 3px;
+  }
+
+  .mytrips-trip-aside {
+    padding-top: 6px;
+    gap: 5px;
+  }
+
+  .mytrips-date-text {
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .mytrips-view-btn {
+    font-size: 11px;
+    font-weight: 500;
+    gap: 2px;
+  }
+
+  .mytrips-empty-state {
+    padding: 18px 10px;
+  }
+
+  .mytrips-empty-title {
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .mytrips-empty-desc {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .mytrips-btn-blue,
+  .mytrips-btn-blue-outline {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5.5px 10px;
+    gap: 4px;
+  }
+
+  .mytrips-footer-callout {
+    margin-top: 10px;
+    padding-top: 8px;
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .mytrips-footer-link {
+    font-weight: 500;
   }
 }

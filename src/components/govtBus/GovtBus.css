@@ -24,9 +24,13 @@
 
 .govtbus-section-header {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
   margin-bottom: 12px;
+  width: 100%;
 }
+
 
 .govtbus-section-heading {
   font-size: 28px;
@@ -36,6 +40,7 @@
   line-height: 1.25;
   margin: 0;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .govtbus-heading-highlight {
@@ -44,6 +49,27 @@
   background: linear-gradient(135deg, #006ce4 0%, #0284c7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+
+
+
+
+
+
+
+
+
+
+.govtbus-section-desc {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.45;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ==========================================================================
@@ -61,6 +87,10 @@
 .govtbus-swiper {
   width: 100%;
   overflow: visible !important;
+}
+
+.govtbus-swiper .swiper-wrapper {
+  align-items: stretch !important;
 }
 
 /* Stationary hover hit-zone prevents edge-hover jitter when the card shifts */
@@ -406,35 +436,291 @@
 }
 
 /* ==========================================================================
-   Responsive Adaptations
+   Responsive Breakpoints
    ========================================================================== */
 
-@media (max-width: 991px) {
-  .skyroute-govtbus-section {
-    padding: 14px 0 20px 0;
-  }
-
-  .govtbus-section-heading {
-    font-size: 24px;
+@media (max-width: 1299px) {
+  .skyroute-govtbus-container {
+    max-width: 1024px;
   }
 }
 
-@media (max-width: 768px) {
-  .govtbus-section-heading {
-    font-size: 22px;
-    white-space: normal;
+@media (max-width: 1099px) {
+  .skyroute-govtbus-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 876px) {
+  .skyroute-govtbus-section {
+    padding: 10px 0 14px;
   }
 
-  .govtbus-logo-ring {
-    width: 50px;
-    height: 50px;
+  .skyroute-govtbus-container {
+    padding: 0 30px;
+  }
+
+  .govtbus-section-header {
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .govtbus-section-heading {
+    font-size: 22px;
+  }
+
+  .govtbus-section-desc {
+    font-size: 13px;
+  }
+
+  .govtbus-media-top {
+    top: 7px;
+    left: 7px;
+    right: 7px;
+  }
+
+  .govtbus-official-pill,
+  .govtbus-state-pill {
+    font-size: 9.5px;
+    padding: 2.5px 6px;
+  }
+
+  .govtbus-body {
+    gap: 8px;
+    padding: 0 11px 10px 11px;
   }
 
   .govtbus-crest-row {
+    gap: 9px;
     margin-top: -22px;
   }
 
+  .govtbus-logo-ring {
+    width: 48px;
+    height: 48px;
+    border-width: 2.5px;
+  }
+
   .govtbus-code {
-    font-size: 15.5px;
+    font-size: 15px;
+  }
+
+  .govtbus-routes-count {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .govtbus-fullname {
+    font-size: 12px;
+    min-height: 32px;
+  }
+
+  .govtbus-footer {
+    padding: 8px 11px;
+  }
+
+  .govtbus-service-tag {
+    font-size: 10.5px;
+  }
+
+  .govtbus-book-cta {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 678px) {
+  .skyroute-govtbus-container {
+    padding: 0 15px;
+  }
+
+  .govtbus-section-heading {
+    font-size: 19.5px;
+  }
+
+  .govtbus-section-desc {
+    font-size: 12.5px;
+  }
+
+  .govtbus-swiper-wrapper {
+    padding: 6px 4px 10px 4px;
+  }
+}
+
+@media (max-width: 575px) {
+  .skyroute-govtbus-section {
+    padding: 8px 0 10px;
+  }
+
+  .govtbus-section-header {
+    gap: 3px;
+    margin-bottom: 8px;
+  }
+
+  .govtbus-section-heading {
+    font-size: 17.5px;
+  }
+
+  .govtbus-section-desc {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .govtbus-media-wrap {
+    aspect-ratio: 1 / 0.72;
+  }
+
+  .govtbus-official-pill svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .govtbus-official-pill,
+  .govtbus-state-pill {
+    font-size: 9px;
+    padding: 2px 5px;
+  }
+
+  .govtbus-body {
+    gap: 6px;
+    padding: 0 10px 8px 10px;
+  }
+
+  .govtbus-crest-row {
+    gap: 8px;
+    margin-top: -19px;
+  }
+
+  .govtbus-logo-ring {
+    width: 42px;
+    height: 42px;
+    border-width: 2px;
+  }
+
+  .govtbus-code {
+    font-size: 14px;
+  }
+
+  .govtbus-routes-count {
+    font-size: 9.5px;
+    padding: 2px 5px;
+  }
+
+  .govtbus-fullname {
+    font-size: 11.5px;
+    line-height: 1.35;
+    min-height: 31px;
+  }
+
+  .govtbus-footer {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+
+  .govtbus-service-tag {
+    font-size: 10px;
+  }
+
+  .govtbus-book-cta {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 450px) {
+  .skyroute-govtbus-section {
+    padding: 6px 0 8px;
+  }
+
+  .skyroute-govtbus-container {
+    padding: 0 10px;
+  }
+
+  .govtbus-section-header {
+    gap: 2px;
+    margin-bottom: 6px;
+  }
+
+  .govtbus-section-heading {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  .govtbus-heading-highlight {
+    font-weight: 500;
+  }
+
+  .govtbus-section-desc {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .govtbus-media-top {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+  }
+
+  .govtbus-official-pill,
+  .govtbus-state-pill {
+    font-size: 8.5px;
+    font-weight: 500;
+    padding: 2px 5px;
+  }
+
+  .govtbus-body {
+    gap: 5px;
+    padding: 0 9px 7px 9px;
+  }
+
+  .govtbus-crest-row {
+    gap: 7px;
+    margin-top: -17px;
+  }
+
+  .govtbus-logo-ring {
+    width: 38px;
+    height: 38px;
+  }
+
+  .govtbus-code {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .govtbus-routes-count {
+    font-size: 9px;
+    font-weight: 500;
+    padding: 1.5px 5px;
+  }
+
+  .govtbus-fullname {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.3;
+    min-height: 28px;
+  }
+
+  .govtbus-footer {
+    padding: 6px 9px;
+    gap: 5px;
+  }
+
+  .govtbus-service-tag {
+    font-size: 9.5px;
+    font-weight: 400;
+  }
+
+  .govtbus-book-cta {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .govtbus-cta-arrow {
+    width: 11px;
+    height: 11px;
   }
 }

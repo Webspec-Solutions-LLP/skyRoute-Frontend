@@ -258,7 +258,7 @@ export default function TrainRoute() {
                   src={hub.image}
                   alt={hub.alt}
                   fill
-                  sizes="(max-width: 768px) 110px, 140px"
+                  sizes="(max-width: 450px) 100vw, (max-width: 678px) 100vw, (max-width: 876px) 114px, (max-width: 1099px) 128px, 140px"
                   className="trainroute-square-img"
                 />
                 <div className="trainroute-media-overlay" aria-hidden="true" />

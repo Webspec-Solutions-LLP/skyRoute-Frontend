@@ -419,6 +419,26 @@
   font-weight: 600;
 }
 
+.contact-quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.contact-quick-link {
+  color: #075bd5;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: color 0.16s ease;
+}
+
+.contact-quick-link:hover {
+  color: #004bb7;
+  text-decoration: underline;
+}
+
 /* Toast Message */
 .contact-toast {
   position: fixed;
@@ -453,32 +473,733 @@
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 1024px) {
-  .contact-channels-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1299px) {
+  .sky-contact-container {
+    max-width: 1024px;
   }
+
+  .contact-hero-card {
+    padding: 36px 34px;
+  }
+
+  .contact-hero-title {
+    font-size: 29px;
+  }
+
+  .contact-channels-grid {
+    gap: 16px;
+  }
+
+  .contact-channel-card {
+    padding: 20px 18px;
+    gap: 10px;
+  }
+
   .contact-main-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 22px;
+  }
+
+  .contact-form-card {
+    padding: 28px 30px;
+  }
+
+  .contact-info-card {
+    padding: 20px 22px;
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 1099px) {
   .sky-contact-page {
-    padding: 76px 12px 48px;
+    padding: 80px 0 52px;
   }
+
+  .sky-contact-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+    gap: 26px;
+  }
+
   .contact-hero-card {
-    padding: 28px 20px;
+    padding: 32px 28px;
   }
+
+  .contact-hero-title {
+    font-size: 27px;
+  }
+
+  .contact-channels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .contact-main-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .contact-form-card {
+    padding: 26px;
+  }
+
+  .contact-sidebar-stream {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 876px) {
+  .sky-contact-page {
+    padding: 72px 0 42px;
+  }
+
+  .sky-contact-container {
+    padding: 0 30px;
+    gap: 20px;
+  }
+
+  .contact-hero-card {
+    padding: 26px 22px;
+    gap: 20px;
+  }
+
+  .contact-hero-badge {
+    padding: 4px 11px;
+    font-size: 11px;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
   .contact-hero-title {
     font-size: 24px;
+    margin-bottom: 8px;
   }
+
+  .contact-hero-desc {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .contact-hero-badges {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .contact-trust-pill {
+    padding: 4px 10px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .contact-channels-grid {
+    gap: 14px;
+  }
+
+  .contact-channel-card {
+    padding: 18px 16px;
+    gap: 9px;
+  }
+
+  .contact-channel-icon-wrap {
+    width: 38px;
+    height: 38px;
+  }
+
+  .contact-channel-icon-wrap svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .contact-channel-title {
+    font-size: 14.5px;
+  }
+
+  .contact-channel-meta {
+    font-size: 12.5px;
+  }
+
+  .contact-channel-desc {
+    font-size: 11.5px;
+  }
+
+  .contact-main-grid {
+    gap: 18px;
+  }
+
+  .contact-form-card {
+    padding: 22px 20px;
+  }
+
+  .contact-form-header {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+  }
+
+  .contact-form-header h2 {
+    font-size: 19px;
+    margin-bottom: 4px;
+  }
+
+  .contact-form-header p {
+    font-size: 12px;
+  }
+
+  .contact-fields-grid {
+    gap: 13px 16px;
+  }
+
+  .contact-field-group {
+    gap: 5px;
+  }
+
+  .contact-label {
+    font-size: 11px;
+  }
+
+  .contact-input,
+  .contact-select {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+
+  .contact-textarea {
+    height: 105px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+
+  .contact-submit-btn {
+    height: 42px;
+    padding: 0 24px;
+    font-size: 13px;
+  }
+
+  .contact-sidebar-stream {
+    gap: 14px;
+  }
+
+  .contact-info-card {
+    padding: 18px 20px;
+  }
+
+  .contact-info-card-header {
+    gap: 10px;
+    margin-bottom: 11px;
+    padding-bottom: 10px;
+  }
+
+  .contact-info-icon-pill {
+    width: 32px;
+    height: 32px;
+  }
+
+  .contact-info-card-title {
+    font-size: 14.5px;
+  }
+
+  .contact-help-list {
+    gap: 8px;
+  }
+
+  .contact-help-item {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .contact-help-bullet {
+    margin-top: 6px;
+  }
+
+  .contact-hours-table {
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .contact-quick-links {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .contact-toast {
+    bottom: 18px;
+    right: 18px;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 678px) {
+  .sky-contact-page {
+    padding: 66px 0 34px;
+  }
+
+  .sky-contact-container {
+    padding: 0 15px;
+    gap: 16px;
+  }
+
+  .contact-hero-card {
+    padding: 22px 18px;
+  }
+
+  .contact-hero-title {
+    font-size: 22px;
+  }
+
+  .contact-hero-desc {
+    font-size: 12.5px;
+  }
+
   .contact-channels-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
+
+  .contact-channel-card {
+    padding: 16px;
+    gap: 8px;
+  }
+
   .contact-form-card {
-    padding: 24px 20px;
+    padding: 18px 16px;
   }
+
+  .contact-form-header h2 {
+    font-size: 18px;
+  }
+
   .contact-fields-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .contact-info-card {
+    padding: 16px;
+  }
+
+  .contact-hour-row {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 575px) {
+  .sky-contact-page {
+    padding: 60px 0 26px;
+  }
+
+  .sky-contact-container {
+    gap: 13px;
+  }
+
+  .contact-hero-card {
+    padding: 18px 14px;
+  }
+
+  .contact-hero-badge {
+    font-size: 10.5px;
+    padding: 3.5px 9px;
+    margin-bottom: 8px;
+  }
+
+  .contact-hero-title {
+    font-size: 19.5px;
+    margin-bottom: 6px;
+  }
+
+  .contact-hero-desc {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .contact-hero-badges {
+    gap: 6px;
+    margin-top: 11px;
+  }
+
+  .contact-trust-pill {
+    padding: 3.5px 8px;
+    font-size: 10.5px;
+  }
+
+  .contact-channels-grid {
+    gap: 10px;
+  }
+
+  .contact-channel-card {
+    padding: 14px;
+    gap: 6px;
+  }
+
+  .contact-channel-icon-wrap {
+    width: 34px;
+    height: 34px;
+  }
+
+  .contact-channel-icon-wrap svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .contact-channel-title {
+    font-size: 14px;
+  }
+
+  .contact-channel-meta {
+    font-size: 12px;
+  }
+
+  .contact-channel-desc {
+    font-size: 11px;
+    line-height: 1.42;
+  }
+
+  .contact-main-grid {
+    gap: 13px;
+  }
+
+  .contact-form-card {
+    padding: 15px 14px;
+  }
+
+  .contact-form-header {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+
+  .contact-form-header h2 {
+    font-size: 16.5px;
+  }
+
+  .contact-form-header p {
+    font-size: 11.5px;
+  }
+
+  .contact-fields-grid {
+    gap: 10px;
+  }
+
+  .contact-label {
+    font-size: 10.5px;
+  }
+
+  .contact-input,
+  .contact-select {
+    height: 38px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .contact-textarea {
+    height: 92px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .contact-submit-btn {
+    width: 100%;
+    height: 39px;
+    padding: 0 18px;
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+
+  .contact-sidebar-stream {
+    gap: 10px;
+  }
+
+  .contact-info-card {
+    padding: 14px;
+  }
+
+  .contact-info-card-header {
+    gap: 8px;
+    margin-bottom: 9px;
+    padding-bottom: 8px;
+  }
+
+  .contact-info-icon-pill {
+    width: 29px;
+    height: 29px;
+  }
+
+  .contact-info-icon-pill svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .contact-info-card-title {
+    font-size: 14px;
+  }
+
+  .contact-help-list {
+    gap: 7px;
+  }
+
+  .contact-help-item {
+    gap: 7px;
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+
+  .contact-hours-table {
+    gap: 6px;
+    font-size: 11.5px;
+  }
+
+  .contact-hour-row {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    padding-bottom: 5px;
+  }
+
+  .contact-quick-links {
+    gap: 7px;
+    font-size: 11.5px;
+  }
+
+  .contact-toast {
+    left: 15px;
+    right: 15px;
+    bottom: 14px;
+    padding: 11px 14px;
+    font-size: 12px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 450px) {
+  .sky-contact-page {
+    padding: 56px 0 20px;
+  }
+
+  .sky-contact-container {
+    padding: 0 10px;
+    gap: 10px;
+  }
+
+  .contact-hero-card {
+    padding: 15px 12px;
+    gap: 12px;
+  }
+
+  .contact-hero-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+
+  .contact-hero-badge svg,
+  .contact-trust-pill svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .contact-hero-title {
+    font-size: 17.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 5px;
+    letter-spacing: -0.2px;
+  }
+
+  .contact-hero-desc {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  .contact-hero-badges {
+    gap: 5px;
+    margin-top: 9px;
+  }
+
+  .contact-trust-pill {
+    padding: 3px 7px;
+    font-size: 10px;
+    font-weight: 400;
+    gap: 4px;
+  }
+
+  .contact-channels-grid {
+    gap: 8px;
+  }
+
+  .contact-channel-card {
+    padding: 12px;
+    gap: 5px;
+  }
+
+  .contact-channel-icon-wrap {
+    width: 30px;
+    height: 30px;
+  }
+
+  .contact-channel-icon-wrap svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .contact-channel-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .contact-channel-meta {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .contact-channel-desc {
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .contact-main-grid {
+    gap: 10px;
+  }
+
+  .contact-form-card {
+    padding: 13px 12px;
+  }
+
+  .contact-form-header {
+    margin-bottom: 11px;
+    padding-bottom: 8px;
+  }
+
+  .contact-form-header h2 {
+    font-size: 15.5px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .contact-form-header p {
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .contact-fields-grid {
+    gap: 8px;
+  }
+
+  .contact-field-group {
+    gap: 3px;
+  }
+
+  .contact-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  .contact-input,
+  .contact-select {
+    height: 35px;
+    padding: 0 10px;
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .contact-textarea {
+    height: 82px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .contact-submit-btn {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 12px;
+    font-weight: 500;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .contact-sidebar-stream {
+    gap: 8px;
+  }
+
+  .contact-info-card {
+    padding: 12px;
+  }
+
+  .contact-info-card-header {
+    gap: 7px;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+  }
+
+  .contact-info-icon-pill {
+    width: 26px;
+    height: 26px;
+  }
+
+  .contact-info-icon-pill svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .contact-info-card-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .contact-help-list {
+    gap: 5px;
+  }
+
+  .contact-help-item {
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .contact-help-item strong {
+    font-weight: 500;
+  }
+
+  .contact-help-bullet {
+    width: 5px;
+    height: 5px;
+    margin-top: 5px;
+  }
+
+  .contact-hours-table {
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .contact-hour-row {
+    padding-bottom: 4px;
+  }
+
+  .contact-hour-val {
+    font-weight: 500;
+  }
+
+  .contact-quick-links {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .contact-quick-link {
+    font-weight: 500;
+  }
+
+  .contact-toast {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 10px 12px;
+    font-size: 11.5px;
+    font-weight: 500;
+    gap: 7px;
   }
 }

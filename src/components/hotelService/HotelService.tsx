@@ -2,6 +2,10 @@
 
 import React from "react";
 import Image from "next/image";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { FreeMode } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/free-mode";
 import "./HotelService.css";
 
 export interface HotelServiceItem {
@@ -75,60 +79,98 @@ export default function HotelService() {
           </h2>
         </div>
 
-        {/* 5-Card Modern Amenities Showcase (6px border-radius, 1320px width) */}
-        <div className="hotel-services-grid">
-          {HOTEL_SERVICES.map((service) => (
-            <article key={service.id} className="hotel-service-card">
-              {/* Top Subtle Status Bar */}
-              <div className="hotel-service-top-bar">
-                <span className="hotel-service-status-dot" aria-hidden="true">
-                  <span className="status-ping" />
-                  <span className="status-core" />
-                </span>
-                <span className="hotel-service-tag">{service.tag}</span>
-              </div>
+        {/* 5-Card Modern Amenities Showcase (Swiper Carousel, 6px border-radius) */}
+        <div className="hotel-service-swiper-wrapper">
+          <Swiper
+            modules={[FreeMode]}
+            freeMode={{
+              enabled: true,
+              momentum: true,
+            }}
+            slidesPerView={2.1}
+            spaceBetween={8}
+            grabCursor={true}
+            simulateTouch={true}
+            watchOverflow={true}
+            breakpoints={{
+              451: {
+                slidesPerView: 2.5,
+                spaceBetween: 10,
+              },
+              576: {
+                slidesPerView: 3.1,
+                spaceBetween: 12,
+              },
+              877: {
+                slidesPerView: 3.4,
+                spaceBetween: 14,
+              },
+              1100: {
+                slidesPerView: 5,
+                spaceBetween: 16,
+              },
+              1300: {
+                slidesPerView: 5,
+                spaceBetween: 18,
+              },
+            }}
+            className="hotel-service-swiper"
+          >
+            {HOTEL_SERVICES.map((service) => (
+              <SwiperSlide key={service.id} className="hotel-service-swiper-slide">
+                <article className="hotel-service-card">
+                  {/* Top Subtle Status Bar */}
+                  <div className="hotel-service-top-bar">
+                    <span className="hotel-service-status-dot" aria-hidden="true">
+                      <span className="status-ping" />
+                      <span className="status-core" />
+                    </span>
+                    <span className="hotel-service-tag">{service.tag}</span>
+                  </div>
 
-              {/* 3D Visual Stage with Soft Illuminated Podium */}
-              <div className="hotel-service-visual-stage">
-                <div className="hotel-service-podium-glow" aria-hidden="true" />
-                <div className="hotel-service-icon-wrap">
-                  <Image
-                    src={service.image}
-                    alt={service.alt}
-                    width={170}
-                    height={124}
-                    className="hotel-service-3d-img"
-                    priority
-                  />
-                </div>
-              </div>
+                  {/* 3D Visual Stage with Soft Illuminated Podium */}
+                  <div className="hotel-service-visual-stage">
+                    <div className="hotel-service-podium-glow" aria-hidden="true" />
+                    <div className="hotel-service-icon-wrap">
+                      <Image
+                        src={service.image}
+                        alt={service.alt}
+                        width={170}
+                        height={124}
+                        className="hotel-service-3d-img"
+                        priority
+                      />
+                    </div>
+                  </div>
 
-              {/* Content Block */}
-              <div className="hotel-service-body">
-                <h3 className="hotel-service-title">{service.title}</h3>
-                <p className="hotel-service-desc">{service.description}</p>
+                  {/* Content Block */}
+                  <div className="hotel-service-body">
+                    <h3 className="hotel-service-title">{service.title}</h3>
+                    <p className="hotel-service-desc">{service.description}</p>
 
-                {/* Bottom Assurance Seal */}
-                <div className="hotel-service-seal">
-                  <svg
-                    className="seal-check-icon"
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  <span>SkyRoute Assured</span>
-                </div>
-              </div>
-            </article>
-          ))}
+                    {/* Bottom Assurance Seal */}
+                    <div className="hotel-service-seal">
+                      <svg
+                        className="seal-check-icon"
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      <span>SkyRoute Assured</span>
+                    </div>
+                  </div>
+                </article>
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
 
       </div>

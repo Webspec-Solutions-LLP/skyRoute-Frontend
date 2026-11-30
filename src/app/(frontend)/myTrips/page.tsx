@@ -359,6 +359,26 @@ function MyTripsContent() {
     router.push(`/tripDetails?id=${encodeURIComponent(trip.id)}&type=${encodeURIComponent(trip.type)}`);
   };
   const [tripsList, setTripsList] = useState<TripBooking[]>(INITIAL_TRIPS);
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!isMobileFilterOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileFilterOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMobileFilterOpen]);
 
   // Hydrate freshly confirmed bookings from sessionStorage
   useEffect(() => {
@@ -585,6 +605,17 @@ function MyTripsContent() {
     }
   };
 
+  const activeCategoryLabel =
+    activeCategory === "all"
+      ? "All Bookings"
+      : activeCategory === "flights"
+        ? "Flights"
+        : activeCategory === "trains"
+          ? "Trains"
+          : activeCategory === "buses"
+            ? "Buses"
+            : "Hotels";
+
   return (
     <div className="mytrips-page">
       {/* 1320PX MAIN WRAPPER CONTAINER */}
@@ -637,10 +668,63 @@ function MyTripsContent() {
           </div>
         </section>
 
+        {/* RESPONSIVE FILTER BAR (< 1100PX) */}
+        <div className="mytrips-mobile-filter-bar">
+          <div className="mytrips-mobile-filter-summary">
+            <span className="mytrips-mobile-filter-label">Category:</span>
+            <span className="mytrips-mobile-filter-value">{activeCategoryLabel}</span>
+            <span className="mytrips-mobile-filter-count">
+              ({filteredTrips.length} {filteredTrips.length === 1 ? "trip" : "trips"})
+            </span>
+          </div>
+
+          <button
+            type="button"
+            className="mytrips-filter-trigger-btn"
+            onClick={() => setIsMobileFilterOpen(true)}
+            aria-expanded={isMobileFilterOpen}
+            aria-controls="mytrips-filter-drawer"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+            </svg>
+            <span>Filters</span>
+          </button>
+        </div>
+
+        <div
+          className={`mytrips-filter-backdrop ${isMobileFilterOpen ? "is-open" : ""}`}
+          onClick={() => setIsMobileFilterOpen(false)}
+          aria-hidden={!isMobileFilterOpen}
+        />
+
         {/* TWO-COLUMN GRID LAYOUT (280px SIDEBAR + 1FR MAIN) */}
         <div className="mytrips-grid-layout">
-          {/* LEFT SIDEBAR NAVIGATION WITH POLISHED FINISHING ICONS */}
-          <aside className="mytrips-sidebar">
+          {/* LEFT SIDEBAR NAVIGATION (OFF-CANVAS DRAWER BELOW 1100PX) */}
+          <aside
+            id="mytrips-filter-drawer"
+            className={`mytrips-sidebar ${isMobileFilterOpen ? "is-open" : ""}`}
+            aria-label="Trip Categories & Support"
+          >
+            <div className="mytrips-drawer-header">
+              <div className="mytrips-drawer-heading-group">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg>
+                <span>Filter My Trips</span>
+              </div>
+              <button
+                type="button"
+                className="mytrips-drawer-close-btn"
+                onClick={() => setIsMobileFilterOpen(false)}
+                aria-label="Close filters"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
             <div className="mytrips-nav-card">
               <div className="mytrips-nav-header">
                 <div className="mytrips-nav-title">
@@ -741,7 +825,10 @@ function MyTripsContent() {
                       <button
                         type="button"
                         className={`mytrips-nav-btn ${isActive ? "is-active" : ""}`}
-                        onClick={() => setActiveCategory(item.id)}
+                        onClick={() => {
+                          setActiveCategory(item.id);
+                          setIsMobileFilterOpen(false);
+                        }}
                       >
                         <div className="mytrips-nav-item-left">
                           <span className={`mytrips-icon-box ${item.boxClass}`}>
@@ -750,17 +837,7 @@ function MyTripsContent() {
                           <span>{item.label}</span>
                         </div>
                         {item.count > 0 && (
-                          <span
-                            style={{
-                              fontSize: "12px",
-                              fontWeight: 600,
-                              color: isActive ? "#0284c7" : "#64748b",
-                              background: isActive ? "#ffffff" : "#f1f5f9",
-                              padding: "2px 8px",
-                              borderRadius: "6px",
-                              border: isActive ? "1px solid #bae6fd" : "none",
-                            }}
-                          >
+                          <span className={`mytrips-nav-count ${isActive ? "is-active" : ""}`}>
                             {item.count}
                           </span>
                         )}

@@ -62,13 +62,13 @@
 .location3-route-track {
   position: relative;
   flex: 1;
-  min-width: 140px;
-  width: 100%;
+  min-width: 60px;
+  width: auto;
   height: 50px;
   display: flex;
   align-items: center;
   overflow: visible;
-  margin-left: 6px;
+  margin: -4px 0 -4px 6px;
 }
 
 .location3-route-svg {
@@ -178,13 +178,24 @@
   }
 }
 
+.location3-section-desc {
+  font-size: 14.5px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* ==========================================================================
    Bento Grid Layout - Matching Screenshot 1 Layout (3 Columns Bento)
    ========================================================================== */
 
 .location3-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 240px;
   gap: 20px;
   width: 100%;
@@ -449,76 +460,32 @@
    Responsive Breakpoints
    ========================================================================== */
 
-/* Tablet & Intermediate Desktops (641px - 1024px) */
-@media (max-width: 1024px) and (min-width: 641px) {
+@media (max-width: 1299px) {
+  .skyroute-location3-container {
+    max-width: 1024px;
+  }
+
   .location3-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 240px;
+    grid-auto-rows: 215px;
     gap: 16px;
-  }
-
-  .location3-card:nth-child(n) {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  /* Make Slot 1 full width for high visual impact on tablet */
-  .location3-card:nth-child(1) {
-    grid-column: span 2;
-    height: 280px;
-  }
-
-  .location3-card:nth-child(8) {
-    grid-column: span 2;
-    height: 280px;
-  }
-
-  .location3-section-heading {
-    font-size: 24px;
-  }
-
-  .loc3-city-name {
-    font-size: 22px;
-  }
-
-  .location3-card.is-tall .loc3-city-name {
-    font-size: 26px;
   }
 }
 
-/* Mobile Screens (<= 640px) */
-@media (max-width: 640px) {
-  .skyroute-location3-section {
-    padding: 8px 0 28px;
-  }
-
-  .location3-section-header {
-    margin-bottom: 14px;
-  }
-
-  .location3-section-heading {
-    font-size: 20px;
-  }
-
-  .location3-route-track {
-    min-width: 90px;
-    height: 38px;
+@media (max-width: 1099px) {
+  .skyroute-location3-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
   }
 
   .location3-grid {
-    grid-template-columns: 1fr;
-    grid-auto-rows: auto;
+    grid-auto-rows: 195px;
     gap: 14px;
   }
 
-  .location3-card:nth-child(n) {
-    grid-column: auto;
-    grid-row: auto;
-    height: 230px;
-  }
-
-  .location3-card.is-tall {
-    height: 260px;
+  .loc3-card-overlay {
+    padding: 14px 16px 16px;
   }
 
   .loc3-city-name {
@@ -526,11 +493,489 @@
   }
 
   .location3-card.is-tall .loc3-city-name {
-    font-size: 23px;
+    font-size: 25px;
   }
 
   .loc3-properties-pill {
-    padding: 6px 14px;
+    padding: 6px 13px;
     font-size: 12.5px;
+  }
+}
+
+@media (max-width: 876px) {
+  .skyroute-location3-section {
+    padding: 8px 0;
+  }
+
+  .skyroute-location3-container {
+    padding: 0 30px;
+  }
+
+  .location3-section-header {
+    gap: 3px;
+    margin-bottom: 14px;
+  }
+
+  .location3-title-track-wrap {
+    gap: 10px;
+  }
+
+  .location3-section-heading {
+    font-size: 23px;
+  }
+
+  .location3-route-track {
+    min-width: 56px;
+    margin: -6px 0 -4px 4px;
+  }
+
+  .location3-route-pin {
+    top: 9px;
+    right: 3px;
+    width: 19px;
+    height: 19px;
+  }
+
+  .location3-pin-svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .location3-pin-ripple {
+    top: 5px;
+    left: 2px;
+    width: 15px;
+    height: 15px;
+  }
+
+  .location3-route-vehicle {
+    width: 24px;
+    height: 20px;
+  }
+
+  .location3-vehicle-icon {
+    width: 22px;
+    height: 18px;
+  }
+
+  .location3-section-desc {
+    font-size: 13.5px;
+  }
+
+  .location3-grid {
+    grid-auto-rows: 175px;
+    gap: 12px;
+  }
+
+  .loc3-card-overlay {
+    padding: 12px 13px 13px;
+  }
+
+  .loc3-top-badge {
+    width: 26px;
+    height: 26px;
+  }
+
+  .loc3-top-badge svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .loc3-card-content {
+    gap: 8px;
+  }
+
+  .loc3-city-name {
+    font-size: 18.5px;
+  }
+
+  .location3-card.is-tall .loc3-city-name {
+    font-size: 22px;
+  }
+
+  .loc3-state-name {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    margin-top: 3px;
+  }
+
+  .loc3-properties-pill {
+    padding: 5px 11px;
+    gap: 5px;
+    font-size: 11.5px;
+  }
+
+  .loc3-arrow-icon {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 678px) {
+  .skyroute-location3-container {
+    padding: 0 15px;
+  }
+
+  .location3-title-track-wrap {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .location3-section-heading {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  .location3-route-track {
+    min-width: 50px;
+    margin: -8px 0 -6px 2px;
+  }
+
+  .location3-route-pin {
+    top: 11px;
+    right: 2px;
+    width: 17px;
+    height: 17px;
+  }
+
+  .location3-pin-svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .location3-pin-ripple {
+    top: 4px;
+    left: 2px;
+    width: 13px;
+    height: 13px;
+  }
+
+  .location3-route-vehicle {
+    width: 20px;
+    height: 16px;
+  }
+
+  .location3-vehicle-icon {
+    width: 19px;
+    height: 15px;
+  }
+
+  .location3-section-desc {
+    font-size: 13px;
+  }
+
+  .location3-grid {
+    grid-auto-rows: 155px;
+    gap: 10px;
+  }
+
+  .loc3-card-overlay {
+    padding: 10px 11px 11px;
+  }
+
+  .loc3-top-badge {
+    width: 23px;
+    height: 23px;
+  }
+
+  .loc3-top-badge svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .loc3-card-content {
+    gap: 6px;
+  }
+
+  .loc3-city-name {
+    font-size: 16px;
+  }
+
+  .location3-card.is-tall .loc3-city-name {
+    font-size: 19px;
+  }
+
+  .loc3-state-name {
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+
+  .loc3-properties-pill {
+    padding: 4px 9px;
+    gap: 4px;
+    font-size: 10.5px;
+  }
+
+  .loc3-arrow-icon {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@media (max-width: 575px) {
+  .skyroute-location3-section {
+    padding: 6px 0;
+  }
+
+  .location3-section-header {
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+
+  .location3-title-track-wrap {
+    gap: 6px;
+  }
+
+  .location3-section-heading {
+    font-size: 18px;
+  }
+
+  .location3-route-track {
+    min-width: 48px;
+    margin: -10px 0 -8px 0;
+  }
+
+  .location3-route-pin {
+    top: 13px;
+    right: 2px;
+    width: 15px;
+    height: 15px;
+  }
+
+  .location3-pin-svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .location3-pin-ripple {
+    top: 3px;
+    left: 2px;
+    width: 11px;
+    height: 11px;
+  }
+
+  .location3-route-vehicle {
+    width: 18px;
+    height: 14px;
+  }
+
+  .location3-vehicle-icon {
+    width: 17px;
+    height: 13px;
+  }
+
+  .location3-section-desc {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .location3-grid {
+    grid-auto-rows: 140px;
+    gap: 8px;
+  }
+
+  .loc3-card-overlay {
+    padding: 8px 9px 9px;
+  }
+
+  .loc3-top-badge {
+    width: 20px;
+    height: 20px;
+  }
+
+  .loc3-top-badge svg {
+    width: 9px;
+    height: 9px;
+  }
+
+  .loc3-card-content {
+    gap: 5px;
+  }
+
+  .loc3-city-name {
+    font-size: 14px;
+  }
+
+  .location3-card.is-tall .loc3-city-name {
+    font-size: 16.5px;
+  }
+
+  .loc3-state-name {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  .loc3-properties-pill {
+    padding: 3.5px 8px;
+    gap: 4px;
+    font-size: 9.5px;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  .loc3-arrow-icon {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@media (max-width: 450px) {
+  .skyroute-location3-section {
+    padding: 4px 0;
+  }
+
+  .skyroute-location3-container {
+    padding: 0 10px;
+  }
+
+  .location3-section-header {
+    gap: 2px;
+    margin-bottom: 8px;
+  }
+
+  .location3-title-track-wrap {
+    gap: 5px;
+  }
+
+  .location3-section-heading {
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .location3-heading-highlight {
+    font-weight: 500;
+  }
+
+  .location3-route-track {
+    min-width: 44px;
+    margin: -12px 0 -10px 0;
+  }
+
+  .location3-route-pin {
+    top: 14px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .location3-pin-svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .location3-pin-ripple {
+    top: 2px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .location3-route-vehicle {
+    width: 15px;
+    height: 12px;
+  }
+
+  .location3-vehicle-icon {
+    width: 14px;
+    height: 11px;
+  }
+
+  .location3-section-desc {
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .location3-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    grid-auto-rows: 158px;
+    gap: 10px;
+  }
+
+  .location3-card:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .location3-card:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .location3-card:nth-child(8) {
+    grid-column: 2;
+    grid-row: 5 / span 2;
+  }
+
+  .location3-card:nth-child(13) {
+    grid-column: 1 / -1;
+  }
+
+  .loc3-card-overlay {
+    padding: 11px 12px 12px;
+  }
+
+  .loc3-top-badge {
+    width: 24px;
+    height: 24px;
+  }
+
+  .loc3-top-badge svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .loc3-card-content {
+    gap: 7px;
+  }
+
+  .loc3-city-name {
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .location3-card.is-tall .loc3-city-name {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .loc3-state-name {
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .loc3-properties-pill {
+    padding: 4.5px 10px;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 400;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  .loc3-properties-count {
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  .loc3-properties-count strong {
+    font-weight: 600;
+  }
+
+  .loc3-arrow-icon {
+    width: 12px;
+    height: 12px;
   }
 }

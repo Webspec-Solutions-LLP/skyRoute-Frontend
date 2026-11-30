@@ -134,25 +134,29 @@ export default function OfferLayout() {
               sticky: true,
               momentum: true,
             }}
-            slidesPerView={1.15}
-            spaceBetween={12}
+            slidesPerView={1.4}
+            spaceBetween={8}
             grabCursor={true}
             simulateTouch={true}
             watchOverflow={true}
             breakpoints={{
-              540: {
-                slidesPerView: 1.65,
+              451: {
+                slidesPerView: 1.7,
+                spaceBetween: 10,
+              },
+              679: {
+                slidesPerView: 2.1,
+                spaceBetween: 12,
+              },
+              877: {
+                slidesPerView: 2.5,
                 spaceBetween: 14,
               },
-              768: {
-                slidesPerView: 2.2,
+              1100: {
+                slidesPerView: 3.2,
                 spaceBetween: 16,
               },
-              1024: {
-                slidesPerView: 2.9,
-                spaceBetween: 16,
-              },
-              1240: {
+              1300: {
                 slidesPerView: 3.2,
                 spaceBetween: 16,
               },
@@ -170,7 +174,7 @@ export default function OfferLayout() {
                       src={offer.image}
                       alt={offer.alt}
                       fill
-                      sizes="(max-width: 540px) 88vw, (max-width: 1024px) 46vw, 410px"
+                      sizes="(max-width: 450px) 72vw, (max-width: 678px) 60vw, (max-width: 876px) 48vw, (max-width: 1099px) 40vw, 410px"
                       className="offer2-bg-img"
                       style={{ objectPosition: offer.imagePosition }}
                     />

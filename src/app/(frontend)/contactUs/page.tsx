@@ -341,14 +341,14 @@ export default function ContactUsPage() {
                 </div>
                 <h3 className="contact-info-card-title">Helpful Quick Links</h3>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "13px" }}>
-                <Link href="/myTrips" style={{ color: "#075bd5", textDecoration: "none", fontWeight: 600 }}>
+              <div className="contact-quick-links">
+                <Link href="/myTrips" className="contact-quick-link">
                   ➔ Manage Your Bookings &amp; Tickets
                 </Link>
-                <Link href="/giftCard" style={{ color: "#075bd5", textDecoration: "none", fontWeight: 600 }}>
+                <Link href="/giftCard" className="contact-quick-link">
                   ➔ Redeem or Purchase Travel Gift Cards
                 </Link>
-                <Link href="/privacyPolicy" style={{ color: "#075bd5", textDecoration: "none", fontWeight: 600 }}>
+                <Link href="/privacyPolicy" className="contact-quick-link">
                   ➔ Read SkyRoute Privacy &amp; Data Security Policy
                 </Link>
               </div>

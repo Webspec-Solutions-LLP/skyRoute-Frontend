@@ -124,20 +124,17 @@ export default function BusRoute() {
     >
       {/* 1320px Standard Container */}
       <div className="skyroute-busroute-container">
-        {/* Header Section matching SkyRoute typography + Interactive Route Filter Pills */}
+        {/* Header Section: Heading, Description, and Filter Pills */}
         <div className="busroute-section-header">
-          <div className="busroute-header-top">
-            <div className="busroute-title-group">
-              <div className="busroute-title-track-wrap">
-                <h2 className="busroute-section-heading">
-                  Popular{" "}
-                  <span className="busroute-heading-highlight">Bus Routes</span>
-                </h2>
-              </div>
-              <p className="busroute-section-desc">
-                Check popular bus routes on SkyRoute, compare timings and fares, and book your bus tickets online with ease across trusted private and government operators.
-              </p>
-            </div>
+          <h2 className="busroute-section-heading">
+            Popular{" "}
+            <span className="busroute-heading-highlight">Bus Routes</span>
+          </h2>
+
+          <div className="busroute-header-bottom">
+            <p className="busroute-section-desc">
+              Check popular bus routes on SkyRoute, compare timings and fares, and book your bus tickets online with ease across trusted private and government operators.
+            </p>
 
             <div
               className="busroute-filter-bar"
@@ -177,7 +174,7 @@ export default function BusRoute() {
                     src={route.image}
                     alt={route.alt}
                     fill
-                    sizes="(max-width: 520px) 88px, (max-width: 991px) 104px, 122px"
+                    sizes="(max-width: 450px) 76px, (max-width: 575px) 84px, (max-width: 876px) 98px, 116px"
                     className="busroute-card-img"
                   />
                   <div className="busroute-media-overlay" aria-hidden="true" />

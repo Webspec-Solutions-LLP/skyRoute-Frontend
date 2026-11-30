@@ -150,15 +150,18 @@ function buildLocation3Route(width: number): {
   endX: number;
   endY: number;
 } {
-  const safeWidth = Math.max(width, 180);
-  const startX = 8;
+  const safeWidth = Math.max(width, 48);
+  const startX = safeWidth < 110 ? 6 : 8;
   const startY = 34;
-  const endX = safeWidth - 14;
+  const endX = safeWidth < 110 ? safeWidth - 10 : safeWidth - 14;
   const endY = 28;
-  const span = endX - startX;
+  const span = Math.max(endX - startX, 24);
+  const arcScale = Math.min(1, Math.max(0.55, span / 220));
 
   const midX = +(startX + span * 0.5).toFixed(1);
   const midY = 30;
+  const cp1Y = +(30 - 23 * arcScale).toFixed(1);
+  const cp2Y = +(29 - 20 * arcScale).toFixed(1);
 
   // Hop 1: High scenic arc over mountains/clouds to mid-route hub
   const cp1x = +(startX + span * 0.14).toFixed(1);
@@ -169,7 +172,7 @@ function buildLocation3Route(width: number): {
   const cp4x = +(midX + span * 0.36).toFixed(1);
 
   return {
-    d: `M ${startX} ${startY} C ${cp1x} 7, ${cp2x} 7, ${midX} ${midY} C ${cp3x} 9, ${cp4x} 9, ${endX} ${endY}`,
+    d: `M ${startX} ${startY} C ${cp1x} ${cp1Y}, ${cp2x} ${cp1Y}, ${midX} ${midY} C ${cp3x} ${cp2Y}, ${cp4x} ${cp2Y}, ${endX} ${endY}`,
     startX,
     startY,
     midX,
@@ -243,7 +246,7 @@ export default function Location3() {
             >
               <svg
                 className="location3-route-svg"
-                viewBox={`0 0 ${Math.max(trackWidth, 160)} ${ROUTE_TRACK_HEIGHT}`}
+                viewBox={`0 0 ${Math.max(trackWidth, 48)} ${ROUTE_TRACK_HEIGHT}`}
                 fill="none"
                 preserveAspectRatio="none"
               >
@@ -408,6 +411,10 @@ export default function Location3() {
               </div>
             </div>
           </div>
+
+          <p className="location3-section-desc">
+            Explore handpicked stays, luxury resorts, and top-rated accommodations across India and global destinations.
+          </p>
         </div>
 
         {/* Bento Grid: 13 Destination Cards Matching Screenshot 1 Layout & Screenshot 2 Content */}
@@ -427,8 +434,8 @@ export default function Location3() {
                   fill
                   sizes={
                     item.isTall
-                      ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
-                      : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+                      ? "(max-width: 678px) 100vw, (max-width: 1099px) 50vw, 420px"
+                      : "(max-width: 678px) 100vw, (max-width: 1099px) 50vw, 380px"
                   }
                   className="loc3-card-img"
                   priority={item.id === "kolkata" || item.id === "paris"}
