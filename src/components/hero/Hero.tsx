@@ -20,11 +20,22 @@ const SLIDES = [
   },
 ];
 
-export type TravelTab = "flights" | "hotels" | "bus" | "train";
+export type TravelTab = "flights" | "hotels" | "bus" | "train" | "package";
 type TripType = "one-way" | "round-trip";
+
+export interface PackageSearchProps {
+  originCity: string;
+  onOriginCityChange: (value: string) => void;
+  searchDestination: string;
+  onSearchDestinationChange: (value: string) => void;
+  durationFilter: string;
+  onDurationFilterChange: (value: string) => void;
+  onExplorePackages?: () => void;
+}
 
 interface HeroProps {
   defaultTab?: TravelTab;
+  packageSearch?: PackageSearchProps;
 }
 type CabinClass = "Economy" | "Premium Economy" | "Business" | "First";
 type HotelStayType = "overnight" | "hourly";
@@ -218,10 +229,23 @@ function calculateNights(checkInIso: string, checkOutIso: string): number {
   return diff > 0 ? diff : 1;
 }
 
-export default function Hero({ defaultTab = "flights" }: HeroProps) {
+export default function Hero({ defaultTab = "flights", packageSearch }: HeroProps) {
   const router = useRouter();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeTab, setActiveTab] = useState<TravelTab>(defaultTab);
+  const isPackageEnabled = defaultTab === "package" || Boolean(packageSearch);
+
+  // Fallback local state when Hero is mounted in package mode without external handlers
+  const [localPkgOrigin, setLocalPkgOrigin] = useState("Kolkata");
+  const [localPkgDest, setLocalPkgDest] = useState("");
+  const [localPkgDuration, setLocalPkgDuration] = useState("all");
+
+  const pkgOrigin = packageSearch ? packageSearch.originCity : localPkgOrigin;
+  const setPkgOrigin = packageSearch ? packageSearch.onOriginCityChange : setLocalPkgOrigin;
+  const pkgDest = packageSearch ? packageSearch.searchDestination : localPkgDest;
+  const setPkgDest = packageSearch ? packageSearch.onSearchDestinationChange : setLocalPkgDest;
+  const pkgDuration = packageSearch ? packageSearch.durationFilter : localPkgDuration;
+  const setPkgDuration = packageSearch ? packageSearch.onDurationFilterChange : setLocalPkgDuration;
 
   useEffect(() => {
     setActiveTab(defaultTab);
@@ -575,6 +599,20 @@ export default function Hero({ defaultTab = "flights" }: HeroProps) {
       router.push(`/allTrains?${params.toString()}`);
       return;
     }
+
+    if (activeTab === "package") {
+      if (packageSearch?.onExplorePackages) {
+        packageSearch.onExplorePackages();
+      } else {
+        const el = document.getElementById("packages-listing");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        } else {
+          router.push("/package");
+        }
+      }
+      return;
+    }
   };
 
   const handleBusSwap = () => {
@@ -738,25 +776,41 @@ export default function Hero({ defaultTab = "flights" }: HeroProps) {
       {/* 3. 1320px Constrained Content Container */}
       <div className="skyroute-hero-container">
         <div className="hero-headline-block">
-          <h1 className="hero-main-title">
-            <span>Your Next Journey</span>{" "}
-            <span className="hero-highlight-phrase">Starts Here!</span>
-          </h1>
-          <p className="hero-subtitle">
-            Find the best flights, hotels and travel deals around the world.
-          </p>
-          <Link href="/package" className="hero-packages-cta">
-            <span>Explore Holiday Package</span>
-            <svg className="hero-packages-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </Link>
+          {activeTab === "package" ? (
+            <>
+              <h1 className="hero-main-title">
+                <span>Curated Holiday Packages for</span>{" "}
+                <span className="hero-highlight-phrase">Unforgettable Journeys</span>
+              </h1>
+              <p className="hero-subtitle">
+                All-inclusive flights, handpicked luxury stays, guided sightseeing &amp; 24/7 on-ground concierge support.
+              </p>
+            </>
+          ) : (
+            <>
+              <h1 className="hero-main-title">
+                <span>Your Next Journey</span>{" "}
+                <span className="hero-highlight-phrase">Starts Here!</span>
+              </h1>
+              <p className="hero-subtitle">
+                Find the best flights, hotels and travel deals around the world.
+              </p>
+              {defaultTab !== "package" && (
+                <Link href="/package" className="hero-packages-cta">
+                  <span>Explore Holiday Package</span>
+                  <svg className="hero-packages-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </Link>
+              )}
+            </>
+          )}
         </div>
 
         {/* Travel search widget */}
         <div id="search-widget" className={`hero-search-wrapper hero-search-${activeTab}`}>
-          <div className="hero-tabs-bar" role="tablist" aria-label="Travel type">
+          <div className={`hero-tabs-bar ${isPackageEnabled ? "hero-tabs-five" : ""}`} role="tablist" aria-label="Travel type">
             <button
               type="button"
               role="tab"
@@ -829,6 +883,30 @@ export default function Hero({ defaultTab = "flights" }: HeroProps) {
               </svg>
               <span>Train</span>
             </button>
+            {isPackageEnabled && (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "package"}
+                className={`hero-tab-btn ${activeTab === "package" ? "active" : ""}`}
+                onClick={() => {
+                  setActiveTab("package");
+                  setIsPassengerOpen(false);
+                  setOpenAirportField(null);
+                  setIsHotelGuestsOpen(false);
+                  setIsHotelDestOpen(false);
+                  setOpenBusField(null);
+                  setOpenTrainField(null);
+                }}
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="7" width="18" height="14" rx="2" />
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                </svg>
+                <span>Packages</span>
+              </button>
+            )}
           </div>
 
           {activeTab === "flights" && (
@@ -2305,6 +2383,122 @@ export default function Hero({ defaultTab = "flights" }: HeroProps) {
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="train-cta-arrow">
                     <polyline points="9 18 15 12 9 6" />
                   </svg>
+                </button>
+              </div>
+            </form>
+          )}
+
+          {activeTab === "package" && (
+            <form onSubmit={handleSearchSubmit} className="sky-flight-deck sky-package-deck">
+              <div className="flight-deck-topbar">
+                <span className="package-deck-badge">✨ SKYROUTE SIGNATURE HOLIDAYS</span>
+                <div className="flight-route-badge" aria-live="polite">
+                  <span className="route-badge-dot" />
+                  <span className="route-badge-codes">From {pkgOrigin}</span>
+                  <span className="route-badge-sep">•</span>
+                  <span className="route-badge-meta">
+                    {pkgDuration === "short"
+                      ? "3 - 5 Days"
+                      : pkgDuration === "medium"
+                      ? "5 - 6 Days"
+                      : pkgDuration === "long"
+                      ? "7+ Days"
+                      : "All Durations"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="package-deck-grid">
+                {/* Origin City */}
+                <label className="flight-tile package-tile">
+                  <span className="flight-tile-eyebrow">Departing From</span>
+                  <div className="flight-tile-control">
+                    <span className="flight-tile-icon" aria-hidden="true">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M2 22h20" />
+                        <path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z" />
+                      </svg>
+                    </span>
+                    <select
+                      value={pkgOrigin}
+                      onChange={(e) => setPkgOrigin(e.target.value)}
+                      className="package-tile-select"
+                      aria-label="Departing From"
+                    >
+                      <option value="Kolkata">Kolkata (CCU)</option>
+                      <option value="New Delhi">New Delhi (DEL)</option>
+                      <option value="Mumbai">Mumbai (BOM)</option>
+                      <option value="Bengaluru">Bengaluru (BLR)</option>
+                      <option value="Hyderabad">Hyderabad (HYD)</option>
+                      <option value="Chennai">Chennai (MAA)</option>
+                    </select>
+                  </div>
+                </label>
+
+                {/* Destination Search */}
+                <div className="flight-tile package-tile">
+                  <span className="flight-tile-eyebrow">Destination / Country</span>
+                  <div className="flight-tile-control">
+                    <span className="flight-tile-icon flight-tile-icon-teal" aria-hidden="true">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                    </span>
+                    <input
+                      type="text"
+                      value={pkgDest}
+                      onChange={(e) => setPkgDest(e.target.value)}
+                      placeholder="Search e.g. Kashmir, Goa, Dubai, Bali..."
+                      className="flight-tile-input"
+                      aria-label="Destination or Country"
+                    />
+                    {pkgDest && (
+                      <button
+                        type="button"
+                        onClick={() => setPkgDest("")}
+                        className="package-input-clear-btn"
+                        aria-label="Clear destination"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Duration Filter */}
+                <label className="flight-tile package-tile">
+                  <span className="flight-tile-eyebrow">Duration</span>
+                  <div className="flight-tile-control">
+                    <span className="flight-tile-icon" aria-hidden="true">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                      </svg>
+                    </span>
+                    <select
+                      value={pkgDuration}
+                      onChange={(e) => setPkgDuration(e.target.value)}
+                      className="package-tile-select"
+                      aria-label="Duration"
+                    >
+                      <option value="all">All Durations</option>
+                      <option value="short">Short Break (3 - 5 Days)</option>
+                      <option value="medium">Classic Trip (5 - 6 Days)</option>
+                      <option value="long">Extended Holiday (7+ Days)</option>
+                    </select>
+                  </div>
+                </label>
+
+                {/* Explore Packages CTA */}
+                <button type="submit" className="hero-search-submit-btn flight-search-cta package-search-cta">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <span>Explore Packages</span>
                 </button>
               </div>
             </form>

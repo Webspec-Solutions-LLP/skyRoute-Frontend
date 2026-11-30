@@ -1,0 +1,858 @@
+/* ==========================================================================
+   SKYROUTE PACKAGE CARDS & RESULTS HEADER STYLES
+   ========================================================================== */
+
+.pkg-card-section {
+  width: 100%;
+}
+
+.pkg-card-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Results header */
+.pkg-results-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pkg-results-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.pkg-results-count {
+  font-size: 15px;
+  color: #64748b;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+.pkg-origin-note {
+  font-size: 13px;
+  color: #475569;
+}
+
+.pkg-origin-note strong {
+  color: #006ce4;
+}
+
+/* ==========================================================================
+   PACKAGES GRID & CARDS (Strict 1320px Layout, 6px Border Radius)
+   ========================================================================== */
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.pkg-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pkg-card:hover {
+  transform: translateY(-3px);
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+}
+
+/* Card Image */
+.pkg-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.pkg-card-img {
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.pkg-card:hover .pkg-card-img {
+  transform: scale(1.04);
+}
+
+.pkg-card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pkg-card-badge.bestseller {
+  background: #f59e0b;
+}
+
+.pkg-card-badge.trending {
+  background: #0ea5e9;
+}
+
+.pkg-card-badge.international {
+  background: #8b5cf6;
+}
+
+.pkg-card-badge.luxury {
+  background: #d97706;
+}
+
+.pkg-duration-pill {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 2;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Card Body */
+.pkg-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pkg-card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pkg-card-loc {
+  font-size: 12px;
+  font-weight: 700;
+  color: #006ce4;
+}
+
+.pkg-rating-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: #0f172a;
+}
+
+.pkg-star {
+  color: #f59e0b;
+  font-size: 13px;
+}
+
+.pkg-reviews-sub {
+  color: #64748b;
+  font-size: 11.5px;
+}
+
+.pkg-card-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.4;
+  min-height: 44px;
+}
+
+/* Inclusions Strip */
+.pkg-inclusions-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.pkg-inc-tag {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Highlights List */
+.pkg-highlights-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pkg-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.pkg-check-icon {
+  color: #16a34a;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.pkg-card-divider {
+  height: 1px;
+  background: #f1f5f9;
+  margin-top: auto;
+  margin-bottom: 14px;
+}
+
+/* Bottom Row: Price & CTAs */
+.pkg-card-bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pkg-price-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.pkg-original-price {
+  font-size: 12px;
+  color: #94a3b8;
+  text-decoration: line-through;
+  font-weight: 600;
+}
+
+.pkg-current-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.pkg-price-val {
+  font-size: 21px;
+  font-weight: 800;
+  color: #006ce4;
+  letter-spacing: -0.3px;
+}
+
+.pkg-price-unit {
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.pkg-tax-note {
+  font-size: 10.5px;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.pkg-actions-col {
+  display: flex;
+  gap: 8px;
+}
+
+.pkg-view-btn {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #006ce4;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  outline: none !important;
+}
+
+.pkg-view-btn:hover {
+  background: #dbeafe;
+}
+
+.pkg-book-btn {
+  background: #006ce4;
+  border: none;
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 108, 228, 0.28);
+  transition: all 0.16s ease;
+  outline: none !important;
+}
+
+.pkg-book-btn:hover {
+  background: #0057b8;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   EMPTY STATE
+   ========================================================================== */
+.pkg-empty-state {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 48px 24px;
+  text-align: center;
+  margin: 30px 0;
+}
+
+.pkg-empty-icon {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.pkg-empty-state h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.pkg-empty-state p {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.pkg-reset-btn {
+  background: #006ce4;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (1299 / 1099 / 876 / 678 / 575 / 450)
+   ========================================================================== */
+
+@media (max-width: 1299px) {
+  .pkg-card-container {
+    max-width: 1024px;
+  }
+
+  .pkg-grid {
+    gap: 18px;
+  }
+
+  .pkg-card-body {
+    padding: 16px;
+  }
+
+  .pkg-price-val {
+    font-size: 19px;
+  }
+
+  .pkg-view-btn {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .pkg-book-btn {
+    padding: 7px 13px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .pkg-card-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+  }
+
+  .pkg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .pkg-card-body {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 876px) {
+  .pkg-card-container {
+    padding: 0 30px;
+  }
+
+  .pkg-results-header {
+    margin-bottom: 16px;
+    gap: 8px;
+  }
+
+  .pkg-results-title {
+    font-size: 19.5px;
+  }
+
+  .pkg-results-count {
+    font-size: 13.5px;
+  }
+
+  .pkg-origin-note {
+    font-size: 12px;
+  }
+
+  .pkg-grid {
+    gap: 16px;
+  }
+
+  .pkg-card-img-wrap {
+    height: 190px;
+  }
+
+  .pkg-card-badge {
+    top: 10px;
+    left: 10px;
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+
+  .pkg-duration-pill {
+    bottom: 10px;
+    right: 10px;
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .pkg-card-body {
+    padding: 15px;
+  }
+
+  .pkg-card-top-row {
+    margin-bottom: 6px;
+  }
+
+  .pkg-card-loc {
+    font-size: 11.5px;
+  }
+
+  .pkg-rating-box {
+    font-size: 12px;
+  }
+
+  .pkg-reviews-sub {
+    font-size: 11px;
+  }
+
+  .pkg-card-title {
+    margin-bottom: 10px;
+    font-size: 15px;
+    min-height: 40px;
+  }
+
+  .pkg-inclusions-strip {
+    gap: 5px;
+    margin-bottom: 11px;
+  }
+
+  .pkg-inc-tag {
+    padding: 2.5px 7px;
+    font-size: 10.5px;
+  }
+
+  .pkg-highlights-list {
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .pkg-highlight-item {
+    font-size: 11.5px;
+  }
+
+  .pkg-card-divider {
+    margin-bottom: 11px;
+  }
+
+  .pkg-original-price {
+    font-size: 11px;
+  }
+
+  .pkg-price-val {
+    font-size: 18px;
+  }
+
+  .pkg-price-unit {
+    font-size: 11px;
+  }
+
+  .pkg-tax-note {
+    font-size: 10px;
+  }
+
+  .pkg-actions-col {
+    gap: 6px;
+  }
+
+  .pkg-view-btn {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .pkg-book-btn {
+    padding: 7px 13px;
+    font-size: 12px;
+  }
+
+  .pkg-empty-state {
+    padding: 36px 18px;
+    margin: 22px 0;
+  }
+}
+
+@media (max-width: 678px) {
+  .pkg-card-container {
+    padding: 0 15px;
+  }
+
+  .pkg-results-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .pkg-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .pkg-card-title {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .pkg-results-header {
+    margin-bottom: 12px;
+  }
+
+  .pkg-results-title {
+    font-size: 17.5px;
+  }
+
+  .pkg-results-count {
+    font-size: 12.5px;
+    margin-left: 6px;
+  }
+
+  .pkg-origin-note {
+    font-size: 11.5px;
+  }
+
+  .pkg-grid {
+    gap: 12px;
+  }
+
+  .pkg-card-img-wrap {
+    height: 172px;
+  }
+
+  .pkg-card-badge {
+    padding: 3px 7px;
+    font-size: 9.5px;
+  }
+
+  .pkg-duration-pill {
+    padding: 3px 7px;
+    font-size: 10.5px;
+  }
+
+  .pkg-card-body {
+    padding: 13px 14px;
+  }
+
+  .pkg-card-loc {
+    font-size: 11px;
+  }
+
+  .pkg-rating-box {
+    font-size: 11.5px;
+  }
+
+  .pkg-card-title {
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .pkg-inclusions-strip {
+    gap: 4px;
+    margin-bottom: 9px;
+  }
+
+  .pkg-inc-tag {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  .pkg-highlights-list {
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .pkg-highlight-item {
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .pkg-check-icon {
+    font-size: 12px;
+  }
+
+  .pkg-card-divider {
+    margin-bottom: 10px;
+  }
+
+  .pkg-card-bottom-row {
+    gap: 8px;
+  }
+
+  .pkg-original-price,
+  .pkg-price-unit {
+    font-size: 10.5px;
+  }
+
+  .pkg-price-val {
+    font-size: 17px;
+  }
+
+  .pkg-tax-note {
+    font-size: 9.5px;
+  }
+
+  .pkg-view-btn {
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
+
+  .pkg-book-btn {
+    padding: 6px 12px;
+    font-size: 11.5px;
+  }
+
+  .pkg-empty-state {
+    padding: 28px 14px;
+    margin: 16px 0;
+  }
+
+  .pkg-empty-icon {
+    font-size: 32px;
+  }
+
+  .pkg-empty-state h3 {
+    font-size: 15.5px;
+  }
+
+  .pkg-empty-state p {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .pkg-reset-btn {
+    padding: 7px 16px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 450px) {
+  .pkg-card-container {
+    padding: 0 10px;
+  }
+
+  .pkg-results-header {
+    margin-bottom: 10px;
+    gap: 2px;
+  }
+
+  .pkg-results-title {
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  .pkg-results-count {
+    font-size: 11.5px;
+    font-weight: 500;
+    margin-left: 5px;
+  }
+
+  .pkg-origin-note {
+    font-size: 10.5px;
+    font-weight: 400;
+  }
+
+  .pkg-grid {
+    gap: 10px;
+  }
+
+  .pkg-card-img-wrap {
+    height: 152px;
+  }
+
+  .pkg-card-badge {
+    top: 8px;
+    left: 8px;
+    padding: 2.5px 6px;
+    font-size: 9px;
+    font-weight: 600;
+  }
+
+  .pkg-duration-pill {
+    bottom: 8px;
+    right: 8px;
+    padding: 2.5px 6px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .pkg-card-body {
+    padding: 11px;
+  }
+
+  .pkg-card-top-row {
+    margin-bottom: 4px;
+  }
+
+  .pkg-card-loc {
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .pkg-rating-box {
+    font-size: 11px;
+  }
+
+  .pkg-rating-box strong {
+    font-weight: 600;
+  }
+
+  .pkg-reviews-sub {
+    font-size: 10px;
+  }
+
+  .pkg-card-title {
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .pkg-inclusions-strip {
+    gap: 3.5px;
+    margin-bottom: 8px;
+  }
+
+  .pkg-inc-tag {
+    padding: 2px 5.5px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .pkg-highlights-list {
+    gap: 3px;
+    margin-bottom: 8px;
+  }
+
+  .pkg-highlight-item {
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+
+  .pkg-check-icon {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .pkg-card-divider {
+    margin-bottom: 8px;
+  }
+
+  .pkg-card-bottom-row {
+    gap: 6px;
+  }
+
+  .pkg-original-price,
+  .pkg-price-unit {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .pkg-price-val {
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  .pkg-tax-note {
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .pkg-actions-col {
+    gap: 5px;
+  }
+
+  .pkg-view-btn,
+  .pkg-book-btn {
+    padding: 5.5px 10px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .pkg-empty-state {
+    padding: 22px 10px;
+    margin: 12px 0;
+  }
+
+  .pkg-empty-state h3 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .pkg-empty-state p {
+    font-size: 11px;
+  }
+
+  .pkg-reset-btn {
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+}

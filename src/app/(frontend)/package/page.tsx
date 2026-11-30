@@ -1,42 +1,10 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import PackageDetails from "@/components/modals/packageDetails/PackageDetails";
+import React, { useState, useMemo, useEffect } from "react";
+import Hero from "@/components/hero/Hero";
+import PackageCard from "@/components/packageCard/PackageCard";
+import PackageDetails, { type PackageItem } from "@/components/modals/packageDetails/PackageDetails";
 import "./Package.css";
-
-// Package Type Definition
-interface PackageItem {
-  id: string;
-  title: string;
-  destination: string;
-  stateOrCountry: string;
-  category: "hills" | "beach" | "international" | "honeymoon" | "heritage" | "adventure";
-  duration: string;
-  nights: number;
-  days: number;
-  rating: number;
-  reviewsCount: number;
-  badge?: string;
-  badgeType?: "bestseller" | "trending" | "luxury" | "international";
-  image: string;
-  originalPrice: number;
-  price: number;
-  inclusions: {
-    flights: boolean;
-    hotels: string;
-    meals: string;
-    transfers: string;
-    sightseeing: boolean;
-  };
-  highlights: string[];
-  itinerary: {
-    day: number;
-    title: string;
-    description: string;
-  }[];
-}
 
 // Curated Tour Packages Data
 const PACKAGES_DATA: PackageItem[] = [
@@ -550,6 +518,65 @@ export default function PackagePage() {
   const [originCity, setOriginCity] = useState<string>("Kolkata");
   const [durationFilter, setDurationFilter] = useState<string>("all");
   const [sortOption, setSortOption] = useState<"recommended" | "price_low" | "price_high" | "rating">("recommended");
+  const [isSortSheetOpen, setIsSortSheetOpen] = useState(false);
+
+  const sortOptionsList: {
+    id: "recommended" | "price_low" | "price_high" | "rating";
+    label: string;
+    shortLabel: string;
+    desc: string;
+  }[] = [
+    {
+      id: "recommended",
+      label: "Recommended",
+      shortLabel: "Recommended",
+      desc: "Curated top picks for your route",
+    },
+    {
+      id: "price_low",
+      label: "Price: Low to High",
+      shortLabel: "Low Price",
+      desc: "Best budget-friendly holiday deals first",
+    },
+    {
+      id: "price_high",
+      label: "Price: High to Low",
+      shortLabel: "High Price",
+      desc: "Flagship luxury packages first",
+    },
+    {
+      id: "rating",
+      label: "Top Customer Rated",
+      shortLabel: "Top Rated",
+      desc: "Highest verified traveler ratings",
+    },
+  ];
+
+  const activeSortMeta =
+    sortOptionsList.find((item) => item.id === sortOption) || sortOptionsList[0];
+
+  useEffect(() => {
+    if (!isSortSheetOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsSortSheetOpen(false);
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 575) {
+        setIsSortSheetOpen(false);
+      }
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isSortSheetOpen]);
 
   // Selected package for Itinerary modal
   const [activeModalPackage, setActiveModalPackage] = useState<PackageItem | null>(null);
@@ -617,333 +644,141 @@ export default function PackagePage() {
   return (
     <div className="pkg-page-wrapper">
       {/* =====================================================================
-          1. HERO & SEARCH BANNER (1320px Max Container)
+          1. SHARED HERO BANNER WITH PACKAGE SEARCH INPUTS
           ===================================================================== */}
-      <section className="pkg-hero-section">
-        <div className="pkg-hero-bg-overlay" />
-        <div className="pkg-container pkg-hero-content">
-          <div className="pkg-hero-badge">
-            <span>✨ SKYROUTE SIGNATURE HOLIDAYS</span>
-          </div>
-          <h1 className="pkg-hero-title">
-            Curated Holiday Packages for Unforgettable Journeys
-          </h1>
-          <p className="pkg-hero-subtitle">
-            All-inclusive flights, handpicked luxury stays, guided sightseeing &amp; 24/7 on-ground concierge support.
-          </p>
-
-          {/* Search Box Card */}
-          <div className="pkg-search-card">
-            <div className="pkg-search-grid">
-              {/* Origin City */}
-              <div className="pkg-search-field">
-                <span className="pkg-field-label">Departing From</span>
-                <div className="pkg-field-input-wrap">
-                  <span className="pkg-field-icon">🛫</span>
-                  <select
-                    value={originCity}
-                    onChange={(e) => setOriginCity(e.target.value)}
-                    className="pkg-field-select"
-                  >
-                    <option value="Kolkata">Kolkata (CCU)</option>
-                    <option value="New Delhi">New Delhi (DEL)</option>
-                    <option value="Mumbai">Mumbai (BOM)</option>
-                    <option value="Bengaluru">Bengaluru (BLR)</option>
-                    <option value="Hyderabad">Hyderabad (HYD)</option>
-                    <option value="Chennai">Chennai (MAA)</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Destination Search */}
-              <div className="pkg-search-field">
-                <span className="pkg-field-label">Destination / Country</span>
-                <div className="pkg-field-input-wrap">
-                  <span className="pkg-field-icon">📍</span>
-                  <input
-                    type="text"
-                    value={searchDestination}
-                    onChange={(e) => setSearchDestination(e.target.value)}
-                    placeholder="Search e.g. Kashmir, Goa, Dubai, Bali..."
-                    className="pkg-field-input"
-                  />
-                  {searchDestination && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchDestination("")}
-                      className="pkg-input-clear-btn"
-                    >
-                      ×
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Duration Filter */}
-              <div className="pkg-search-field">
-                <span className="pkg-field-label">Duration</span>
-                <div className="pkg-field-input-wrap">
-                  <span className="pkg-field-icon">🗓️</span>
-                  <select
-                    value={durationFilter}
-                    onChange={(e) => setDurationFilter(e.target.value)}
-                    className="pkg-field-select"
-                  >
-                    <option value="all">All Durations</option>
-                    <option value="short">Short Break (3 - 5 Days)</option>
-                    <option value="medium">Classic Trip (5 - 6 Days)</option>
-                    <option value="long">Extended Holiday (7+ Days)</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Search CTA */}
-              <div className="pkg-search-btn-wrap">
-                <button
-                  type="button"
-                  className="pkg-search-btn"
-                  onClick={() => {
-                    const el = document.getElementById("packages-listing");
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
-                  }}
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <circle cx="11" cy="11" r="8" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                  </svg>
-                  <span>Explore Packages</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero
+        defaultTab="package"
+        packageSearch={{
+          originCity,
+          onOriginCityChange: setOriginCity,
+          searchDestination,
+          onSearchDestinationChange: setSearchDestination,
+          durationFilter,
+          onDurationFilterChange: setDurationFilter,
+          onExplorePackages: () => {
+            const el = document.getElementById("packages-listing");
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          },
+        }}
+      />
 
       {/* =====================================================================
           2. MAIN CONTENT AREA (Strict 1320px Container)
           ===================================================================== */}
-      <main className="pkg-container pkg-main-body" id="packages-listing">
+      <main className="pkg-main-body" id="packages-listing">
         {/* Category Pills Navigation */}
-        <section className="pkg-categories-strip">
-          <div className="pkg-categories-scroll">
-            {[
-              { id: "all", label: "All Packages", icon: "🌍" },
-              { id: "hills", label: "Hills & Mountains", icon: "🏔️" },
-              { id: "beach", label: "Beaches & Coastal", icon: "🏖️" },
-              { id: "international", label: "International", icon: "✈️" },
-              { id: "heritage", label: "Heritage & Palaces", icon: "🕌" },
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`pkg-cat-pill ${selectedCategory === cat.id ? "active" : ""}`}
+        <div className="pkg-container">
+          <section className="pkg-categories-strip">
+            <div className="pkg-categories-scroll">
+              {[
+                { id: "all", label: "All Packages", icon: "🌍" },
+                { id: "hills", label: "Hills & Mountains", icon: "🏔️" },
+                { id: "beach", label: "Beaches & Coastal", icon: "🏖️" },
+                { id: "international", label: "International", icon: "✈️" },
+                { id: "heritage", label: "Heritage & Palaces", icon: "🕌" },
+              ].map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`pkg-cat-pill ${selectedCategory === cat.id ? "active" : ""}`}
+                >
+                  <span>{cat.icon}</span>
+                  <span>{cat.label}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* Sort Dropdown */}
+            <div className="pkg-sort-wrap">
+              <span className="pkg-sort-label">Sort by:</span>
+              <select
+                value={sortOption}
+                onChange={(e) => setSortOption(e.target.value as any)}
+                className="pkg-sort-select"
               >
-                <span>{cat.icon}</span>
-                <span>{cat.label}</span>
-              </button>
-            ))}
-          </div>
-
-          {/* Sort Dropdown */}
-          <div className="pkg-sort-wrap">
-            <span className="pkg-sort-label">Sort by:</span>
-            <select
-              value={sortOption}
-              onChange={(e) => setSortOption(e.target.value as any)}
-              className="pkg-sort-select"
-            >
-              <option value="recommended">Recommended</option>
-              <option value="price_low">Price: Low to High</option>
-              <option value="price_high">Price: High to Low</option>
-              <option value="rating">Top Customer Rated</option>
-            </select>
-          </div>
-        </section>
-
-        {/* Results Header */}
-        <div className="pkg-results-header">
-          <h2 className="pkg-results-title">
-            Featured Tour Packages
-            <span className="pkg-results-count">({filteredPackages.length} available)</span>
-          </h2>
-          <span className="pkg-origin-note">
-            Departing from <strong>{originCity}</strong> with verified flights &amp; transfers included
-          </span>
+                <option value="recommended">Recommended</option>
+                <option value="price_low">Price: Low to High</option>
+                <option value="price_high">Price: High to Low</option>
+                <option value="rating">Top Customer Rated</option>
+              </select>
+            </div>
+          </section>
         </div>
 
-        {/* Packages Grid */}
-        <div className="pkg-grid">
-          {filteredPackages.map((pkg) => (
-            <article key={pkg.id} className="pkg-card">
-              {/* Image Frame */}
-              <div className="pkg-card-img-wrap">
-                <Image
-                  src={pkg.image}
-                  alt={pkg.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="pkg-card-img"
-                />
-                {pkg.badge && (
-                  <span className={`pkg-card-badge ${pkg.badgeType || "bestseller"}`}>
-                    {pkg.badge}
-                  </span>
-                )}
-                <div className="pkg-duration-pill">
-                  <span>⏱️ {pkg.duration}</span>
-                </div>
-              </div>
-
-              {/* Card Body */}
-              <div className="pkg-card-body">
-                {/* Location & Rating */}
-                <div className="pkg-card-top-row">
-                  <span className="pkg-card-loc">
-                    📍 {pkg.destination}, {pkg.stateOrCountry}
-                  </span>
-                  <div className="pkg-rating-box">
-                    <span className="pkg-star">★</span>
-                    <strong>{pkg.rating}</strong>
-                    <span className="pkg-reviews-sub">({pkg.reviewsCount})</span>
-                  </div>
-                </div>
-
-                {/* Title */}
-                <h3 className="pkg-card-title">{pkg.title}</h3>
-
-                {/* Inclusions Badges Strip */}
-                <div className="pkg-inclusions-strip">
-                  <span className="pkg-inc-tag" title="Flights Included">✈️ Flights</span>
-                  <span className="pkg-inc-tag" title="Hotels Included">🏨 Hotels</span>
-                  <span className="pkg-inc-tag" title="Meals Included">🍽️ Meals</span>
-                  <span className="pkg-inc-tag" title="Transfers Included">🚗 Transfers</span>
-                  <span className="pkg-inc-tag" title="Sightseeing Included">🎟️ Sightseeing</span>
-                </div>
-
-                {/* Highlights List */}
-                <ul className="pkg-highlights-list">
-                  {pkg.highlights.slice(0, 3).map((item, idx) => (
-                    <li key={idx} className="pkg-highlight-item">
-                      <span className="pkg-check-icon">✓</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="pkg-card-divider" />
-
-                {/* Pricing & Actions */}
-                <div className="pkg-card-bottom-row">
-                  <div className="pkg-price-col">
-                    <span className="pkg-original-price">₹{pkg.originalPrice.toLocaleString()}</span>
-                    <div className="pkg-current-price-row">
-                      <strong className="pkg-price-val">₹{pkg.price.toLocaleString()}</strong>
-                      <span className="pkg-price-unit">/ person</span>
-                    </div>
-                    <span className="pkg-tax-note">Inclusive of flights &amp; stay</span>
-                  </div>
-
-                  <div className="pkg-actions-col">
-                    <button
-                      type="button"
-                      onClick={() => setActiveModalPackage(pkg)}
-                      className="pkg-view-btn"
-                    >
-                      Details
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setBookingModalPackage(pkg)}
-                      className="pkg-book-btn"
-                    >
-                      Book Now
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Empty State */}
-        {filteredPackages.length === 0 && (
-          <div className="pkg-empty-state">
-            <span className="pkg-empty-icon">🔍</span>
-            <h3>No Packages Found Matching Your Filter</h3>
-            <p>Try clearing your destination search or select &quot;All Packages&quot; to see available options.</p>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedCategory("all");
-                setSearchDestination("");
-                setDurationFilter("all");
-              }}
-              className="pkg-reset-btn"
-            >
-              Reset Filters
-            </button>
-          </div>
-        )}
+        {/* Featured Tour Packages Section (Transferred to PackageCard Component) */}
+        <PackageCard
+          packages={filteredPackages}
+          originCity={originCity}
+          onViewDetails={(pkg) => setActiveModalPackage(pkg)}
+          onBookNow={(pkg) => setBookingModalPackage(pkg)}
+          onResetFilters={() => {
+            setSelectedCategory("all");
+            setSearchDestination("");
+            setDurationFilter("all");
+          }}
+        />
 
         {/* =====================================================================
             3. VALUE PROPOSITION & PROMO BANNERS (1320px)
             ===================================================================== */}
-        <section className="pkg-why-section">
-          <div className="pkg-section-header">
-            <h2 className="pkg-section-title">Why Book Holidays with SkyRoute?</h2>
-            <p className="pkg-section-sub">
-              Over 500,000+ satisfied travelers trust us for stress-free dream holidays.
-            </p>
-          </div>
-
-          <div className="pkg-why-grid">
-            <div className="pkg-why-card">
-              <div className="pkg-why-icon-box">🛡️</div>
-              <h4>100% Verified Stays</h4>
-              <p>Handpicked 4★ &amp; 5★ audited resorts and heritage villas with verified guest ratings.</p>
+        <div className="pkg-container">
+          <section className="pkg-why-section">
+            <div className="pkg-section-header">
+              <h2 className="pkg-section-title">Why Book Holidays with SkyRoute?</h2>
+              <p className="pkg-section-sub">
+                Over 500,000+ satisfied travelers trust us for stress-free dream holidays.
+              </p>
             </div>
 
-            <div className="pkg-why-card">
-              <div className="pkg-why-icon-box">✈️</div>
-              <h4>Confirmed Flight Bookings</h4>
-              <p>Top airline flight tickets with convenient timings and check-in baggage allowances included.</p>
-            </div>
+            <div className="pkg-why-grid">
+              <div className="pkg-why-card">
+                <div className="pkg-why-icon-box">🛡️</div>
+                <h4>100% Verified Stays</h4>
+                <p>Handpicked 4★ &amp; 5★ audited resorts and heritage villas with verified guest ratings.</p>
+              </div>
 
-            <div className="pkg-why-card">
-              <div className="pkg-why-icon-box">🚗</div>
-              <h4>Private Chauffeur Transfers</h4>
-              <p>Dedicated AC cabs and sanitized vehicles exclusively for your group throughout the journey.</p>
-            </div>
+              <div className="pkg-why-card">
+                <div className="pkg-why-icon-box">✈️</div>
+                <h4>Confirmed Flight Bookings</h4>
+                <p>Top airline flight tickets with convenient timings and check-in baggage allowances included.</p>
+              </div>
 
-            <div className="pkg-why-card">
-              <div className="pkg-why-icon-box">📞</div>
-              <h4>24/7 On-Ground Concierge</h4>
-              <p>Dedicated trip manager assigned for 24/7 assistance from departure until you return home safely.</p>
-            </div>
-          </div>
-        </section>
+              <div className="pkg-why-card">
+                <div className="pkg-why-icon-box">🚗</div>
+                <h4>Private Chauffeur Transfers</h4>
+                <p>Dedicated AC cabs and sanitized vehicles exclusively for your group throughout the journey.</p>
+              </div>
 
-        {/* Promo Highlights Banner */}
-        <section className="pkg-promo-banner">
-          <div className="pkg-promo-left">
-            <span className="pkg-promo-tag">LIMITED PERIOD OFFER</span>
-            <h3 className="pkg-promo-title">Plan Your Winter Holiday &amp; Save Flat 15%</h3>
-            <p className="pkg-promo-desc">
-              Use promo coupon <strong>SKYHOLIDAY</strong> during checkout. Enjoy free date change and no-cost EMI options starting at ₹1,999/month.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="pkg-promo-cta-btn"
-            onClick={() => {
-              const el = document.getElementById("packages-listing");
-              if (el) el.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            Claim Discount Now
-          </button>
-        </section>
+              <div className="pkg-why-card">
+                <div className="pkg-why-icon-box">📞</div>
+                <h4>24/7 On-Ground Concierge</h4>
+                <p>Dedicated trip manager assigned for 24/7 assistance from departure until you return home safely.</p>
+              </div>
+            </div>
+          </section>
+
+          {/* Promo Highlights Banner */}
+          <section className="pkg-promo-banner">
+            <div className="pkg-promo-left">
+              <span className="pkg-promo-tag">LIMITED PERIOD OFFER</span>
+              <h3 className="pkg-promo-title">Plan Your Winter Holiday &amp; Save Flat 15%</h3>
+              <p className="pkg-promo-desc">
+                Use promo coupon <strong>SKYHOLIDAY</strong> during checkout. Enjoy free date change and no-cost EMI options starting at ₹1,999/month.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="pkg-promo-cta-btn"
+              onClick={() => {
+                const el = document.getElementById("packages-listing");
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              Claim Discount Now
+            </button>
+          </section>
+        </div>
       </main>
 
       {/* =====================================================================
@@ -1079,6 +914,91 @@ export default function PackagePage() {
           </div>
         </div>
       )}
+
+      {/* =====================================================================
+          6. MOBILE FLOATING SORT BUTTON & BOTTOM SHEET POPUP (<= 575px)
+          ===================================================================== */}
+      <div className="pkg-mobile-sort-float">
+        <button
+          type="button"
+          className="pkg-mobile-sort-fab"
+          onClick={() => setIsSortSheetOpen(true)}
+          aria-expanded={isSortSheetOpen}
+          aria-controls="pkg-sort-bottom-sheet"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 6h18" />
+            <path d="M7 12h10" />
+            <path d="M10 18h4" />
+          </svg>
+          <span>Sort</span>
+          <span className="pkg-mobile-sort-pill-val">{activeSortMeta.shortLabel}</span>
+        </button>
+      </div>
+
+      <div
+        className={`pkg-sort-sheet-backdrop ${isSortSheetOpen ? "is-open" : ""}`}
+        onClick={() => setIsSortSheetOpen(false)}
+        aria-hidden={!isSortSheetOpen}
+      />
+
+      <div
+        id="pkg-sort-bottom-sheet"
+        className={`pkg-sort-sheet ${isSortSheetOpen ? "is-open" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Sort holiday packages"
+      >
+        <div className="pkg-sort-sheet-handle" aria-hidden="true" />
+        <div className="pkg-sort-sheet-header">
+          <div>
+            <h3>Sort Packages</h3>
+            <p>Choose how packages are ordered</p>
+          </div>
+          <button
+            type="button"
+            className="pkg-sort-sheet-close"
+            onClick={() => setIsSortSheetOpen(false)}
+            aria-label="Close sort options"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="pkg-sort-option-list" role="radiogroup" aria-label="Sort options">
+          {sortOptionsList.map((opt) => {
+            const selected = sortOption === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                className={`pkg-sort-option-row ${selected ? "is-selected" : ""}`}
+                onClick={() => {
+                  setSortOption(opt.id);
+                  setIsSortSheetOpen(false);
+                }}
+              >
+                <div className="pkg-sort-option-text">
+                  <strong>{opt.label}</strong>
+                  <span>{opt.desc}</span>
+                </div>
+                <span className="pkg-sort-option-check" aria-hidden="true">
+                  {selected && (
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  )}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }

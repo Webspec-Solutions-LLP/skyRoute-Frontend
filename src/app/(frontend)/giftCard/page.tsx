@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import "./GiftCard.css";
 
@@ -255,6 +255,40 @@ export default function GiftCardPage() {
 
   // Toast State
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+
+  const activeFilterCount =
+    (selectedScope !== "All" ? 1 : 0) +
+    selectedOccasions.length +
+    selectedPriceTiers.length;
+
+  useEffect(() => {
+    if (!isFilterOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsFilterOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth > 1099) {
+        setIsFilterOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isFilterOpen]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -755,10 +789,20 @@ export default function GiftCardPage() {
             MAIN CATALOG LAYOUT: STICKY FILTERS (NO BANK OFFERS!) + CARDS GRID
             ==================================================================== */}
         <div className="giftcard-main-layout">
+          <div
+            className={`giftcard-drawer-backdrop ${isFilterOpen ? "is-open" : ""}`}
+            onClick={() => setIsFilterOpen(false)}
+            aria-hidden="true"
+          />
+
           {/* ------------------------------------------------------------------
-              STICKY SIDEBAR FILTERS (NO BANK OFFERS - FIXED WHILE RIGHT SCROLLS)
+              STICKY SIDEBAR FILTERS / RESPONSIVE RIGHT-TO-LEFT DRAWER
               ------------------------------------------------------------------ */}
-          <aside className="giftcard-sidebar">
+          <aside
+            id="giftcard-filter-drawer"
+            className={`giftcard-sidebar ${isFilterOpen ? "is-open" : ""}`}
+            aria-label="Gift card filters"
+          >
             <div className="sidebar-header">
               <h3 className="sidebar-title">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -766,10 +810,25 @@ export default function GiftCardPage() {
                 </svg>
                 <span>Filter Deals</span>
               </h3>
-              <button type="button" className="sidebar-reset-btn" onClick={resetAllFilters}>
-                Reset
-              </button>
+              <div className="sidebar-header-actions">
+                <button type="button" className="sidebar-reset-btn" onClick={resetAllFilters}>
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  className="sidebar-close-btn"
+                  onClick={() => setIsFilterOpen(false)}
+                  aria-label="Close filters"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </div>
             </div>
+
+            <div className="giftcard-sidebar-scroll">
 
             {/* Filter 1: Journey Scope (Domestic / International) */}
             <div className="filter-section">
@@ -904,6 +963,17 @@ export default function GiftCardPage() {
                 </div>
               </div>
             </div>
+            </div>
+
+            <div className="giftcard-drawer-footer">
+              <button
+                type="button"
+                className="btn-drawer-apply"
+                onClick={() => setIsFilterOpen(false)}
+              >
+                Show {filteredVouchers.length} Voucher{filteredVouchers.length === 1 ? "" : "s"}
+              </button>
+            </div>
           </aside>
 
           {/* ------------------------------------------------------------------
@@ -914,18 +984,43 @@ export default function GiftCardPage() {
               <p className="catalog-results-info">
                 Showing <span>{filteredVouchers.length}</span> curated travel gift vouchers
               </p>
-              <div className="catalog-sort-wrap">
-                <label htmlFor="catalog-sort">Sort By:</label>
-                <select
-                  id="catalog-sort"
-                  className="catalog-sort-select"
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
+              <div className="catalog-controls-bar">
+                <button
+                  type="button"
+                  className="giftcard-filter-trigger-btn"
+                  onClick={() => setIsFilterOpen(true)}
+                  aria-expanded={isFilterOpen}
+                  aria-controls="giftcard-filter-drawer"
                 >
-                  <option value="featured">Featured First</option>
-                  <option value="urgent">Expiring Soonest</option>
-                  <option value="alpha">Alphabetical (A-Z)</option>
-                </select>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                  </svg>
+                  <span>Filter</span>
+                  {activeFilterCount > 0 && (
+                    <span className="filter-trigger-badge">{activeFilterCount}</span>
+                  )}
+                </button>
+                <div className="catalog-sort-wrap">
+                  <label htmlFor="catalog-sort">
+                    <svg className="sort-label-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="m3 16 4 4 4-4" />
+                      <path d="M7 20V4" />
+                      <path d="m21 8-4-4-4 4" />
+                      <path d="M17 4v16" />
+                    </svg>
+                    <span className="sort-label-text">Sort By:</span>
+                  </label>
+                  <select
+                    id="catalog-sort"
+                    className="catalog-sort-select"
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                  >
+                    <option value="featured">Featured First</option>
+                    <option value="urgent">Expiring Soonest</option>
+                    <option value="alpha">Alphabetical (A-Z)</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -1219,7 +1314,7 @@ export default function GiftCardPage() {
                 {/* Gifting For Who */}
                 <div className="modal-form-group">
                   <label className="modal-label">Who is this Gift Card for?</label>
-                  <div style={{ display: "flex", gap: "10px" }}>
+                  <div className="modal-pill-row">
                     <button
                       type="button"
                       className={`amount-pill-btn ${giftMode === "gift" ? "is-selected" : ""}`}
@@ -1254,7 +1349,7 @@ export default function GiftCardPage() {
                   />
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                <div className="modal-two-col-grid">
                   <div className="modal-form-group">
                     <label className="modal-label">Recipient Email</label>
                     <input
@@ -1310,7 +1405,7 @@ export default function GiftCardPage() {
                 {/* Delivery Option */}
                 <div className="modal-form-group">
                   <label className="modal-label">Delivery Schedule</label>
-                  <div style={{ display: "flex", gap: "10px" }}>
+                  <div className="modal-pill-row">
                     <button
                       type="button"
                       className={`amount-pill-btn ${deliverySchedule === "now" ? "is-selected" : ""}`}

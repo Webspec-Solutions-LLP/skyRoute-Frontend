@@ -328,14 +328,41 @@ const POLICY_SECTIONS: PolicySection[] = [
 
 export default function PrivacyPolicyPage() {
   const [activeSectionId, setActiveSectionId] = useState<string>("section-1");
+  const [isTocOpen, setIsTocOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isTocOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsTocOpen(false);
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 1100) {
+        setIsTocOpen(false);
+      }
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isTocOpen]);
 
   // Smooth scroll handler when clicking a point in the left sidebar
   const handlePointClick = (id: string) => {
     setActiveSectionId(id);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    setIsTocOpen(false);
+    requestAnimationFrame(() => {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
   };
 
   // Scrollspy to automatically highlight the current section as the user scrolls
@@ -366,11 +393,28 @@ export default function PrivacyPolicyPage() {
             Top Hero Banner
             ========================================================================== */}
         <section className="privacy-hero-banner">
-          <div className="privacy-hero-tag">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-            <span>SkyRoute Trust &amp; Transparency • Updated November 2026</span>
+          <div className="privacy-hero-top-row">
+            <div className="privacy-hero-tag">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span>SkyRoute Trust &amp; Transparency • Updated November 2026</span>
+            </div>
+
+            <button
+              type="button"
+              className="privacy-sidebar-trigger-btn"
+              onClick={() => setIsTocOpen(true)}
+              aria-expanded={isTocOpen}
+              aria-controls="privacy-toc-drawer"
+              aria-label="Open table of contents"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg>
+            </button>
           </div>
 
           <h1 className="privacy-hero-title">Privacy &amp; Data Protection Policy</h1>
@@ -406,8 +450,33 @@ export default function PrivacyPolicyPage() {
             Main 2-Column Layout
             ========================================================================== */}
         <div className="privacy-layout">
-          {/* Left Sticky Sidebar: Table of Contents / Points */}
-          <aside className="privacy-sidebar">
+          <div
+            className={`privacy-sidebar-backdrop ${isTocOpen ? "is-open" : ""}`}
+            onClick={() => setIsTocOpen(false)}
+            aria-hidden={!isTocOpen}
+          />
+
+          {/* Left Sticky Sidebar: Table of Contents / Points (Off-Canvas Drawer below 1100px) */}
+          <aside
+            id="privacy-toc-drawer"
+            className={`privacy-sidebar ${isTocOpen ? "is-open" : ""}`}
+            aria-label="Table of Contents"
+          >
+            <div className="privacy-mobile-drawer-header">
+              <span className="privacy-mobile-drawer-title">Policy Contents</span>
+              <button
+                type="button"
+                className="privacy-mobile-drawer-close"
+                onClick={() => setIsTocOpen(false)}
+                aria-label="Close table of contents drawer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
             <div className="privacy-sidebar-header">
               <h3>Table of Contents</h3>
               <p>Click any point to jump to its description</p>

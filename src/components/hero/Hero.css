@@ -2079,6 +2079,119 @@
 }
 
 /* =========================================================
+   SKYROUTE HOLIDAY PACKAGES DECK (Package Page Hero Search)
+   ========================================================= */
+.hero-search-package {
+  max-width: 1080px;
+}
+
+.sky-package-deck {
+  padding: 13px 18px;
+}
+
+.sky-package-deck .flight-deck-topbar {
+  margin-bottom: 10px;
+}
+
+.package-deck-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid #d9e7f8;
+  border-radius: 6px;
+  background: #ebf3fd;
+  color: #075bd5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.package-deck-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1.05fr) auto;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.package-tile {
+  padding: 6px 12px;
+  border: 1.5px solid #d9e7f7;
+  background: #f2f7fe;
+  cursor: pointer;
+}
+
+.package-tile .flight-tile-eyebrow {
+  margin-bottom: 2px;
+  font-size: 10.5px;
+}
+
+.package-tile .flight-tile-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.package-tile .flight-tile-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.package-tile .flight-tile-input {
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+
+.package-tile:focus-within {
+  background: #ffffff;
+  border-color: #075bd5;
+  box-shadow: 0 0 0 3px rgba(7, 91, 213, 0.1);
+}
+
+.package-tile-select {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #092347;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.package-input-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #dbe8f8;
+  color: #092347;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.package-input-clear-btn:hover {
+  background: #075bd5;
+  color: #ffffff;
+}
+
+.package-search-cta {
+  height: auto;
+  min-height: 44px;
+  padding: 8px 22px;
+}
+
+/* =========================================================
    BOTTOM EXECUTIVE TRUST BAR (Deep Ocean Gradient Glass)
    ========================================================= */
 .hero-features-bar {
@@ -2228,7 +2341,8 @@
 
   .hero-search-wrapper,
   .hero-search-hotels,
-  .hero-search-bus {
+  .hero-search-bus,
+  .hero-search-package {
     max-width: 100%;
   }
 
@@ -2260,12 +2374,14 @@
 
   .flight-deck-grid,
   .hotel-deck-grid,
-  .bus-deck-grid {
+  .bus-deck-grid,
+  .package-deck-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .flight-route-capsule,
-  .hotel-dest-capsule {
+  .hotel-dest-capsule,
+  .package-search-cta {
     grid-column: 1 / -1;
   }
 
@@ -2389,8 +2505,18 @@
 
   .flight-deck-grid,
   .hotel-deck-grid,
-  .bus-deck-grid {
+  .bus-deck-grid,
+  .package-deck-grid {
     gap: 10px;
+  }
+
+  .package-tile-select {
+    font-size: 13px;
+  }
+
+  .package-deck-badge {
+    font-size: 10.5px;
+    padding: 4px 10px;
   }
 
   .flight-tile,
@@ -2399,6 +2525,10 @@
   .hotel-dest-capsule,
   .bus-seats-tile {
     padding: 8px 11px;
+  }
+
+  .package-tile {
+    padding: 6px 10px;
   }
 
   .flight-tile-from {
@@ -2628,9 +2758,14 @@
     justify-content: center;
   }
 
+  .hero-tabs-bar.hero-tabs-five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
   .flight-deck-grid,
   .hotel-deck-grid,
   .bus-deck-grid,
+  .package-deck-grid,
   .flight-route-capsule,
   .hotel-dates-capsule {
     grid-template-columns: minmax(0, 1fr);
@@ -2871,8 +3006,17 @@
 
   .flight-deck-grid,
   .hotel-deck-grid,
-  .bus-deck-grid {
+  .bus-deck-grid,
+  .package-deck-grid {
     gap: 8px;
+  }
+
+  .package-tile-select {
+    font-size: 12.5px;
+  }
+
+  .package-search-cta {
+    min-height: 38px;
   }
 
   .flight-tile,
@@ -2881,6 +3025,10 @@
   .hotel-dest-capsule,
   .bus-seats-tile {
     padding: 7px 10px;
+  }
+
+  .package-tile {
+    padding: 5px 9px;
   }
 
   .flight-tile-from {
@@ -3089,8 +3237,30 @@
 
   .flight-deck-grid,
   .hotel-deck-grid,
-  .bus-deck-grid {
+  .bus-deck-grid,
+  .package-deck-grid {
     gap: 6px;
+  }
+
+  .package-deck-badge {
+    padding: 3px 8px;
+    font-size: 9.5px;
+    font-weight: 600;
+  }
+
+  .package-tile-select {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .package-search-cta {
+    min-height: 34px;
+  }
+
+  .hero-tabs-bar.hero-tabs-five .hero-tab-btn {
+    font-size: 9.5px;
+    gap: 2px;
+    padding: 0 2px;
   }
 
   .flight-tile,
@@ -3099,6 +3269,10 @@
   .hotel-dest-capsule,
   .bus-seats-tile {
     padding: 5px 7px;
+  }
+
+  .package-tile {
+    padding: 4px 7px;
   }
 
   .flight-tile-from {
