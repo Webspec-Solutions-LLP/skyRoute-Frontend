@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import Hero from "@/components/hero/Hero";
 import PackageCard from "@/components/packageCard/PackageCard";
 import PackageDetails, { type PackageItem } from "@/components/modals/packageDetails/PackageDetails";
@@ -512,6 +513,7 @@ const PACKAGES_DATA: PackageItem[] = [
 ];
 
 export default function PackagePage() {
+  const router = useRouter();
   // Search & Filter States
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchDestination, setSearchDestination] = useState<string>("");
@@ -581,16 +583,29 @@ export default function PackagePage() {
   // Selected package for Itinerary modal
   const [activeModalPackage, setActiveModalPackage] = useState<PackageItem | null>(null);
 
-  // Booking Form Modal State
-  const [bookingModalPackage, setBookingModalPackage] = useState<PackageItem | null>(null);
-  const [bookingFormData, setBookingFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    travelDate: "2026-12-15",
-    travellersCount: 2,
-  });
-  const [bookingSuccess, setBookingSuccess] = useState(false);
+  // Navigate to Booking Details page as type=package
+  const handleBookPackage = (pkg: PackageItem) => {
+    if (typeof window !== "undefined") {
+      try {
+        sessionStorage.setItem(
+          "skyroute_package_booking",
+          JSON.stringify({
+            packageData: pkg,
+            originCity,
+          })
+        );
+      } catch (err) {
+        console.error("Failed saving package booking details to sessionStorage", err);
+      }
+    }
+
+    const q = new URLSearchParams({
+      type: "package",
+      packageId: pkg.id,
+      origin: originCity,
+    });
+    router.push(`/bookingDetails?${q.toString()}`);
+  };
 
   // Filter Logic
   const filteredPackages = useMemo(() => {
@@ -621,25 +636,6 @@ export default function PackagePage() {
       return 0; // Default recommended
     });
   }, [selectedCategory, searchDestination, durationFilter, sortOption]);
-
-  // Handle Booking Submit
-  const handleBookingSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!bookingFormData.name || !bookingFormData.phone) return;
-
-    setBookingSuccess(true);
-    setTimeout(() => {
-      setBookingSuccess(false);
-      setBookingModalPackage(null);
-      setBookingFormData({
-        name: "",
-        phone: "",
-        email: "",
-        travelDate: "2026-12-15",
-        travellersCount: 2,
-      });
-    }, 2000);
-  };
 
   return (
     <div className="pkg-page-wrapper">
@@ -711,7 +707,7 @@ export default function PackagePage() {
           packages={filteredPackages}
           originCity={originCity}
           onViewDetails={(pkg) => setActiveModalPackage(pkg)}
-          onBookNow={(pkg) => setBookingModalPackage(pkg)}
+          onBookNow={handleBookPackage}
           onResetFilters={() => {
             setSelectedCategory("all");
             setSearchDestination("");
@@ -791,132 +787,12 @@ export default function PackagePage() {
         originCity={originCity}
         onBookNow={(pkg) => {
           setActiveModalPackage(null);
-          setBookingModalPackage(pkg);
+          handleBookPackage(pkg);
         }}
       />
 
       {/* =====================================================================
-          5. BOOKING & ENQUIRY MODAL
-          ===================================================================== */}
-      {bookingModalPackage && (
-        <div
-          className="pkg-modal-backdrop"
-          onClick={() => setBookingModalPackage(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="pkg-modal-dialog booking-dialog" onClick={(e) => e.stopPropagation()}>
-            <div className="pkg-modal-header">
-              <div>
-                <span className="pkg-modal-kicker">INSTANT TOUR RESERVATION</span>
-                <h3 className="pkg-modal-title">{bookingModalPackage.title}</h3>
-                <span className="pkg-modal-sub">₹{bookingModalPackage.price.toLocaleString()} per adult</span>
-              </div>
-              <button
-                type="button"
-                className="pkg-modal-close-btn"
-                onClick={() => setBookingModalPackage(null)}
-              >
-                ✕
-              </button>
-            </div>
-
-            {bookingSuccess ? (
-              <div className="pkg-booking-success-box">
-                <div className="pkg-success-icon-ring">✓</div>
-                <h3>Reservation Request Received!</h3>
-                <p>
-                  Thank you, <strong>{bookingFormData.name}</strong>. Our dedicated travel advisor will contact you at <strong>{bookingFormData.phone}</strong> within 15 minutes to confirm your itinerary and flight slots.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleBookingSubmit} className="pkg-booking-form">
-                <div className="pkg-form-grid-2">
-                  <div className="pkg-form-group">
-                    <label className="pkg-form-label">Full Name *</label>
-                    <input
-                      type="text"
-                      required
-                      value={bookingFormData.name}
-                      onChange={(e) => setBookingFormData({ ...bookingFormData, name: e.target.value })}
-                      placeholder="Enter your full name"
-                      className="pkg-form-input"
-                    />
-                  </div>
-
-                  <div className="pkg-form-group">
-                    <label className="pkg-form-label">Mobile Number *</label>
-                    <input
-                      type="tel"
-                      required
-                      value={bookingFormData.phone}
-                      onChange={(e) => setBookingFormData({ ...bookingFormData, phone: e.target.value })}
-                      placeholder="Enter your 10-digit mobile"
-                      className="pkg-form-input"
-                    />
-                  </div>
-                </div>
-
-                <div className="pkg-form-grid-2">
-                  <div className="pkg-form-group">
-                    <label className="pkg-form-label">Email Address (Optional)</label>
-                    <input
-                      type="email"
-                      value={bookingFormData.email}
-                      onChange={(e) => setBookingFormData({ ...bookingFormData, email: e.target.value })}
-                      placeholder="Enter email for voucher"
-                      className="pkg-form-input"
-                    />
-                  </div>
-
-                  <div className="pkg-form-group">
-                    <label className="pkg-form-label">Preferred Travel Date *</label>
-                    <input
-                      type="date"
-                      required
-                      value={bookingFormData.travelDate}
-                      onChange={(e) => setBookingFormData({ ...bookingFormData, travelDate: e.target.value })}
-                      className="pkg-form-input"
-                    />
-                  </div>
-                </div>
-
-                <div className="pkg-form-group">
-                  <label className="pkg-form-label">Number of Travelers</label>
-                  <select
-                    value={bookingFormData.travellersCount}
-                    onChange={(e) => setBookingFormData({ ...bookingFormData, travellersCount: parseInt(e.target.value, 10) })}
-                    className="pkg-form-input"
-                  >
-                    <option value={1}>1 Traveler (Solo)</option>
-                    <option value={2}>2 Travelers (Couple / Twin)</option>
-                    <option value={3}>3 Travelers (Triple Sharing)</option>
-                    <option value={4}>4 Travelers (Family)</option>
-                    <option value={5}>5+ Travelers (Group)</option>
-                  </select>
-                </div>
-
-                <div className="pkg-fare-estimate-strip">
-                  <span>Estimated Total ({bookingFormData.travellersCount} Guests):</span>
-                  <strong>
-                    ₹{(bookingModalPackage.price * bookingFormData.travellersCount).toLocaleString()}
-                  </strong>
-                </div>
-
-                <button type="submit" className="pkg-submit-booking-btn">
-                  <span>Confirm Booking &amp; Request Callback</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* =====================================================================
-          6. MOBILE FLOATING SORT BUTTON & BOTTOM SHEET POPUP (<= 575px)
+          5. MOBILE FLOATING SORT BUTTON & BOTTOM SHEET POPUP (<= 575px)
           ===================================================================== */}
       <div className="pkg-mobile-sort-float">
         <button

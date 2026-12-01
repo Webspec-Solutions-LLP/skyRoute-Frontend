@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import "./BookingDetails.css";
 import HotelBookingView from "./hotelBookingView";
+import type { PackageItem } from "@/components/modals/packageDetails/PackageDetails";
 
 type TripType = "one-way" | "round-trip";
 type CabinClass = "Economy" | "Premium Economy" | "Business" | "First";
@@ -5180,6 +5181,1670 @@ function HotelCheckoutView() {
 }
 
 
+/* ==========================================================================
+   PACKAGE BOOKING & CUSTOMIZATION VIEW (SkyRoute Holidays)
+   ========================================================================== */
+
+interface PackageTraveller {
+  id: string;
+  type: "adult" | "child";
+  title: "Mr" | "Mrs" | "Ms" | "Master";
+  fullName: string;
+  age: string;
+  gender: "Male" | "Female";
+  mealPreference: "Regular / Non-Veg" | "Pure Veg" | "Jain Meal";
+}
+
+interface StoredPackagePayload {
+  packageData: PackageItem;
+  originCity?: string;
+}
+
+const PACKAGE_BOOKING_FALLBACKS: Record<string, PackageItem> = {
+  "pkg-kashmir": {
+    id: "pkg-kashmir",
+    title: "Magical Kashmir Paradise: Srinagar, Gulmarg & Pahalgam",
+    destination: "Kashmir",
+    stateOrCountry: "Jammu & Kashmir",
+    category: "hills",
+    duration: "5N / 6D",
+    nights: 5,
+    days: 6,
+    rating: 4.9,
+    reviewsCount: 428,
+    badge: "Bestseller",
+    badgeType: "bestseller",
+    image: "/images/location4.webp",
+    originalPrice: 32000,
+    price: 24999,
+    inclusions: {
+      flights: true,
+      hotels: "4★ Premium Stay & Deluxe Houseboat",
+      meals: "Breakfast & Dinner Included",
+      transfers: "Private AC Sedan / SUV",
+      sightseeing: true,
+    },
+    highlights: [
+      "1 Night Luxury Dal Lake Houseboat with Shikara Ride",
+      "Gulmarg Gondola Phase 1 & 2 Cable Car Excursion",
+      "Betaab Valley & Aru Valley Tour in Pahalgam",
+      "Chauffeur-driven Private Cab for all Sightseeing",
+    ],
+    itinerary: [
+      { day: 1, title: "Arrival in Srinagar & Dal Lake Houseboat Experience", description: "Airport welcome, houseboat check-in, and 1-hour sunset Shikara ride." },
+      { day: 2, title: "Srinagar to Gulmarg Day Trip", description: "Pine-forest drive and Gulmarg Gondola cable car excursion." },
+      { day: 3, title: "Srinagar to Pahalgam", description: "Scenic valley drive and riverside resort check-in." },
+      { day: 4, title: "Pahalgam Local Sightseeing", description: "Explore Betaab Valley, Aru Valley, and Chandanwari." },
+      { day: 5, title: "Pahalgam to Srinagar & Mughal Gardens", description: "Shalimar Bagh, Nishat Bagh, and Pashmina shopping." },
+      { day: 6, title: "Departure from Srinagar", description: "Breakfast and private airport drop." },
+    ],
+  },
+  "pkg-goa": {
+    id: "pkg-goa",
+    title: "Goa Beachfront Bliss: North & South Goa Extravaganza",
+    destination: "Goa",
+    stateOrCountry: "Goa",
+    category: "beach",
+    duration: "4N / 5D",
+    nights: 4,
+    days: 5,
+    rating: 4.8,
+    reviewsCount: 560,
+    badge: "Trending",
+    badgeType: "trending",
+    image: "/images/location1.webp",
+    originalPrice: 24500,
+    price: 18499,
+    inclusions: {
+      flights: true,
+      hotels: "5★ Beachfront Resort with Pool",
+      meals: "Daily Buffet Breakfast Included",
+      transfers: "Private AC Cab with Airport Pickup",
+      sightseeing: true,
+    },
+    highlights: [
+      "Stay in Calangute / Candolim with Direct Beach Access",
+      "Luxury Mandovi River Cruise with Goan Folk Dance",
+      "North Goa Fort Aguada, Chapora Fort & Watersports",
+      "South Goa Old Churches & Mangueshi Temple Tour",
+    ],
+    itinerary: [
+      { day: 1, title: "Arrival in Goa & Beachfront Relaxation", description: "Airport pickup and Calangute beach sunset stroll." },
+      { day: 2, title: "North Goa Forts & Beaches", description: "Fort Aguada, Chapora Fort, Anjuna, and water sports." },
+      { day: 3, title: "South Goa Heritage & Mandovi Cruise", description: "Basilica of Bom Jesus and evening Mandovi sunset cruise." },
+      { day: 4, title: "Dudhsagar Waterfall or Island Excursion", description: "Guided waterfall safari or Grand Island catamaran." },
+      { day: 5, title: "Souvenir Shopping & Departure", description: "Breakfast and private airport transfer." },
+    ],
+  },
+  "pkg-dubai": {
+    id: "pkg-dubai",
+    title: "Dazzling Dubai & Desert Safari Extravaganza",
+    destination: "Dubai",
+    stateOrCountry: "United Arab Emirates",
+    category: "international",
+    duration: "5N / 6D",
+    nights: 5,
+    days: 6,
+    rating: 4.9,
+    reviewsCount: 389,
+    badge: "International",
+    badgeType: "international",
+    image: "/images/location2.webp",
+    originalPrice: 62000,
+    price: 49999,
+    inclusions: {
+      flights: true,
+      hotels: "4★ Downtown Hotel with Rooftop Pool",
+      meals: "Daily Breakfast + Desert Safari BBQ Dinner",
+      transfers: "All Shared & Private City Transfers + UAE Visa",
+      sightseeing: true,
+    },
+    highlights: [
+      "Burj Khalifa 124th Floor Observation Deck Tickets",
+      "Premium 4x4 Dune Bashing Desert Safari with BBQ",
+      "Dubai Marina Luxury Dhow Cruise with Buffet",
+      "Dubai Frame, Miracle Garden & Global Village Access",
+    ],
+    itinerary: [
+      { day: 1, title: "Dubai Arrival & Marina Dhow Cruise", description: "DXB pickup and illuminated Marina dinner cruise." },
+      { day: 2, title: "City Tour & Burj Khalifa At The Top", description: "Palm Jumeirah, Dubai Frame, and 124th floor observation deck." },
+      { day: 3, title: "4x4 Desert Safari & BBQ Dinner", description: "Red dune bashing, camel ride, and live desert shows." },
+      { day: 4, title: "Miracle Garden & Global Village", description: "Flower gardens and cultural pavilions exploration." },
+      { day: 5, title: "Abu Dhabi Sheikh Zayed Mosque Tour", description: "Full-day Abu Dhabi excursion with photo stops." },
+      { day: 6, title: "Gold Souk Shopping & Departure", description: "Morning shopping and airport drop." },
+    ],
+  },
+  "pkg-kerala": {
+    id: "pkg-kerala",
+    title: "Kerala Serenade: Munnar, Thekkady & Alleppey Houseboat",
+    destination: "Kerala",
+    stateOrCountry: "Kerala",
+    category: "hills",
+    duration: "5N / 6D",
+    nights: 5,
+    days: 6,
+    rating: 4.9,
+    reviewsCount: 312,
+    badge: "Top Rated",
+    badgeType: "bestseller",
+    image: "/images/location5.webp",
+    originalPrice: 29999,
+    price: 22899,
+    inclusions: {
+      flights: true,
+      hotels: "4★ Hill Resorts & Deluxe Private Houseboat",
+      meals: "All Meals on Houseboat + Daily Breakfast",
+      transfers: "Private Dedicated Chauffeur Driven Cab",
+      sightseeing: true,
+    },
+    highlights: [
+      "2 Nights in Misty Munnar with Tea Plantation Tours",
+      "Periyar Wildlife Sanctuary Boating in Thekkady",
+      "Overnight Cruise in Alleppey Backwater Houseboat",
+      "Cheeyappara & Valara Waterfalls en-route",
+    ],
+    itinerary: [
+      { day: 1, title: "Cochin Arrival & Drive to Munnar", description: "Waterfall stops and misty hill resort check-in." },
+      { day: 2, title: "Munnar Tea Gardens & National Park", description: "Eravikulam National Park, Tea Museum, and Echo Point." },
+      { day: 3, title: "Munnar to Thekkady Spice Tour", description: "Spice plantations and Kathakali cultural evening." },
+      { day: 4, title: "Alleppey Backwater Houseboat", description: "Private canal cruise with traditional Kerala meals." },
+      { day: 5, title: "Fort Kochi Sightseeing", description: "Chinese Fishing Nets and heritage streets." },
+      { day: 6, title: "Departure from Cochin", description: "Breakfast and airport drop." },
+    ],
+  },
+  "pkg-bali": {
+    id: "pkg-bali",
+    title: "Tropical Bali & Nusa Penida Island Dream Gateway",
+    destination: "Bali",
+    stateOrCountry: "Indonesia",
+    category: "international",
+    duration: "6N / 7D",
+    nights: 6,
+    days: 7,
+    rating: 4.9,
+    reviewsCount: 275,
+    badge: "Trending International",
+    badgeType: "international",
+    image: "/images/location3.webp",
+    originalPrice: 54000,
+    price: 42500,
+    inclusions: {
+      flights: true,
+      hotels: "Private Pool Villa in Ubud & Beach Resort in Seminyak",
+      meals: "Daily Floating Breakfast + Sunset Beach Dinner",
+      transfers: "Private AC Vehicle + Fast Boat to Nusa Penida",
+      sightseeing: true,
+    },
+    highlights: [
+      "Private Pool Villa Stay in Cultural Ubud",
+      "Nusa Penida Island Tour with Kelingking Beach",
+      "Bali Jungle Swing & Tegalalang Rice Terraces",
+      "Tanah Lot Sunset Temple & Uluwatu Fire Dance",
+    ],
+    itinerary: [
+      { day: 1, title: "Denpasar Arrival & Ubud Pool Villa", description: "Airport welcome and villa check-in." },
+      { day: 2, title: "Jungle Swing & Rice Terraces", description: "Tegalalang terraces and Kintamani volcano vista." },
+      { day: 3, title: "Nusa Penida Island Speedboat", description: "Kelingking Beach, Broken Beach, and Crystal Bay." },
+      { day: 4, title: "Waterfalls & Seminyak Transfer", description: "Tegenungan Waterfall and Seminyak sunset." },
+      { day: 5, title: "Tanjung Benoa & Uluwatu Temple", description: "Watersports and cliffside Kecak fire dance." },
+      { day: 6, title: "Balinese Spa & Tanah Lot", description: "2-hour Balinese spa and sea temple sunset." },
+      { day: 7, title: "Departure from Bali", description: "Floating breakfast and airport drop." },
+    ],
+  },
+  "pkg-rajasthan": {
+    id: "pkg-rajasthan",
+    title: "Royal Rajasthan: Jaipur, Jodhpur & Udaipur Palaces",
+    destination: "Rajasthan",
+    stateOrCountry: "Rajasthan",
+    category: "heritage",
+    duration: "6N / 7D",
+    nights: 6,
+    days: 7,
+    rating: 4.8,
+    reviewsCount: 290,
+    badge: "Heritage Pick",
+    badgeType: "luxury",
+    image: "/images/location6.webp",
+    originalPrice: 35000,
+    price: 27499,
+    inclusions: {
+      flights: true,
+      hotels: "Heritage Haveli & 4★ Boutique Hotels",
+      meals: "Daily Traditional Rajasthani Breakfast & Dinner",
+      transfers: "Private AC Sedan with Verified Driver",
+      sightseeing: true,
+    },
+    highlights: [
+      "Amber Fort Excursion & Hawa Mahal in Jaipur",
+      "Mehrangarh Fort & Umaid Bhawan in Jodhpur",
+      "Romantic Lake Pichola Sunset Boat Cruise in Udaipur",
+      "Traditional Rajasthani Cultural Folk Dinner",
+    ],
+    itinerary: [
+      { day: 1, title: "Jaipur Arrival & Pink City Walk", description: "Heritage check-in and bazaar walk." },
+      { day: 2, title: "Amber Fort, City Palace & Hawa Mahal", description: "Royal forts and astronomical observatory tour." },
+      { day: 3, title: "Jaipur to Jodhpur via Pushkar", description: "Pushkar stop and Blue City arrival." },
+      { day: 4, title: "Mehrangarh Fort & Drive to Udaipur", description: "Fort tour and Aravalli drive to City of Lakes." },
+      { day: 5, title: "Udaipur Palaces & Lake Pichola Cruise", description: "City Palace and sunset boat ride." },
+      { day: 6, title: "Monsoon Palace & Folk Show", description: "Panoramic vistas and Dharohar dance show." },
+      { day: 7, title: "Departure from Udaipur", description: "Breakfast and airport drop." },
+    ],
+  },
+  "pkg-himachal": {
+    id: "pkg-himachal",
+    title: "Himachal Highlands: Shimla, Manali & Solang Valley",
+    destination: "Himachal",
+    stateOrCountry: "Himachal Pradesh",
+    category: "hills",
+    duration: "5N / 6D",
+    nights: 5,
+    days: 6,
+    rating: 4.8,
+    reviewsCount: 380,
+    badge: "Family Favorite",
+    badgeType: "bestseller",
+    image: "/images/location7.webp",
+    originalPrice: 28000,
+    price: 21999,
+    inclusions: {
+      flights: true,
+      hotels: "4★ Valley View Mountain Resorts",
+      meals: "Buffet Breakfast & Dinner Included",
+      transfers: "Private AC Cab for all Hill Transfers",
+      sightseeing: true,
+    },
+    highlights: [
+      "2 Nights Shimla Mall Road & Kufri Snow Point",
+      "3 Nights Manali with Solang Valley & Atal Tunnel",
+      "Hadimba Temple & Vashisht Hot Springs",
+      "River Rafting & Paragliding in Kullu Valley",
+    ],
+    itinerary: [
+      { day: 1, title: "Chandigarh Arrival & Shimla Drive", description: "Scenic mountain ascent and Mall Road evening walk." },
+      { day: 2, title: "Shimla & Kufri Excursion", description: "Kufri snow point and Jakhoo Temple visit." },
+      { day: 3, title: "Shimla to Manali via Kullu", description: "Beas river rafting stop and Manali check-in." },
+      { day: 4, title: "Solang Valley & Atal Tunnel", description: "Ropeway rides and Atal Tunnel snow adventure." },
+      { day: 5, title: "Old Manali & Hadimba Temple", description: "Temple architecture and Vashisht hot springs." },
+      { day: 6, title: "Return to Chandigarh Airport", description: "Breakfast and departure drop." },
+    ],
+  },
+  "pkg-andaman": {
+    id: "pkg-andaman",
+    title: "Exotic Andaman: Port Blair, Havelock & Radhanagar Beach",
+    destination: "Andaman",
+    stateOrCountry: "Andaman & Nicobar Islands",
+    category: "beach",
+    duration: "5N / 6D",
+    nights: 5,
+    days: 6,
+    rating: 4.9,
+    reviewsCount: 245,
+    badge: "Island Explorer",
+    badgeType: "trending",
+    image: "/images/location8.png",
+    originalPrice: 38000,
+    price: 29800,
+    inclusions: {
+      flights: true,
+      hotels: "Luxury Beachfront Cottages & 4★ Hotel",
+      meals: "Daily Island Breakfast & Dinner",
+      transfers: "Private AC Cab + Luxury Makruzz High-Speed Ferry",
+      sightseeing: true,
+    },
+    highlights: [
+      "Cellular Jail Light & Sound Show in Port Blair",
+      "Radhanagar Beach - Ranked Asia's Best Beach",
+      "Snorkeling at Elephant Beach Havelock",
+      "Luxury High-Speed Cruise between Islands",
+    ],
+    itinerary: [
+      { day: 1, title: "Port Blair & Cellular Jail Show", description: "Airport pickup and historic light & sound show." },
+      { day: 2, title: "Havelock Island & Radhanagar Beach", description: "High-speed catamaran transfer and beach sunset." },
+      { day: 3, title: "Elephant Beach Coral Reefs", description: "Speedboat excursion and reef snorkeling." },
+      { day: 4, title: "Neil Island Natural Bridge", description: "Ferry to Neil Island and Laxmanpur sunset." },
+      { day: 5, title: "Return to Port Blair", description: "Catamaran return and local handicraft shopping." },
+      { day: 6, title: "Departure from Port Blair", description: "Breakfast and airport drop." },
+    ],
+  },
+};
+
+function PackageBookingView() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const qPackageId = searchParams.get("packageId") || "pkg-goa";
+  const qOrigin = searchParams.get("origin") || "Kolkata";
+
+  const [packageData, setPackageData] = useState<PackageItem>(() => {
+    return PACKAGE_BOOKING_FALLBACKS[qPackageId] || PACKAGE_BOOKING_FALLBACKS["pkg-goa"];
+  });
+  const [originCity, setOriginCity] = useState<string>(qOrigin);
+
+  // Hydrate full package payload from sessionStorage when matching packageId (or fallback gracefully)
+  useEffect(() => {
+    const fallbackPkg = PACKAGE_BOOKING_FALLBACKS[qPackageId];
+    if (fallbackPkg) {
+      setPackageData(fallbackPkg);
+    }
+
+    if (typeof window !== "undefined") {
+      try {
+        const stored = sessionStorage.getItem("skyroute_package_booking");
+        if (stored) {
+          const parsed = JSON.parse(stored) as StoredPackagePayload;
+          if (parsed?.packageData && (!qPackageId || parsed.packageData.id === qPackageId)) {
+            setPackageData(parsed.packageData);
+            if (parsed.originCity) {
+              setOriginCity(parsed.originCity);
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Failed reading package booking from sessionStorage:", err);
+      }
+    }
+  }, [qPackageId]);
+
+  // Trip Customization States
+  const [departureDate, setDepartureDate] = useState<string>("2026-12-15");
+  const [adultsCount, setAdultsCount] = useState<number>(2);
+  const [childrenCount, setChildrenCount] = useState<number>(0);
+  const [roomPreference, setRoomPreference] = useState<"twin" | "family" | "single">("twin");
+  const [hotelTier, setHotelTier] = useState<"standard" | "luxury" | "villa">("standard");
+  const [holidayAssure, setHolidayAssure] = useState<boolean>(true);
+  const [loungeTransferAddon, setLoungeTransferAddon] = useState<boolean>(false);
+  const [showItineraryPreview, setShowItineraryPreview] = useState<boolean>(false);
+
+  // Travellers list dynamically synced with adults + children
+  const [travellers, setTravellers] = useState<PackageTraveller[]>([
+    {
+      id: "pkg-t-1",
+      type: "adult",
+      title: "Mr",
+      fullName: "Joydeep Barik",
+      age: "26",
+      gender: "Male",
+      mealPreference: "Regular / Non-Veg",
+    },
+    {
+      id: "pkg-t-2",
+      type: "adult",
+      title: "Mrs",
+      fullName: "",
+      age: "",
+      gender: "Female",
+      mealPreference: "Regular / Non-Veg",
+    },
+  ]);
+
+  useEffect(() => {
+    const targetAdults = Math.max(1, adultsCount);
+    const targetChildren = Math.max(0, childrenCount);
+    const total = targetAdults + targetChildren;
+
+    setTravellers((prev) => {
+      const next: PackageTraveller[] = [];
+      for (let i = 0; i < total; i++) {
+        const isChild = i >= targetAdults;
+        const existing = prev[i];
+        if (existing) {
+          next.push({
+            ...existing,
+            type: isChild ? "child" : "adult",
+            title: isChild ? "Master" : existing.title === "Master" ? "Mr" : existing.title,
+          });
+        } else {
+          next.push({
+            id: `pkg-t-${i + 1}`,
+            type: isChild ? "child" : "adult",
+            title: isChild ? "Master" : i === 0 ? "Mr" : "Mrs",
+            fullName: i === 0 ? "Joydeep Barik" : "",
+            age: i === 0 ? "26" : isChild ? "8" : "",
+            gender: i === 0 ? "Male" : "Female",
+            mealPreference: "Regular / Non-Veg",
+          });
+        }
+      }
+      return next;
+    });
+  }, [adultsCount, childrenCount]);
+
+  // Contact, Special Requests & GST
+  const [countryCode, setCountryCode] = useState<string>("+91");
+  const [mobileNumber, setMobileNumber] = useState<string>("9749708386");
+  const [emailAddress, setEmailAddress] = useState<string>("joydeepbarik007@gmail.com");
+  const [whatsappUpdates, setWhatsappUpdates] = useState<boolean>(true);
+  const [selectedRequests, setSelectedRequests] = useState<string[]>(["Early Check-in"]);
+  const [customRequestNote, setCustomRequestNote] = useState<string>("");
+  const [hasGst, setHasGst] = useState<boolean>(false);
+  const [gstin, setGstin] = useState<string>("");
+  const [gstCompany, setGstCompany] = useState<string>("");
+
+  // Payment & Promo States
+  const [paymentSchedule, setPaymentSchedule] = useState<"full" | "deposit">("full");
+  const [appliedPromo, setAppliedPromo] = useState<string | null>("SKYHOLIDAY");
+  const [customPromoInput, setCustomPromoInput] = useState<string>("");
+  const [promoFeedback, setPromoFeedback] = useState<{ text: string; isError: boolean } | null>({
+    text: "Code 'SKYHOLIDAY' applied! 15% Holiday Saver active.",
+    isError: false,
+  });
+
+  // Modals
+  const [policyModalOpen, setPolicyModalOpen] = useState<boolean>(false);
+  const [checkoutModalOpen, setCheckoutModalOpen] = useState<boolean>(false);
+  const [selectedPayMethod, setSelectedPayMethod] = useState<"upi" | "card" | "emi" | "netbanking">("upi");
+  const [isProcessingPay, setIsProcessingPay] = useState<boolean>(false);
+  const [bookingConfirmed, setBookingConfirmed] = useState<boolean>(false);
+  const [confirmedRef, setConfirmedRef] = useState<string>("");
+
+  // Dynamic Price Breakdown
+  const totalTravellers = Math.max(1, adultsCount + childrenCount);
+  const adultSubtotal = packageData.price * adultsCount;
+  const childUnitFare = Math.round(packageData.price * 0.7);
+  const childSubtotal = childUnitFare * childrenCount;
+  const basePackageSubtotal = adultSubtotal + childSubtotal;
+
+  const hotelUpgradePerGuest = hotelTier === "luxury" ? 3500 : hotelTier === "villa" ? 6200 : 0;
+  const hotelUpgradeTotal = hotelUpgradePerGuest * totalTravellers;
+  const singleSupplement = roomPreference === "single" ? 2800 * adultsCount : 0;
+  const assureFee = holidayAssure ? 499 * totalTravellers : 0;
+  const loungeFee = loungeTransferAddon ? 850 : 0;
+
+  const preTaxSubtotal = basePackageSubtotal + hotelUpgradeTotal + singleSupplement + assureFee + loungeFee;
+  const gstAndTaxes = Math.round(basePackageSubtotal * 0.05);
+
+  const promoDiscount = useMemo(() => {
+    if (!appliedPromo) return 0;
+    if (appliedPromo === "SKYHOLIDAY") return Math.min(5000, Math.round(basePackageSubtotal * 0.15));
+    if (appliedPromo === "PKG1500") return Math.min(1500, basePackageSubtotal);
+    if (appliedPromo === "HONEYMOON") return Math.min(2000, basePackageSubtotal);
+    if (appliedPromo === "FLYSKY") return Math.min(1000, basePackageSubtotal);
+    return 0;
+  }, [appliedPromo, basePackageSubtotal]);
+
+  const totalPackagePayable = Math.max(0, preTaxSubtotal + gstAndTaxes - promoDiscount);
+  const amountDueNow =
+    paymentSchedule === "deposit" ? Math.round(totalPackagePayable * 0.25) : totalPackagePayable;
+  const balanceDueLater = Math.max(0, totalPackagePayable - amountDueNow);
+  const originalSavings = Math.max(
+    0,
+    (packageData.originalPrice - packageData.price) * adultsCount + promoDiscount
+  );
+
+  // Handlers
+  const updateTraveller = (idx: number, field: keyof PackageTraveller, value: string) => {
+    setTravellers((prev) => {
+      const next = [...prev];
+      if (next[idx]) {
+        next[idx] = { ...next[idx], [field]: value };
+      }
+      return next;
+    });
+  };
+
+  const handleAutofillPrimary = () => {
+    setTravellers((prev) => {
+      const next = [...prev];
+      if (next[0]) {
+        next[0] = {
+          ...next[0],
+          title: "Mr",
+          fullName: "Joydeep Barik",
+          age: "26",
+          gender: "Male",
+        };
+      }
+      return next;
+    });
+  };
+
+  const toggleSpecialRequest = (tag: string) => {
+    setSelectedRequests((prev) =>
+      prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag]
+    );
+  };
+
+  const handleApplyPromoCode = (code: string) => {
+    const clean = code.trim().toUpperCase();
+    if (["SKYHOLIDAY", "PKG1500", "HONEYMOON", "FLYSKY"].includes(clean)) {
+      setAppliedPromo(clean);
+      setCustomPromoInput("");
+      setPromoFeedback({ text: `Promo '${clean}' applied to your holiday!`, isError: false });
+    } else {
+      setPromoFeedback({
+        text: "Invalid code. Try SKYHOLIDAY, PKG1500, HONEYMOON, or FLYSKY.",
+        isError: true,
+      });
+    }
+  };
+
+  const handleRemovePromo = () => {
+    setAppliedPromo(null);
+    setPromoFeedback(null);
+  };
+
+  const handleSubmitCheckout = (e: React.FormEvent) => {
+    e.preventDefault();
+    for (let i = 0; i < travellers.length; i++) {
+      const t = travellers[i];
+      if (!t.fullName.trim()) {
+        alert(`Please enter the full name for Traveler ${i + 1}.`);
+        return;
+      }
+      if (!t.age.trim() || Number(t.age) < 1 || Number(t.age) > 110) {
+        alert(`Please enter a valid age for Traveler ${i + 1}.`);
+        return;
+      }
+    }
+    if (!mobileNumber || mobileNumber.trim().length < 10) {
+      alert("Please enter a valid 10-digit mobile number for itinerary voucher delivery.");
+      return;
+    }
+    if (!emailAddress || !emailAddress.includes("@")) {
+      alert("Please enter a valid email address for booking confirmation.");
+      return;
+    }
+    if (hasGst && !gstin.trim()) {
+      alert("Please enter your GSTIN or uncheck Business GST Invoice.");
+      return;
+    }
+    setCheckoutModalOpen(true);
+  };
+
+  const handleConfirmPackagePayment = () => {
+    setIsProcessingPay(true);
+    setTimeout(() => {
+      setIsProcessingPay(false);
+      setBookingConfirmed(true);
+      setConfirmedRef(`SRP-${Math.floor(100000 + Math.random() * 900000)}`);
+    }, 1100);
+  };
+
+  return (
+    <div className="skp-page-wrapper">
+      {/* 1. TOP STICKY STEPPER & BACK NAVIGATION */}
+      <section className="skp-top-nav">
+        <div className="skp-container">
+          <div className="skp-nav-bar">
+            <Link href="/package" className="skp-back-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+              <span>Back to Packages</span>
+            </Link>
+
+            <div className="skp-stepper">
+              <div className="skp-step-item is-done">
+                <span className="skp-step-circle">✓</span>
+                <span>Package Selected</span>
+              </div>
+              <span className="skp-step-line" />
+              <div className="skp-step-item is-active">
+                <span className="skp-step-circle">2</span>
+                <span>Travelers &amp; Customize</span>
+              </div>
+              <span className="skp-step-line" />
+              <div className="skp-step-item">
+                <span className="skp-step-circle">3</span>
+                <span>Payment &amp; Voucher</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. MAIN 2-COLUMN WORKSPACE */}
+      <div className="skp-container">
+        <form onSubmit={handleSubmitCheckout} className="skp-layout">
+          {/* LEFT COLUMN */}
+          <div className="skp-left-stack">
+            {/* CARD 1: PACKAGE OVERVIEW & INCLUSIONS */}
+            <article className="skp-card skp-package-hero-card">
+              <div className="skp-hero-banner">
+                <div className="skp-banner-left">
+                  <div className="skp-banner-badges">
+                    {packageData.badge && (
+                      <span className="skp-badge-highlight">{packageData.badge}</span>
+                    )}
+                    <span className="skp-duration-chip">⏱️ {packageData.duration}</span>
+                    <span className="skp-rating-chip">
+                      ★ {packageData.rating.toFixed(1)} ({packageData.reviewsCount} reviews)
+                    </span>
+                  </div>
+                  <h1 className="skp-package-title">{packageData.title}</h1>
+                  <p className="skp-package-route">
+                    Ex-{originCity} ✈ → {packageData.destination}, {packageData.stateOrCountry}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  className="skp-policy-link-light"
+                  onClick={() => setPolicyModalOpen(true)}
+                >
+                  Cancellation Policy
+                </button>
+              </div>
+
+              <div className="skp-overview-body">
+                <div className="skp-overview-top">
+                  <div className="skp-thumb-frame">
+                    <Image
+                      src={packageData.image || "/images/location1.webp"}
+                      alt={packageData.title}
+                      fill
+                      sizes="(max-width: 678px) 100vw, 220px"
+                      className="skp-thumb-img"
+                    />
+                  </div>
+
+                  <div className="skp-inclusions-wrap">
+                    <div className="skp-inclusions-grid">
+                      <div className="skp-inc-box">
+                        <span className="skp-inc-icon">✈️</span>
+                        <div>
+                          <small>Flights</small>
+                          <strong>{packageData.inclusions.flights ? `Return Ex-${originCity}` : "Customizable"}</strong>
+                        </div>
+                      </div>
+                      <div className="skp-inc-box">
+                        <span className="skp-inc-icon">🏨</span>
+                        <div>
+                          <small>Accommodation</small>
+                          <strong>{packageData.inclusions.hotels}</strong>
+                        </div>
+                      </div>
+                      <div className="skp-inc-box">
+                        <span className="skp-inc-icon">🍽️</span>
+                        <div>
+                          <small>Meals</small>
+                          <strong>{packageData.inclusions.meals}</strong>
+                        </div>
+                      </div>
+                      <div className="skp-inc-box">
+                        <span className="skp-inc-icon">🚗</span>
+                        <div>
+                          <small>Transfers</small>
+                          <strong>{packageData.inclusions.transfers}</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <ul className="skp-highlights-chips">
+                      {packageData.highlights.slice(0, 3).map((hl, i) => (
+                        <li key={i}>
+                          <span className="skp-hl-tick">✓</span>
+                          <span>{hl}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Collapsible Day-wise Itinerary Preview */}
+                <div className="skp-itinerary-toggle-bar">
+                  <button
+                    type="button"
+                    className="skp-itinerary-toggle-btn"
+                    onClick={() => setShowItineraryPreview((prev) => !prev)}
+                    aria-expanded={showItineraryPreview}
+                  >
+                    <span>🗓️ {showItineraryPreview ? "Hide" : "Preview"} {packageData.days}-Day Itinerary Plan</span>
+                    <span className={`skp-chevron ${showItineraryPreview ? "is-open" : ""}`}>⌄</span>
+                  </button>
+                </div>
+
+                {showItineraryPreview && (
+                  <div className="skp-itinerary-list">
+                    {packageData.itinerary.map((dayItem) => (
+                      <div key={dayItem.day} className="skp-itinerary-day">
+                        <span className="skp-day-badge">Day {dayItem.day}</span>
+                        <div className="skp-day-content">
+                          <strong>{dayItem.title}</strong>
+                          <p>{dayItem.description}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+
+            {/* CARD 2: CUSTOMIZE DATES, GUESTS & HOTEL UPGRADE */}
+            <article className="skp-card">
+              <div className="skp-card-header">
+                <div className="skp-title-group">
+                  <div className="skp-icon-badge">🗓️</div>
+                  <div>
+                    <h2 className="skp-card-title">Customize Dates, Guests &amp; Stay</h2>
+                    <p className="skp-card-sub">
+                      Adjust departure city, traveler count, and hotel comfort tier before booking
+                    </p>
+                  </div>
+                </div>
+                <span className="skp-live-tag">Instant Slots</span>
+              </div>
+
+              <div className="skp-card-body">
+                <div className="skp-custom-grid">
+                  <div className="skp-field-group">
+                    <label className="skp-field-label">Departing City</label>
+                    <select
+                      className="skp-input"
+                      value={originCity}
+                      onChange={(e) => setOriginCity(e.target.value)}
+                    >
+                      {["Kolkata", "New Delhi", "Mumbai", "Bengaluru", "Hyderabad", "Chennai"].map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="skp-field-group">
+                    <label className="skp-field-label">Departure Date</label>
+                    <input
+                      type="date"
+                      className="skp-input"
+                      value={departureDate}
+                      onChange={(e) => setDepartureDate(e.target.value)}
+                      required
+                    />
+                  </div>
+
+                  <div className="skp-field-group">
+                    <label className="skp-field-label">Adults (12+ yrs)</label>
+                    <div className="skp-stepper-control">
+                      <button
+                        type="button"
+                        onClick={() => setAdultsCount((v) => Math.max(1, v - 1))}
+                        aria-label="Decrease adults"
+                      >
+                        −
+                      </button>
+                      <span>{adultsCount}</span>
+                      <button
+                        type="button"
+                        onClick={() => setAdultsCount((v) => Math.min(6, v + 1))}
+                        aria-label="Increase adults"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="skp-field-group">
+                    <label className="skp-field-label">Children (2–11 yrs)</label>
+                    <div className="skp-stepper-control">
+                      <button
+                        type="button"
+                        onClick={() => setChildrenCount((v) => Math.max(0, v - 1))}
+                        aria-label="Decrease children"
+                      >
+                        −
+                      </button>
+                      <span>{childrenCount}</span>
+                      <button
+                        type="button"
+                        onClick={() => setChildrenCount((v) => Math.min(4, v + 1))}
+                        aria-label="Increase children"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Room Sharing Preference */}
+                <div className="skp-subsection">
+                  <label className="skp-field-label">Room Configuration</label>
+                  <div className="skp-pill-group">
+                    {[
+                      { id: "twin", label: "Couple / Twin Sharing (Included)" },
+                      { id: "family", label: "Interconnected Family Suite" },
+                      { id: "single", label: "Private Single Room (+₹2,800/adult)" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        className={`skp-choice-pill ${roomPreference === opt.id ? "is-active" : ""}`}
+                        onClick={() => setRoomPreference(opt.id as "twin" | "family" | "single")}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Hotel Category Tier */}
+                <div className="skp-subsection">
+                  <label className="skp-field-label">Select Hotel &amp; Resort Tier</label>
+                  <div className="skp-tier-grid">
+                    {[
+                      {
+                        id: "standard",
+                        title: "Included 4★ Premium",
+                        desc: packageData.inclusions.hotels,
+                        priceText: "Included",
+                      },
+                      {
+                        id: "luxury",
+                        title: "5★ Luxury Upgrade",
+                        desc: "Top-rated 5★ resorts with spa & lounge access",
+                        priceText: "+₹3,500 / guest",
+                      },
+                      {
+                        id: "villa",
+                        title: "Signature Suite / Villa",
+                        desc: "Private balcony suites with candlelight dinner",
+                        priceText: "+₹6,200 / guest",
+                      },
+                    ].map((tier) => (
+                      <div
+                        key={tier.id}
+                        className={`skp-tier-card ${hotelTier === tier.id ? "is-selected" : ""}`}
+                        onClick={() => setHotelTier(tier.id as "standard" | "luxury" | "villa")}
+                        role="button"
+                        tabIndex={0}
+                      >
+                        <div className="skp-tier-top">
+                          <strong>{tier.title}</strong>
+                          <span className="skp-tier-price">{tier.priceText}</span>
+                        </div>
+                        <p>{tier.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Holiday Protection & Add-ons */}
+                <div className="skp-addons-stack">
+                  <label className={`skp-addon-card ${holidayAssure ? "is-checked" : ""}`}>
+                    <div className="skp-addon-left">
+                      <input
+                        type="checkbox"
+                        checked={holidayAssure}
+                        onChange={(e) => setHolidayAssure(e.target.checked)}
+                      />
+                      <div>
+                        <strong>SkyRoute Holiday Assure &amp; Zero Date-Change Fee</strong>
+                        <span>
+                          Free trip rescheduling up to 7 days prior + ₹2,00,000 travel medical &amp; baggage cover
+                        </span>
+                      </div>
+                    </div>
+                    <span className="skp-addon-price">₹499 / guest</span>
+                  </label>
+
+                  <label className={`skp-addon-card ${loungeTransferAddon ? "is-checked" : ""}`}>
+                    <div className="skp-addon-left">
+                      <input
+                        type="checkbox"
+                        checked={loungeTransferAddon}
+                        onChange={(e) => setLoungeTransferAddon(e.target.checked)}
+                      />
+                      <div>
+                        <strong>VIP Airport Lounge &amp; Chauffeur Meet-and-Greet</strong>
+                        <span>
+                          Includes {originCity} departure lounge pass &amp; priority placard pickup
+                        </span>
+                      </div>
+                    </div>
+                    <span className="skp-addon-price">₹850 / trip</span>
+                  </label>
+                </div>
+              </div>
+            </article>
+
+            {/* CARD 3: CANCELLATION & REFUND POLICY TIMELINE */}
+            <article className="skp-card skp-policy-card">
+              <div className="skp-card-header">
+                <div className="skp-title-group">
+                  <div className="skp-icon-badge is-green">🛡️</div>
+                  <div>
+                    <h2 className="skp-card-title">Flexible Cancellation &amp; Date-Change Policy</h2>
+                    <p className="skp-card-sub">
+                      Risk-free holiday planning with transparent slab refunds
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="skp-inline-link"
+                  onClick={() => setPolicyModalOpen(true)}
+                >
+                  Full Policy ›
+                </button>
+              </div>
+
+              <div className="skp-card-body">
+                <div className="skp-policy-track">
+                  <div className="skp-track-seg is-green" />
+                  <div className="skp-track-seg is-amber" />
+                  <div className="skp-track-seg is-red" />
+                </div>
+                <div className="skp-policy-nodes">
+                  <div className="skp-policy-node">
+                    <span className="skp-node-dot is-green" />
+                    <strong>90% Refund</strong>
+                    <small>15+ Days Prior (Free Date Change)</small>
+                  </div>
+                  <div className="skp-policy-node">
+                    <span className="skp-node-dot is-amber" />
+                    <strong>65% Refund</strong>
+                    <small>7 to 14 Days Prior</small>
+                  </div>
+                  <div className="skp-policy-node">
+                    <span className="skp-node-dot is-red" />
+                    <strong>Airfare Actuals</strong>
+                    <small>Within 7 Days of Departure</small>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            {/* CARD 4: TRAVELLER DETAILS */}
+            <article className="skp-card">
+              <div className="skp-card-header">
+                <div className="skp-title-group">
+                  <div className="skp-icon-badge">👥</div>
+                  <div>
+                    <h2 className="skp-card-title">Traveler Details ({totalTravellers} Guests)</h2>
+                    <p className="skp-card-sub">
+                      {packageData.category === "international"
+                        ? "Enter names exactly as printed on valid Passport (6+ months validity required)"
+                        : "Enter names as per Government Photo ID (Aadhaar / Voter ID / Passport)"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="skp-card-body">
+                <div className="skp-autofill-bar">
+                  <span>
+                    ⚡ Quick Fill: Populate Lead Traveler as <strong>Joydeep Barik</strong>
+                  </span>
+                  <button
+                    type="button"
+                    className="skp-autofill-btn"
+                    onClick={handleAutofillPrimary}
+                  >
+                    Apply Details
+                  </button>
+                </div>
+
+                <div className="skp-travellers-list">
+                  {travellers.map((t, idx) => (
+                    <div key={t.id} className="skp-traveller-box">
+                      <div className="skp-traveller-head">
+                        <strong>
+                          Traveler {idx + 1} {idx === 0 ? "(Lead Guest)" : ""}
+                        </strong>
+                        <span className={`skp-type-pill ${t.type === "child" ? "is-child" : ""}`}>
+                          {t.type === "child" ? "Child (2–11 yrs)" : "Adult (12+ yrs)"}
+                        </span>
+                      </div>
+
+                      <div className="skp-traveller-fields">
+                        <div className="skp-field-group">
+                          <label className="skp-field-label">Title</label>
+                          <select
+                            className="skp-input"
+                            value={t.title}
+                            onChange={(e) => updateTraveller(idx, "title", e.target.value)}
+                          >
+                            {t.type === "child" ? (
+                              <>
+                                <option value="Master">Master</option>
+                                <option value="Ms">Ms</option>
+                              </>
+                            ) : (
+                              <>
+                                <option value="Mr">Mr</option>
+                                <option value="Mrs">Mrs</option>
+                                <option value="Ms">Ms</option>
+                              </>
+                            )}
+                          </select>
+                        </div>
+
+                        <div className="skp-field-group">
+                          <label className="skp-field-label">Full Name *</label>
+                          <input
+                            type="text"
+                            required
+                            className="skp-input"
+                            placeholder="As per Govt ID / Passport"
+                            value={t.fullName}
+                            onChange={(e) => updateTraveller(idx, "fullName", e.target.value)}
+                          />
+                        </div>
+
+                        <div className="skp-field-group">
+                          <label className="skp-field-label">Age *</label>
+                          <input
+                            type="number"
+                            min={t.type === "child" ? 2 : 12}
+                            max={110}
+                            required
+                            className="skp-input"
+                            placeholder="Age"
+                            value={t.age}
+                            onChange={(e) => updateTraveller(idx, "age", e.target.value)}
+                          />
+                        </div>
+
+                        <div className="skp-field-group">
+                          <label className="skp-field-label">Gender</label>
+                          <div className="skp-gender-row">
+                            {(["Male", "Female"] as const).map((g) => (
+                              <button
+                                key={g}
+                                type="button"
+                                className={`skp-gender-btn ${t.gender === g ? "is-active" : ""}`}
+                                onClick={() => updateTraveller(idx, "gender", g)}
+                              >
+                                {g}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="skp-field-group">
+                          <label className="skp-field-label">Meal Plan</label>
+                          <select
+                            className="skp-input"
+                            value={t.mealPreference}
+                            onChange={(e) => updateTraveller(idx, "mealPreference", e.target.value)}
+                          >
+                            <option value="Regular / Non-Veg">Regular / Non-Veg</option>
+                            <option value="Pure Veg">Pure Veg</option>
+                            <option value="Jain Meal">Jain Meal</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </article>
+
+            {/* CARD 5: CONTACT, SPECIAL REQUESTS & GST */}
+            <article className="skp-card">
+              <div className="skp-card-header">
+                <div className="skp-title-group">
+                  <div className="skp-icon-badge is-amber">📱</div>
+                  <div>
+                    <h2 className="skp-card-title">Contact, Requests &amp; Billing Details</h2>
+                    <p className="skp-card-sub">
+                      Flight e-tickets, hotel confirmations &amp; trip manager details will be sent here
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="skp-card-body">
+                <div className="skp-contact-grid">
+                  <div className="skp-field-group">
+                    <label className="skp-field-label">Mobile Number *</label>
+                    <div className="skp-phone-row">
+                      <select
+                        className="skp-input skp-cc-select"
+                        value={countryCode}
+                        onChange={(e) => setCountryCode(e.target.value)}
+                      >
+                        <option value="+91">+91 🇮🇳</option>
+                        <option value="+971">+971 🇦🇪</option>
+                        <option value="+1">+1 🇺🇸</option>
+                      </select>
+                      <input
+                        type="tel"
+                        required
+                        className="skp-input"
+                        placeholder="10-digit mobile number"
+                        value={mobileNumber}
+                        onChange={(e) => setMobileNumber(e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="skp-field-group">
+                    <label className="skp-field-label">Email Address *</label>
+                    <input
+                      type="email"
+                      required
+                      className="skp-input"
+                      placeholder="Vouchers & flight tickets email"
+                      value={emailAddress}
+                      onChange={(e) => setEmailAddress(e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <label className="skp-whatsapp-check">
+                  <input
+                    type="checkbox"
+                    checked={whatsappUpdates}
+                    onChange={(e) => setWhatsappUpdates(e.target.checked)}
+                  />
+                  <span>Send live flight status, driver contact &amp; day-by-day voucher updates on WhatsApp</span>
+                </label>
+
+                <div className="skp-subsection">
+                  <label className="skp-field-label">Special Holiday Requests (Optional)</label>
+                  <div className="skp-pill-group">
+                    {[
+                      "Early Check-in",
+                      "Honeymoon Decor",
+                      "Adjacent Rooms",
+                      "Anniversary Cake",
+                      "Wheelchair Assist",
+                    ].map((req) => {
+                      const active = selectedRequests.includes(req);
+                      return (
+                        <button
+                          key={req}
+                          type="button"
+                          className={`skp-choice-pill ${active ? "is-active" : ""}`}
+                          onClick={() => toggleSpecialRequest(req)}
+                        >
+                          {active ? "✓ " : "+ "}
+                          {req}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <input
+                    type="text"
+                    className="skp-input"
+                    style={{ marginTop: "10px" }}
+                    placeholder="Any dietary request, flight timing preference, or celebration note..."
+                    value={customRequestNote}
+                    onChange={(e) => setCustomRequestNote(e.target.value)}
+                  />
+                </div>
+
+                <div className="skp-gst-box">
+                  <label className="skp-gst-toggle">
+                    <input
+                      type="checkbox"
+                      checked={hasGst}
+                      onChange={(e) => setHasGst(e.target.checked)}
+                    />
+                    <span>I have a GST number for corporate holiday tax invoice (Optional)</span>
+                  </label>
+
+                  {hasGst && (
+                    <div className="skp-contact-grid" style={{ marginTop: "10px" }}>
+                      <div className="skp-field-group">
+                        <label className="skp-field-label">Company GSTIN *</label>
+                        <input
+                          type="text"
+                          className="skp-input"
+                          placeholder="e.g. 19AABCU9603R1ZM"
+                          value={gstin}
+                          onChange={(e) => setGstin(e.target.value.toUpperCase())}
+                        />
+                      </div>
+                      <div className="skp-field-group">
+                        <label className="skp-field-label">Registered Company Name</label>
+                        <input
+                          type="text"
+                          className="skp-input"
+                          placeholder="Company Name"
+                          value={gstCompany}
+                          onChange={(e) => setGstCompany(e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </article>
+          </div>
+
+          {/* RIGHT STICKY RAIL */}
+          <aside className="skp-right-rail">
+            {/* FARE BREAKDOWN CARD */}
+            <div className="skp-card skp-fare-card">
+              <div className="skp-fare-head">
+                <div>
+                  <h3>Package Fare Summary</h3>
+                  <small>
+                    {adultsCount} Adult{adultsCount > 1 ? "s" : ""}
+                    {childrenCount > 0 ? `, ${childrenCount} Child${childrenCount > 1 ? "ren" : ""}` : ""} • {packageData.duration}
+                  </small>
+                </div>
+                {originalSavings > 0 && (
+                  <span className="skp-savings-pill">Save {formatInr(originalSavings)}</span>
+                )}
+              </div>
+
+              {/* Payment Schedule Toggle */}
+              <div className="skp-pay-mode-toggle">
+                <button
+                  type="button"
+                  className={paymentSchedule === "full" ? "is-active" : ""}
+                  onClick={() => setPaymentSchedule("full")}
+                >
+                  Pay Full Amount
+                </button>
+                <button
+                  type="button"
+                  className={paymentSchedule === "deposit" ? "is-active" : ""}
+                  onClick={() => setPaymentSchedule("deposit")}
+                >
+                  25% Deposit Reserve
+                </button>
+              </div>
+
+              <div className="skp-fare-rows">
+                <div className="skp-fare-row">
+                  <span>
+                    Adult Package ({formatInr(packageData.price)} × {adultsCount})
+                  </span>
+                  <strong>{formatInr(adultSubtotal)}</strong>
+                </div>
+
+                {childrenCount > 0 && (
+                  <div className="skp-fare-row">
+                    <span>
+                      Child Package ({formatInr(childUnitFare)} × {childrenCount})
+                    </span>
+                    <strong>{formatInr(childSubtotal)}</strong>
+                  </div>
+                )}
+
+                {hotelUpgradeTotal > 0 && (
+                  <div className="skp-fare-row">
+                    <span>
+                      {hotelTier === "luxury" ? "5★ Luxury Resort Upgrade" : "Signature Villa Upgrade"}
+                    </span>
+                    <strong>+{formatInr(hotelUpgradeTotal)}</strong>
+                  </div>
+                )}
+
+                {singleSupplement > 0 && (
+                  <div className="skp-fare-row">
+                    <span>Single Room Supplement</span>
+                    <strong>+{formatInr(singleSupplement)}</strong>
+                  </div>
+                )}
+
+                {assureFee > 0 && (
+                  <div className="skp-fare-row">
+                    <span>Holiday Assure ({totalTravellers} × ₹499)</span>
+                    <strong className="is-green">+{formatInr(assureFee)}</strong>
+                  </div>
+                )}
+
+                {loungeFee > 0 && (
+                  <div className="skp-fare-row">
+                    <span>VIP Lounge &amp; Meet-Greet</span>
+                    <strong>+{formatInr(loungeFee)}</strong>
+                  </div>
+                )}
+
+                <div className="skp-fare-row">
+                  <span>Tour Taxes &amp; GST (5%)</span>
+                  <strong>+{formatInr(gstAndTaxes)}</strong>
+                </div>
+
+                {promoDiscount > 0 && (
+                  <div className="skp-fare-row is-discount">
+                    <span>Promo Savings ({appliedPromo})</span>
+                    <strong>-{formatInr(promoDiscount)}</strong>
+                  </div>
+                )}
+
+                <div className="skp-fare-divider" />
+
+                <div className="skp-fare-total-row">
+                  <div>
+                    <span className="skp-total-label">
+                      {paymentSchedule === "deposit" ? "Payable Today (25%)" : "Total Payable"}
+                    </span>
+                    {paymentSchedule === "deposit" && (
+                      <div className="skp-balance-sub">
+                        Remaining {formatInr(balanceDueLater)} due 10 days before travel
+                      </div>
+                    )}
+                  </div>
+                  <strong className="skp-total-amount">{formatInr(amountDueNow)}</strong>
+                </div>
+              </div>
+
+              <div className="skp-fare-footer">
+                <p className="skp-terms-note">
+                  Includes confirmed return flights, hotel vouchers &amp; 24/7 SkyRoute trip concierge.
+                </p>
+                <button type="submit" className="skp-pay-cta">
+                  <span>Proceed to Pay {formatInr(amountDueNow)}</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            {/* PROMO OFFERS CARD */}
+            <div className="skp-card skp-offers-card">
+              <div className="skp-offers-head">
+                <span>🏷️</span>
+                <span>Holiday Offers &amp; Promo Codes</span>
+              </div>
+
+              <div className="skp-offers-list">
+                {[
+                  { code: "SKYHOLIDAY", desc: "Save 15% up to ₹5,000 on curated holiday packages" },
+                  { code: "PKG1500", desc: "Flat ₹1,500 OFF on instant tour bookings" },
+                  { code: "HONEYMOON", desc: "₹2,000 OFF for couple & beach getaways" },
+                  { code: "FLYSKY", desc: "Flat ₹1,000 OFF on flight-inclusive packages" },
+                ].map((offer) => {
+                  const isCurrent = appliedPromo === offer.code;
+                  return (
+                    <div
+                      key={offer.code}
+                      className={`skp-coupon-item ${isCurrent ? "is-applied" : ""}`}
+                      onClick={() =>
+                        isCurrent ? handleRemovePromo() : handleApplyPromoCode(offer.code)
+                      }
+                    >
+                      <div className="skp-coupon-info">
+                        <strong>{offer.code}</strong>
+                        <span>{offer.desc}</span>
+                      </div>
+                      <button type="button" className="skp-apply-pill">
+                        {isCurrent ? "Applied ✓" : "Apply"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="skp-promo-input-row">
+                <input
+                  type="text"
+                  placeholder="Enter Promo Code"
+                  className="skp-promo-input"
+                  value={customPromoInput}
+                  onChange={(e) => setCustomPromoInput(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="skp-promo-btn"
+                  onClick={() => handleApplyPromoCode(customPromoInput)}
+                >
+                  Apply
+                </button>
+              </div>
+
+              {promoFeedback && (
+                <p className={`skp-promo-msg ${promoFeedback.isError ? "is-error" : ""}`}>
+                  {promoFeedback.text}
+                </p>
+              )}
+            </div>
+
+            {/* TRUST & CONCIERGE BOX */}
+            <div className="skp-trust-box">
+              <div>🔒 256-Bit SSL Encrypted Checkout</div>
+              <div>✈️ Confirmed Flight PNR &amp; Hotel Vouchers</div>
+              <div>📞 Dedicated 24/7 SkyRoute Trip Manager</div>
+            </div>
+          </aside>
+        </form>
+      </div>
+
+      {/* 3. CANCELLATION POLICY MODAL */}
+      {policyModalOpen && (
+        <div
+          className="skp-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setPolicyModalOpen(false)}
+        >
+          <div className="skp-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="skp-modal-head">
+              <h3>{packageData.destination} Package — Cancellation Terms</h3>
+              <button
+                type="button"
+                className="skp-close-x"
+                onClick={() => setPolicyModalOpen(false)}
+              >
+                ✕
+              </button>
+            </div>
+            <div className="skp-modal-body">
+              <p className="skp-modal-intro">
+                Transparent refund slabs calculated on the total holiday land &amp; hotel package value.
+              </p>
+              <table className="skp-policy-table">
+                <thead>
+                  <tr>
+                    <th>Cancellation Window</th>
+                    <th>Refund Amount</th>
+                    <th>Fee</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>15+ Days before departure</td>
+                    <td style={{ color: "#059669", fontWeight: 600 }}>90% Refund</td>
+                    <td>10% Admin</td>
+                  </tr>
+                  <tr>
+                    <td>7 to 14 Days before departure</td>
+                    <td style={{ color: "#075bd5", fontWeight: 600 }}>65% Refund</td>
+                    <td>35% Fee</td>
+                  </tr>
+                  <tr>
+                    <td>3 to 6 Days before departure</td>
+                    <td style={{ color: "#d97706", fontWeight: 600 }}>25% Refund</td>
+                    <td>75% Fee</td>
+                  </tr>
+                  <tr>
+                    <td>Less than 72 hours / No-show</td>
+                    <td style={{ color: "#dc2626", fontWeight: 600 }}>Non-Refundable</td>
+                    <td>100% Fee</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="skp-modal-footnote">
+                <strong>Holiday Assure Tip:</strong> With Holiday Assure enabled, one date reschedule up to 7 days before departure carries zero SkyRoute amendment fee.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 4. CHECKOUT & CONFIRMED VOUCHER MODAL */}
+      {checkoutModalOpen && (
+        <div
+          className="skp-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => !isProcessingPay && setCheckoutModalOpen(false)}
+        >
+          <div className="skp-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="skp-modal-head">
+              <h3>
+                {bookingConfirmed
+                  ? "🎉 Holiday Package Confirmed!"
+                  : `Complete Payment: ${formatInr(amountDueNow)}`}
+              </h3>
+              {!isProcessingPay && (
+                <button
+                  type="button"
+                  className="skp-close-x"
+                  onClick={() => setCheckoutModalOpen(false)}
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+
+            <div className="skp-modal-body">
+              {bookingConfirmed ? (
+                <div className="skp-confirmed-box">
+                  <div className="skp-success-ring">✓</div>
+                  <h4>Your Dream Holiday is Reserved!</h4>
+                  <p>
+                    Confirmed flight tickets and hotel vouchers have been dispatched to{" "}
+                    <strong>{emailAddress}</strong> &amp; WhatsApp <strong>{mobileNumber}</strong>.
+                  </p>
+
+                  <div className="skp-ref-badge">BOOKING REF: {confirmedRef}</div>
+
+                  <div className="skp-confirmed-summary">
+                    <div className="skp-confirmed-row">
+                      <span>Package</span>
+                      <strong>{packageData.title}</strong>
+                    </div>
+                    <div className="skp-confirmed-row">
+                      <span>Route &amp; Duration</span>
+                      <strong>
+                        {originCity} → {packageData.destination} ({packageData.duration})
+                      </strong>
+                    </div>
+                    <div className="skp-confirmed-row">
+                      <span>Travel Date</span>
+                      <strong>{formatDisplayDate(departureDate)}</strong>
+                    </div>
+                    <div className="skp-confirmed-row">
+                      <span>Guests &amp; Lead</span>
+                      <strong>
+                        {travellers[0]?.fullName || "Joydeep Barik"} ({totalTravellers} Guest
+                        {totalTravellers > 1 ? "s" : ""})
+                      </strong>
+                    </div>
+                    <div className="skp-confirmed-row">
+                      <span>Stay Category</span>
+                      <strong>
+                        {hotelTier === "luxury"
+                          ? "5★ Luxury Resort"
+                          : hotelTier === "villa"
+                          ? "Signature Suite / Villa"
+                          : packageData.inclusions.hotels}
+                      </strong>
+                    </div>
+                    <div className="skp-confirmed-row">
+                      <span>Amount Paid</span>
+                      <strong style={{ color: "#059669", fontSize: "15px" }}>
+                        {formatInr(amountDueNow)}
+                      </strong>
+                    </div>
+                    {balanceDueLater > 0 && (
+                      <div className="skp-confirmed-row">
+                        <span>Balance Due Before Departure</span>
+                        <strong>{formatInr(balanceDueLater)}</strong>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="skp-confirmed-actions">
+                    <button
+                      type="button"
+                      className="skp-pay-cta"
+                      onClick={() => alert("Downloading official SkyRoute Holiday Voucher PDF...")}
+                    >
+                      <span>📥 Download Voucher PDF</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="skp-secondary-btn"
+                      onClick={() => router.push("/package")}
+                    >
+                      Explore More Packages
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <p className="skp-modal-intro">
+                    Select a payment option for <strong>{packageData.title}</strong>:
+                  </p>
+
+                  <div className="skp-pay-methods">
+                    {[
+                      {
+                        id: "upi",
+                        title: "UPI (Google Pay, PhonePe, Paytm)",
+                        desc: "Zero gateway fee • Instant holiday confirmation",
+                        icon: "📱",
+                      },
+                      {
+                        id: "card",
+                        title: "Credit / Debit Card (Visa, Mastercard, RuPay)",
+                        desc: "Earn reward points + bank partner discounts",
+                        icon: "💳",
+                      },
+                      {
+                        id: "emi",
+                        title: "No-Cost EMI (3 / 6 / 9 Months)",
+                        desc: `Starting from ${formatInr(Math.round(amountDueNow / 6))}/month`,
+                        icon: "📆",
+                      },
+                      {
+                        id: "netbanking",
+                        title: "Net Banking (All Major Indian Banks)",
+                        desc: "Direct encrypted bank authorization",
+                        icon: "🏦",
+                      },
+                    ].map((method) => (
+                      <div
+                        key={method.id}
+                        className={`skp-method-card ${
+                          selectedPayMethod === method.id ? "is-active" : ""
+                        }`}
+                        onClick={() =>
+                          setSelectedPayMethod(method.id as "upi" | "card" | "emi" | "netbanking")
+                        }
+                      >
+                        <div className="skp-method-left">
+                          <span>{method.icon}</span>
+                          <div>
+                            <strong>{method.title}</strong>
+                            <small>{method.desc}</small>
+                          </div>
+                        </div>
+                        <input
+                          type="radio"
+                          name="pkgPayMethod"
+                          checked={selectedPayMethod === method.id}
+                          onChange={() =>
+                            setSelectedPayMethod(method.id as "upi" | "card" | "emi" | "netbanking")
+                          }
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{ marginTop: "18px" }}>
+                    <button
+                      type="button"
+                      className="skp-pay-cta"
+                      disabled={isProcessingPay}
+                      onClick={handleConfirmPackagePayment}
+                    >
+                      {isProcessingPay
+                        ? "Confirming Flights & Hotel Slots..."
+                        : `Pay ${formatInr(amountDueNow)} & Confirm Holiday`}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
 function BookingDetailsContent() {
   const searchParams = useSearchParams();
 
@@ -5187,8 +6852,10 @@ function BookingDetailsContent() {
   const busIdParam = searchParams.get("busId");
   const trainIdParam = searchParams.get("trainId");
   const hotelIdParam = searchParams.get("hotelId");
+  const packageIdParam = searchParams.get("packageId");
 
-  const [bookingMode, setBookingMode] = useState<"flight" | "bus" | "train" | "hotel">(() => {
+  const [bookingMode, setBookingMode] = useState<"flight" | "bus" | "train" | "hotel" | "package">(() => {
+    if (typeParam === "package" || Boolean(packageIdParam)) return "package";
     if (typeParam === "hotel" || Boolean(hotelIdParam)) return "hotel";
     if (typeParam === "bus" || Boolean(busIdParam)) return "bus";
     if (typeParam === "train" || Boolean(trainIdParam)) return "train";
@@ -5196,6 +6863,10 @@ function BookingDetailsContent() {
   });
 
   useEffect(() => {
+    if (typeParam === "package" || Boolean(packageIdParam)) {
+      setBookingMode("package");
+      return;
+    }
     if (typeParam === "hotel" || Boolean(hotelIdParam)) {
       setBookingMode("hotel");
       return;
@@ -5213,12 +6884,15 @@ function BookingDetailsContent() {
       return;
     }
     if (typeof window !== "undefined") {
+      const storedPackage = sessionStorage.getItem("skyroute_package_booking");
       const storedHotel = sessionStorage.getItem("skyroute_hotel_booking");
       const storedBus = sessionStorage.getItem("skyroute_bus_booking");
       const storedTrain = sessionStorage.getItem("skyroute_train_booking");
       const storedFlight = sessionStorage.getItem("skyroute_booking_details");
 
-      if (storedHotel && !storedFlight) {
+      if (storedPackage && !storedFlight) {
+        setBookingMode("package");
+      } else if (storedHotel && !storedFlight) {
         setBookingMode("hotel");
       } else if (storedBus && !storedFlight) {
         setBookingMode("bus");
@@ -5228,7 +6902,11 @@ function BookingDetailsContent() {
         setBookingMode("flight");
       }
     }
-  }, [typeParam, busIdParam, trainIdParam, hotelIdParam]);
+  }, [typeParam, busIdParam, trainIdParam, hotelIdParam, packageIdParam]);
+
+  if (bookingMode === "package") {
+    return <PackageBookingView />;
+  }
 
   if (bookingMode === "hotel") {
     const stepParam = searchParams.get("step");

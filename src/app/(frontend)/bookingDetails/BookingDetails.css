@@ -29,6 +29,8 @@
 }
 
 .sr-booking-page {
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   padding-top: 72px;
   padding-bottom: 64px;
@@ -40,12 +42,15 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+  overflow-x: clip;
 }
 
 .sr-booking-container {
   box-sizing: border-box;
   width: 100%;
   max-width: 1320px;
+  min-width: 0;
   margin-inline: auto;
 }
 
@@ -270,6 +275,11 @@
   border-top: 3px solid var(--sr-blue-600);
 }
 
+.sr-head-left {
+  min-width: 0;
+  flex: 1;
+}
+
 .sr-head-left h2 {
   font-size: 18px;
   font-weight: 600;
@@ -302,6 +312,8 @@
   color: #1d4ed8;
   font-size: 11.5px;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sr-head-right {
@@ -309,6 +321,7 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .sr-badge-cancel {
@@ -321,6 +334,8 @@
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sr-link-policy {
@@ -332,6 +347,8 @@
   cursor: pointer;
   padding: 0;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.15s ease;
 }
 
@@ -351,17 +368,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
 }
 
 .sr-airline-meta {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  flex-wrap: nowrap;
 }
 
 .sr-airline-logo {
   border-radius: 4px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .sr-airline-name-box strong {
@@ -369,12 +390,14 @@
   font-size: 14px;
   font-weight: 600;
   color: var(--sr-navy-900);
+  white-space: nowrap;
 }
 
 .sr-airline-name-box span {
   font-size: 12px;
   font-weight: 400;
   color: var(--sr-slate-600);
+  white-space: nowrap;
 }
 
 .sr-ontime-pill {
@@ -386,6 +409,8 @@
   font-size: 11px;
   font-weight: 500;
   border: 1px solid rgba(5, 150, 105, 0.2);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sr-aircraft-spec {
@@ -394,6 +419,8 @@
   color: var(--sr-slate-600);
   display: flex;
   align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Time Block & Segment Path (Refined Lighter Typography) */
@@ -2092,66 +2119,6 @@
 }
 
 /* ==========================================================================
-   15. RESPONSIVE BREAKPOINTS
-   ========================================================================== */
-@media (max-width: 1080px) {
-  .sr-main-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .sr-right-column {
-    position: static;
-  }
-
-  .sr-sticky-rail {
-    max-height: none;
-    overflow-y: visible;
-  }
-
-  .sr-tiers-grid,
-  .sr-flex-options-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .sr-pass-grid {
-    grid-template-columns: 80px 1fr 1fr;
-  }
-
-  .sr-gender-field {
-    grid-column: span 3;
-  }
-
-  .sr-billing-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 860px) {
-  .sr-stepper-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .sr-segment-times {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .sr-time-end {
-    text-align: center;
-    align-items: center;
-  }
-
-  .sr-contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .sr-mobile-bottom-bar {
-    display: flex;
-  }
-}
-/* ==========================================================================
    SkyRoute Bus Booking Details & Checkout Styling
    Modern SkyRoute Signature Theme: Deep Midnight Navy, Royal Blue & Emerald
    Distinctive, high-end travel boarding pass aesthetic
@@ -2188,6 +2155,8 @@
 }
 
 .skb-page-wrapper {
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   background-color: #f4f7fb;
   background-image: 
@@ -2198,10 +2167,14 @@
   color: var(--skb-slate-900);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+  overflow-x: clip;
 }
 
 .skb-container {
+  width: 100%;
   max-width: 1320px;
+  min-width: 0;
   margin: 0 auto;
   padding: 0 20px;
   box-sizing: border-box;
@@ -3398,47 +3371,6 @@
   color: var(--skb-navy-900);
 }
 
-/* RESPONSIVE */
-@media (max-width: 1024px) {
-  .skb-layout {
-    grid-template-columns: 1fr;
-  }
-  .skb-right-rail {
-    position: static;
-  }
-}
-
-@media (max-width: 640px) {
-  .skb-journey-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    text-align: left;
-  }
-  .skb-station-box.is-dest {
-    text-align: left;
-    align-items: flex-start;
-  }
-  .skb-dur-track {
-    width: 100%;
-  }
-  .skb-station-selectors {
-    grid-template-columns: 1fr;
-  }
-  .skb-perks-grid {
-    grid-template-columns: 1fr;
-  }
-  .skb-passenger-fields {
-    grid-template-columns: 1fr;
-  }
-  .skb-contact-grid {
-    grid-template-columns: 1fr;
-  }
-  .skb-billing-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-
 /* ==========================================================================
    TRAIN BOOKING STYLES (.skt-*) - SkyRoute Railways
    All buttons in BLUE; Lighter refined typography (weights 500-700)
@@ -4404,39 +4336,28 @@
   font-weight: 600;
 }
 
-@media (max-width: 640px) {
-  .skt-train-journey-card {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .skt-station-block.is-dest {
-    align-items: flex-start;
-    text-align: left;
-  }
-  .skt-grid-2 {
-    grid-template-columns: 1fr;
-  }
-  .skt-refund-split-box {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
 /* ==========================================================================
    SKYROUTE HOTEL CHECKOUT & REVIEW STYLES (Blue Buttons & Modern 1320px Design)
    ========================================================================== */
 
 .shc-page-wrapper {
+  width: 100%;
+  max-width: 100%;
   background: #f8fafc;
   min-height: 100vh;
   color: #1e293b;
   padding-bottom: 70px;
+  box-sizing: border-box;
+  overflow-x: clip;
 }
 
 .shc-container {
+  width: 100%;
   max-width: 1320px;
+  min-width: 0;
   margin: 0 auto;
   padding-top: 80px;
+  box-sizing: border-box;
 }
 
 /* Breadcrumb */
@@ -5514,38 +5435,2952 @@
   flex: 1;
 }
 
-/* RESPONSIVE */
-@media (max-width: 992px) {
+/* ==========================================================================
+   SKYROUTE HOLIDAY PACKAGE BOOKING VIEW (.skp-*)
+   1320px Standard Container | Crisp 6px Border Radius | Brand Blue #075bd5
+   ========================================================================== */
+
+.skp-page-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  padding-top: 72px;
+  padding-bottom: 68px;
+  background-color: #f3f7fb;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(7, 91, 213, 0.03) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.03) 0%, transparent 42%);
+  color: #092347;
+  font-family: inherit;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.skp-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1320px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* Top Sticky Stepper */
+.skp-top-nav {
+  position: sticky;
+  top: 65px;
+  z-index: 80;
+  background: rgba(243, 247, 251, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding-block: 8px 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.skp-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(9, 35, 71, 0.04);
+}
+
+.skp-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.skp-back-btn:hover {
+  color: #075bd5;
+}
+
+.skp-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skp-step-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.skp-step-circle {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.skp-step-item.is-done {
+  color: #059669;
+}
+
+.skp-step-item.is-done .skp-step-circle {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid rgba(5, 150, 105, 0.25);
+}
+
+.skp-step-item.is-active {
+  color: #092347;
+  font-weight: 600;
+}
+
+.skp-step-item.is-active .skp-step-circle {
+  background: #075bd5;
+  color: #ffffff;
+}
+
+.skp-step-line {
+  width: 22px;
+  height: 1.5px;
+  background: #e2e8f0;
+}
+
+/* Main 2-Column Layout */
+.skp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 22px;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+}
+
+.skp-left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.skp-right-rail {
+  position: sticky;
+  top: 136px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Card Shell */
+.skp-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(9, 35, 71, 0.04);
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.skp-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.skp-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.skp-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #075bd5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.skp-icon-badge.is-green {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.skp-icon-badge.is-amber {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.skp-card-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #092347;
+}
+
+.skp-card-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.skp-live-tag {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.skp-card-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Card 1: Package Hero & Overview */
+.skp-package-hero-card {
+  border-top: 3px solid #075bd5;
+}
+
+.skp-hero-banner {
+  background: linear-gradient(135deg, #092347 0%, #0d3870 50%, #075bd5 100%);
+  color: #ffffff;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.skp-banner-left {
+  min-width: 0;
+}
+
+.skp-banner-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.skp-badge-highlight {
+  background: #f59e0b;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.skp-duration-chip,
+.skp-rating-chip {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.skp-package-title {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.skp-package-route {
+  margin: 0;
+  font-size: 12.5px;
+  color: #bfdbfe;
+  font-weight: 500;
+}
+
+.skp-policy-link-light {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.skp-policy-link-light:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.skp-overview-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skp-overview-top {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.skp-thumb-frame {
+  position: relative;
+  width: 100%;
+  height: 152px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #e2e8f0;
+}
+
+.skp-thumb-img {
+  object-fit: cover;
+}
+
+.skp-inclusions-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.skp-inclusions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.skp-inc-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  min-width: 0;
+}
+
+.skp-inc-icon {
+  font-size: 17px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.skp-inc-box small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.skp-inc-box strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #092347;
+  line-height: 1.35;
+}
+
+.skp-highlights-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.skp-highlights-chips li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.skp-hl-tick {
+  color: #059669;
+  font-weight: 700;
+}
+
+/* Collapsible Itinerary */
+.skp-itinerary-toggle-bar {
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 12px;
+}
+
+.skp-itinerary-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  color: #075bd5;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.skp-chevron {
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.skp-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.skp-itinerary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.skp-itinerary-day {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.skp-day-badge {
+  background: #075bd5;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.skp-day-content strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #092347;
+  margin-bottom: 2px;
+}
+
+.skp-day-content p {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+/* Card 2: Customization Controls */
+.skp-custom-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.skp-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.skp-field-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.skp-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 11px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #092347;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.skp-input:focus {
+  background: #ffffff;
+  border-color: #075bd5;
+  box-shadow: 0 0 0 3px rgba(7, 91, 213, 0.12);
+}
+
+.skp-stepper-control {
+  height: 40px;
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.skp-stepper-control button {
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+  color: #075bd5;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skp-stepper-control button:hover {
+  background: #eff6ff;
+}
+
+.skp-stepper-control span {
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #092347;
+}
+
+.skp-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skp-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skp-choice-pill {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.skp-choice-pill:hover {
+  border-color: #075bd5;
+  color: #075bd5;
+}
+
+.skp-choice-pill.is-active {
+  background: #075bd5;
+  border-color: #075bd5;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Stay Tier Grid */
+.skp-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.skp-tier-card {
+  padding: 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.skp-tier-card:hover {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.skp-tier-card.is-selected {
+  border-color: #075bd5;
+  background: #eff6ff;
+  box-shadow: 0 0 0 1px #075bd5;
+}
+
+.skp-tier-top {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+
+.skp-tier-top strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #092347;
+}
+
+.skp-tier-price {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #075bd5;
+}
+
+.skp-tier-card p {
+  margin: 0;
+  font-size: 11.5px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* Addons */
+.skp-addons-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skp-addon-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 6px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.skp-addon-card.is-checked {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.skp-addon-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.skp-addon-left input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #075bd5;
+  flex-shrink: 0;
+}
+
+.skp-addon-left strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #092347;
+}
+
+.skp-addon-left span {
+  display: block;
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.skp-addon-price {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #075bd5;
+  white-space: nowrap;
+}
+
+/* Policy Timeline */
+.skp-inline-link {
+  border: 0;
+  background: transparent;
+  color: #075bd5;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.skp-policy-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 6px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.skp-track-seg.is-green {
+  background: #10b981;
+}
+
+.skp-track-seg.is-amber {
+  background: #f59e0b;
+}
+
+.skp-track-seg.is-red {
+  background: #ef4444;
+}
+
+.skp-policy-nodes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.skp-policy-node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.skp-node-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-bottom: 4px;
+}
+
+.skp-node-dot.is-green {
+  background: #059669;
+}
+
+.skp-node-dot.is-amber {
+  background: #d97706;
+}
+
+.skp-node-dot.is-red {
+  background: #dc2626;
+}
+
+.skp-policy-node strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #092347;
+}
+
+.skp-policy-node small {
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* Autofill & Traveller Boxes */
+.skp-autofill-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: #1e3a8a;
+}
+
+.skp-autofill-btn {
+  border: 0;
+  background: #075bd5;
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.skp-travellers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skp-traveller-box {
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.skp-traveller-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.skp-traveller-head strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #092347;
+}
+
+.skp-type-pill {
+  background: #dbeafe;
+  color: #075bd5;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.skp-type-pill.is-child {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.skp-traveller-fields {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1.4fr) 85px minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 10px;
+}
+
+.skp-gender-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.skp-gender-btn {
+  height: 40px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #475569;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skp-gender-btn.is-active {
+  border-color: #075bd5;
+  background: #eff6ff;
+  color: #075bd5;
+}
+
+/* Contact & GST */
+.skp-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.skp-phone-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.skp-cc-select {
+  padding: 0 8px;
+}
+
+.skp-whatsapp-check,
+.skp-gst-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  color: #334155;
+  cursor: pointer;
+}
+
+.skp-whatsapp-check input,
+.skp-gst-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: #075bd5;
+  flex-shrink: 0;
+}
+
+.skp-gst-box {
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+/* Right Sticky Fare Card */
+.skp-fare-card {
+  border-top: 3px solid #075bd5;
+}
+
+.skp-fare-head {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.skp-fare-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #092347;
+}
+
+.skp-fare-head small {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.skp-savings-pill {
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.skp-pay-mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px 18px 0;
+}
+
+.skp-pay-mode-toggle button {
+  padding: 7px 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skp-pay-mode-toggle button.is-active {
+  background: #075bd5;
+  border-color: #075bd5;
+  color: #ffffff;
+}
+
+.skp-fare-rows {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.skp-fare-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.skp-fare-row strong {
+  color: #092347;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.skp-fare-row strong.is-green,
+.skp-fare-row.is-discount strong {
+  color: #059669;
+}
+
+.skp-fare-row.is-discount span {
+  color: #059669;
+  font-weight: 600;
+}
+
+.skp-fare-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 4px 0;
+}
+
+.skp-fare-total-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.skp-total-label {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #092347;
+}
+
+.skp-balance-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.skp-total-amount {
+  font-size: 22px;
+  font-weight: 800;
+  color: #075bd5;
+  white-space: nowrap;
+}
+
+.skp-fare-footer {
+  padding: 0 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skp-terms-note {
+  margin: 0;
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.skp-pay-cta {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #075bd5 0%, #004bb7 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(7, 91, 213, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.skp-pay-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(7, 91, 213, 0.36);
+}
+
+.skp-pay-cta:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.skp-secondary-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #092347;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Offers Card */
+.skp-offers-head {
+  padding: 13px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #092347;
+}
+
+.skp-offers-list {
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.skp-coupon-item {
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.skp-coupon-item:hover {
+  border-color: #075bd5;
+  background: #eff6ff;
+}
+
+.skp-coupon-item.is-applied {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.skp-coupon-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.skp-coupon-info strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #092347;
+}
+
+.skp-coupon-info span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.skp-apply-pill {
+  border: 0;
+  border-radius: 6px;
+  padding: 5px 10px;
+  background: #075bd5;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.skp-coupon-item.is-applied .skp-apply-pill {
+  background: #059669;
+}
+
+.skp-promo-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 0 18px 14px;
+}
+
+.skp-promo-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.skp-promo-btn {
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #075bd5;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skp-promo-msg {
+  margin: 0;
+  padding: 0 18px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #059669;
+}
+
+.skp-promo-msg.is-error {
+  color: #dc2626;
+}
+
+.skp-trust-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* Modals */
+.skp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(9, 35, 71, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.skp-modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(9, 35, 71, 0.28);
+}
+
+.skp-modal-head {
+  padding: 16px 20px;
+  background: #092347;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skp-modal-head h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.skp-close-x {
+  background: rgba(255, 255, 255, 0.14);
+  border: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.skp-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.skp-modal-body::-webkit-scrollbar {
+  display: none;
+}
+
+.skp-modal-intro {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.skp-policy-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.skp-policy-table th,
+.skp-policy-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.skp-policy-table th {
+  background: #f8fafc;
+  color: #092347;
+  font-weight: 700;
+}
+
+.skp-modal-footnote {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.skp-pay-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skp-method-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 6px;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.skp-method-card.is-active {
+  border-color: #075bd5;
+  background: #eff6ff;
+}
+
+.skp-method-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skp-method-left span {
+  font-size: 18px;
+}
+
+.skp-method-left strong {
+  display: block;
+  font-size: 13px;
+  color: #092347;
+}
+
+.skp-method-left small {
+  display: block;
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+/* Confirmed Voucher */
+.skp-confirmed-box {
+  text-align: center;
+}
+
+.skp-success-ring {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #059669;
+  font-size: 24px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skp-confirmed-box h4 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #092347;
+}
+
+.skp-confirmed-box p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.skp-ref-badge {
+  display: inline-block;
+  margin: 14px 0;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 1px dashed #075bd5;
+  color: #075bd5;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.skp-confirmed-summary {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px 14px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.skp-confirmed-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.skp-confirmed-row strong {
+  color: #092347;
+  text-align: right;
+}
+
+.skp-confirmed-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Shared Layout Overflow & Flex/Grid Safety */
+.sr-left-column,
+.sr-right-column,
+.skb-left-stack,
+.skb-right-rail,
+.shc-col-left,
+.shc-col-right,
+.skp-left-stack,
+.skp-right-rail {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sr-card,
+.skb-card,
+.skt-card,
+.shc-card,
+.skp-card,
+.skt-train-banner,
+.skt-guarantee-card,
+.skt-cancel-card,
+.skt-offers-box,
+.skt-fare-card {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   UNIFIED RESPONSIVE BREAKPOINTS (All 5 Booking Detail Views)
+   Flight (.sr-*) | Bus (.skb-*) | Train (.skt-*) | Hotel (.shc-*) | Package (.skp-*)
+   ========================================================================== */
+
+@media (max-width: 1299px) {
+  .sr-booking-container,
+  .skb-container,
+  .shc-container,
+  .skp-container {
+    max-width: 1024px;
+  }
+
+  .sr-main-layout {
+    grid-template-columns: minmax(0, 1fr) 336px;
+    gap: 18px;
+  }
+
+  .skb-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 20px;
+  }
+
   .shc-grid-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 20px;
   }
-  .shc-col-left {
-    position: static;
-    order: 2;
+
+  .skp-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 18px;
   }
-  .shc-col-right {
-    order: 1;
+
+  .skp-traveller-fields {
+    grid-template-columns: 85px minmax(0, 1.3fr) 76px minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1099px) {
+  .sr-booking-container,
+  .skb-container,
+  .skp-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
+  }
+
+  .shc-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 76px 40px 0;
+  }
+
+  .sr-main-layout,
+  .skb-layout,
+  .shc-grid-layout,
+  .skp-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sr-right-column,
+  .skb-right-rail,
+  .skt-fare-card,
+  .shc-col-left,
+  .skp-right-rail {
+    position: static;
+  }
+
+  .sr-sticky-rail,
+  .shc-col-left {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+
+  .shc-col-left {
+    order: 2;
+  }
+
+  .shc-col-right {
+    order: 1;
+  }
+
+  .sr-pass-grid {
+    grid-template-columns: 85px minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .sr-gender-field {
+    grid-column: span 3;
+  }
+
+  .sr-billing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 876px) {
+  .sr-booking-container,
+  .skb-container,
+  .skp-container {
+    padding: 0 30px;
+  }
+
+  .shc-container {
+    padding: 72px 30px 0;
+  }
+
+  .sr-booking-header,
+  .skp-top-nav {
+    top: 60px;
+  }
+
+  .skb-top-nav {
+    top: 60px;
+    padding: 8px 0 12px;
+  }
+
+  /* Flight adjustments */
+  .sr-booking-page {
+    padding-bottom: 84px;
+  }
+
+  .sr-mobile-bottom-bar {
+    display: flex;
+  }
+
+  .sr-stepper-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .sr-card {
+    padding: 16px 18px;
+  }
+
+  .sr-card-head h2,
+  .sr-head-left h2,
+  .sr-fare-tabs-header h2 {
+    font-size: 16px;
+  }
+
+  .sr-time-val {
+    font-size: 19px;
+  }
+
+  .sr-grand-val {
+    font-size: 19.5px;
+  }
+
+  .sr-tiers-grid,
+  .sr-flex-options-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sr-fare-tabs-header,
+  .sr-flex-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sr-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Bus adjustments */
+  .skb-nav-bar {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skb-back-btn {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+
+  .skb-card-header {
+    padding: 14px 16px;
+  }
+
+  .skb-card-body {
+    padding: 16px;
+  }
+
+  .skb-ticket-banner {
+    padding: 14px 16px;
+  }
+
+  .skb-operator-title {
+    font-size: 16.5px;
+  }
+
+  .skb-journey-grid {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .skb-station-name {
+    font-size: 16px;
+  }
+
+  .skb-perks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .skb-passenger-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .skb-fare-head {
+    padding: 14px 16px;
+  }
+
+  .skb-fare-title {
+    font-size: 15.5px;
+  }
+
+  .skb-total-amount {
+    font-size: 21px;
+  }
+
+  .skb-pay-cta {
+    padding: 12px 16px;
+    font-size: 14.5px;
+  }
+
+  /* Train adjustments */
+  .skt-train-banner {
+    padding: 18px;
+  }
+
+  .skt-train-icon-circle {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .skt-train-title {
+    font-size: 19px;
+  }
+
+  .skt-time-val {
+    font-size: 19px;
+  }
+
+  .skt-station-code {
+    font-size: 14.5px;
+  }
+
+  .skt-card,
+  .skt-guarantee-card,
+  .skt-cancel-card {
+    padding: 18px;
+  }
+
+  .skt-card-title,
+  .skt-fare-title,
+  .skt-guarantee-title {
+    font-size: 15.5px;
+  }
+
+  .skt-icon-box {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .skt-irctc-input-wrap {
+    min-width: 0;
+  }
+
+  .skt-total-amount {
+    font-size: 21px;
+  }
+
+  .skt-cta-btn {
+    padding: 12px 16px;
+    font-size: 14.5px;
+  }
+
+  /* Hotel Checkout adjustments */
+  .shc-breadcrumb-bar {
+    margin-bottom: 16px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+
+  .shc-card {
+    padding: 18px;
+  }
+
+  .shc-card-title {
+    font-size: 15.5px;
+    margin-bottom: 12px;
+  }
+
+  .shc-hotel-name {
+    font-size: 15.5px;
+  }
+
+  .shc-date-val {
+    font-size: 14px;
+  }
+
+  .shc-pay-title {
+    font-size: 13.5px;
+  }
+
+  .shc-pay-amount {
+    font-size: 15.5px;
+  }
+
+  .shc-net-price {
+    font-size: 20px;
+  }
+
+  .shc-primary-btn {
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+
+  /* Package adjustments */
+  .skp-nav-bar {
+    padding: 9px 14px;
+  }
+
+  .skp-custom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skp-tier-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skp-traveller-fields {
+    grid-template-columns: 90px minmax(0, 1fr) 82px;
+  }
+
+  .skp-overview-top {
+    grid-template-columns: 1fr;
+  }
+
+  .skp-thumb-frame {
+    height: 190px;
+  }
+
+  .skp-package-title {
+    font-size: 18px;
+  }
+
+  .skp-card-title,
+  .skp-fare-head h3 {
+    font-size: 15.5px;
+  }
+}
+
+@media (max-width: 678px) {
+  .sr-booking-container,
+  .skb-container,
+  .skp-container {
+    padding: 0 15px;
+  }
+
+  .shc-container {
+    padding: 68px 15px 0;
+  }
+
+  .sr-flow-steps,
+  .skb-stepper,
+  .skp-stepper {
+    display: none;
+  }
+
+  /* Flight single-column adaptations */
+  .sr-flight-recap-card .sr-card-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+
+  .sr-flight-recap-card .sr-head-right {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .sr-airline-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .sr-airline-meta {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sr-airline-name-box {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .sr-segment-times {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .sr-time-end {
+    text-align: center;
+    align-items: center;
+  }
+
+  .sr-gst-form-grid,
+  .sr-billing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sr-full-width {
+    grid-column: auto;
+  }
+
+  /* Bus single-column adaptations */
+  .skb-journey-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .skb-station-box.is-dest {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .skb-dur-track {
+    width: 100%;
+  }
+
+  .skb-station-selectors,
+  .skb-perks-grid,
+  .skb-passenger-fields,
+  .skb-contact-grid,
+  .skb-billing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skb-seats-strip,
+  .skb-trip-type-toggle {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Train single-column adaptations */
+  .skt-train-journey-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .skt-station-block.is-dest {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .skt-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .skt-refund-split-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .skt-irctc-verified-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Hotel Checkout single-column adaptations */
   .shc-form-grid-2 {
     grid-template-columns: 1fr;
   }
+
+  .shc-hotel-lead-row {
+    flex-direction: column;
+  }
+
+  .shc-hotel-thumb-frame {
+    width: 100%;
+    height: 150px;
+  }
+
   .shc-dates-timeline-strip {
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     align-items: flex-start;
   }
+
   .shc-date-column.align-right {
     text-align: left;
     align-items: flex-start;
   }
-  .shc-timeline-frame {
-    margin: 20px 0;
-  }
+
   .shc-success-actions {
     flex-direction: column;
   }
+
+  /* Package single-column adaptations */
+  .skp-hero-banner {
+    flex-direction: column;
+  }
+
+  .skp-inclusions-grid,
+  .skp-contact-grid,
+  .skp-confirmed-actions,
+  .skp-traveller-fields {
+    grid-template-columns: 1fr;
+  }
 }
+
+@media (max-width: 575px) {
+  .sr-booking-page,
+  .skb-page-wrapper,
+  .skp-page-wrapper {
+    padding-top: 64px;
+  }
+
+  .skb-page-wrapper,
+  .shc-page-wrapper,
+  .skp-page-wrapper {
+    padding-bottom: 44px;
+  }
+
+  .sr-booking-header,
+  .skb-top-nav,
+  .skp-top-nav {
+    top: 56px;
+    padding-block: 6px 8px;
+  }
+
+  .sr-stepper-row,
+  .skb-nav-bar,
+  .skp-nav-bar {
+    padding: 8px 12px;
+  }
+
+  .shc-promo-input,
+  .skb-promo-input,
+  .skt-input-text {
+    min-width: 0;
+  }
+
+  /* Flight compact */
+  .sr-card {
+    padding: 13px 14px;
+  }
+
+  .sr-card-head {
+    margin-bottom: 12px;
+    padding-bottom: 9px;
+  }
+
+  .sr-card-head h2,
+  .sr-head-left h2,
+  .sr-fare-tabs-header h2 {
+    font-size: 14.5px;
+  }
+
+  .sr-pass-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .sr-gender-field {
+    grid-column: auto;
+  }
+
+  .sr-airport-alert {
+    padding: 10px 12px;
+  }
+
+  .sr-fare-summary-card,
+  .sr-offers-card {
+    padding: 14px;
+  }
+
+  .sr-grand-val {
+    font-size: 18px;
+  }
+
+  .sr-mobile-bottom-bar {
+    padding: 8px 14px;
+  }
+
+  .sr-mob-total {
+    font-size: 16px;
+  }
+
+  .sr-mob-cta-btn {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+
+  .sr-modal-content {
+    padding: 14px;
+  }
+
+  .sr-table-row {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .sr-confirmed-recap {
+    grid-template-columns: 1fr;
+  }
+
+  /* Bus compact */
+  .skb-card-header,
+  .skb-card-body,
+  .skb-ticket-banner,
+  .skb-journey-grid,
+  .skb-passenger-unit {
+    padding: 12px 14px;
+  }
+
+  .skb-station-selectors {
+    padding: 0 14px 14px;
+  }
+
+  .skb-fare-head,
+  .skb-fare-breakdown,
+  .skb-fare-footer,
+  .skb-offers-head,
+  .skb-offers-list,
+  .skb-promo-box {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .skb-operator-title {
+    font-size: 15px;
+  }
+
+  .skb-card-title,
+  .skb-fare-title {
+    font-size: 14.5px;
+  }
+
+  .skb-bus-icon-wrap {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .skb-title-icon-box {
+    width: 32px;
+    height: 32px;
+  }
+
+  .skb-total-amount {
+    font-size: 19px;
+  }
+
+  .skb-pay-cta {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+
+  .skb-modal-overlay {
+    padding: 12px;
+  }
+
+  .skb-confirmed-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  /* Train compact */
+  .skt-train-banner,
+  .skt-card,
+  .skt-guarantee-card,
+  .skt-cancel-card,
+  .skt-fare-card,
+  .skt-offers-box {
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .skt-train-title {
+    font-size: 17px;
+  }
+
+  .skt-time-val {
+    font-size: 17px;
+  }
+
+  .skt-card-title,
+  .skt-fare-title,
+  .skt-guarantee-title {
+    font-size: 14.5px;
+  }
+
+  .skt-passenger-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .skt-irctc-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .skt-btn-blue,
+  .skt-btn-blue-outline {
+    padding: 10px 14px;
+    font-size: 12.5px;
+  }
+
+  .skt-total-amount {
+    font-size: 19px;
+  }
+
+  .skt-cta-btn {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+
+  .skt-modal-overlay {
+    padding: 12px;
+  }
+
+  .skt-modal-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .skt-confirmed-container {
+    margin: 16px auto;
+    border-radius: 14px;
+  }
+
+  .skt-confirmed-header {
+    padding: 18px 14px;
+  }
+
+  /* Hotel Checkout compact */
+  .shc-card {
+    padding: 14px;
+  }
+
+  .shc-card-title {
+    font-size: 14.5px;
+  }
+
+  .shc-salutation-row {
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .shc-dates-timeline-strip {
+    padding: 12px 14px;
+  }
+
+  .shc-specs-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .shc-timeline-frame {
+    margin: 18px 6px 28px;
+  }
+
+  .shc-timeline-labels {
+    font-size: 11px;
+  }
+
+  .shc-pay-radio-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .shc-net-price {
+    font-size: 18.5px;
+  }
+
+  .shc-success-card {
+    margin: 16px auto;
+    padding: 20px 16px;
+  }
+
+  .shc-success-title {
+    font-size: 18px;
+  }
+
+  .shc-slip-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* Package compact */
+  .skp-card-header,
+  .skp-card-body,
+  .skp-overview-body,
+  .skp-hero-banner {
+    padding: 14px;
+  }
+
+  .skp-package-title {
+    font-size: 16.5px;
+  }
+
+  .skp-card-title {
+    font-size: 15px;
+  }
+
+  .skp-autofill-bar,
+  .skp-addon-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .skp-policy-nodes {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 450px) {
+  .sr-booking-container,
+  .skb-container,
+  .skp-container {
+    padding: 0 10px;
+  }
+
+  .shc-container {
+    padding: 60px 10px 0;
+  }
+
+  .sr-booking-page {
+    padding-top: 52px;
+    padding-bottom: 66px;
+  }
+
+  .skb-page-wrapper,
+  .skp-page-wrapper {
+    padding-top: 52px;
+    padding-bottom: 24px;
+  }
+
+  .shc-page-wrapper {
+    padding-bottom: 24px;
+  }
+
+  .sr-booking-header,
+  .skb-top-nav,
+  .skp-top-nav {
+    top: 52px;
+    padding-block: 5px 7px;
+    margin-bottom: 8px;
+  }
+
+  /* Flight compact + 1-line recap header + optimized page gaps */
+  .sr-main-layout,
+  .sr-left-column,
+  .sr-sticky-rail {
+    gap: 10px;
+  }
+
+  .sr-card {
+    padding: 11px 12px;
+  }
+
+  .sr-card-head {
+    margin-bottom: 9px;
+    padding-bottom: 7px;
+  }
+
+  .sr-flight-recap-card .sr-card-head {
+    gap: 5px;
+  }
+
+  .sr-card-head h2,
+  .sr-head-left h2,
+  .sr-fare-tabs-header h2,
+  .sr-offers-head h3,
+  .sr-fare-card-head h3 {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .sr-flight-recap-card .sr-head-left h2 {
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sr-head-meta {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .sr-head-meta::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sr-dot-sep {
+    margin-inline: 1px;
+    font-size: 9px;
+    flex-shrink: 0;
+  }
+
+  .sr-cabin-tag {
+    font-size: 10px;
+    padding: 1.5px 6px;
+    font-weight: 500;
+  }
+
+  .sr-badge-cancel {
+    font-size: 9.5px;
+    padding: 2px 6px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .sr-link-policy {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .sr-flight-segment {
+    gap: 8px;
+    padding-block: 2px;
+  }
+
+  .sr-airline-row {
+    gap: 4px;
+  }
+
+  .sr-airline-meta {
+    gap: 6px;
+  }
+
+  .sr-airline-logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  .sr-airline-name-box {
+    gap: 5px;
+  }
+
+  .sr-airline-name-box strong {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .sr-airline-name-box span {
+    font-size: 11px;
+  }
+
+  .sr-ontime-pill {
+    font-size: 10px;
+    padding: 2px 7px;
+    font-weight: 500;
+  }
+
+  .sr-aircraft-spec {
+    font-size: 11px;
+    gap: 3px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sr-segment-times {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .sr-baggage-strip {
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .sr-cancellation-policy-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+  }
+
+  .sr-passenger-forms-list {
+    gap: 10px;
+  }
+
+  .sr-fare-breakdown-list {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .sr-action-stack {
+    gap: 7px;
+    margin-top: 9px;
+  }
+
+  .sr-time-val {
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .sr-port-code {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .sr-grand-val {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .sr-grand-label span,
+  .sr-continue-btn,
+  .sr-mob-cta-btn,
+  .sr-mob-total,
+  .sr-pass-title strong,
+  .sr-option-body strong,
+  .sr-option-cost,
+  .sr-coupon-code-row strong,
+  .sr-coupon-save,
+  .sr-alert-body strong,
+  .sr-break-row.is-savings strong,
+  .sr-fare-type-badge {
+    font-weight: 500;
+  }
+
+  .sr-continue-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .sr-input {
+    padding: 7px 9px;
+    font-size: 12.5px;
+  }
+
+  /* Bus compact + optimized gaps + reduced font-weight */
+  .skb-layout,
+  .skb-left-stack,
+  .skb-right-rail {
+    gap: 10px;
+  }
+
+  .skb-card-header,
+  .skb-card-body,
+  .skb-ticket-banner,
+  .skb-journey-grid,
+  .skb-passenger-unit {
+    padding: 10px 12px;
+  }
+
+  .skb-journey-grid {
+    gap: 9px;
+  }
+
+  .skb-station-selectors {
+    gap: 9px;
+    padding: 0 12px 12px;
+  }
+
+  .skb-perks-grid {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .skb-perk-box {
+    padding: 10px;
+  }
+
+  .skb-protect-options {
+    gap: 8px;
+  }
+
+  .skb-fare-breakdown {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .skb-operator-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .skb-station-name {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .skb-card-title,
+  .skb-fare-title,
+  .skb-offers-head,
+  .skb-unit-title,
+  .skb-perk-title,
+  .skb-total-label {
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .skb-total-amount {
+    font-size: 17.5px;
+    font-weight: 600;
+  }
+
+  .skb-pay-cta {
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .skb-back-btn,
+  .skb-picker-label,
+  .skb-picker-select,
+  .skb-input-text,
+  .skb-gender-btn,
+  .skb-type-pill,
+  .skb-method-left,
+  .skb-fare-tag,
+  .skb-fare-row.is-discount,
+  .skb-rating-pill,
+  .skb-time-tag,
+  .skb-dur-pill,
+  .skb-shield-badge,
+  .skb-country-select,
+  .skb-trust-box,
+  .skb-pnr-badge {
+    font-weight: 500;
+  }
+
+  .skb-input-text,
+  .skb-picker-select {
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+
+  /* Train compact + Screenshot 3 banner gap + optimized page gaps */
+  .skt-train-banner,
+  .skt-card,
+  .skt-guarantee-card,
+  .skt-cancel-card,
+  .skt-fare-card,
+  .skt-offers-box {
+    padding: 11px 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+  }
+
+  .skt-train-banner-header {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .skt-train-identity {
+    gap: 9px;
+  }
+
+  .skt-train-icon-circle {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .skt-train-title {
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .skt-train-subtitle {
+    font-size: 11.5px;
+    margin-top: 2px;
+    gap: 5px;
+  }
+
+  .skt-train-badges {
+    gap: 6px;
+  }
+
+  .skt-badge-quota,
+  .skt-badge-status {
+    padding: 2.5px 8px;
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .skt-train-journey-card {
+    padding: 10px 12px;
+    gap: 8px;
+    border-radius: 9px;
+  }
+
+  .skt-time-row {
+    gap: 6px;
+  }
+
+  .skt-time-val {
+    font-size: 15.5px;
+    font-weight: 500;
+  }
+
+  .skt-date-val {
+    font-size: 11.5px;
+  }
+
+  .skt-station-code,
+  .skt-guarantee-title,
+  .skt-card-title,
+  .skt-fare-title,
+  .skt-total-label {
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .skt-station-code {
+    margin-top: 2px;
+  }
+
+  .skt-station-name {
+    font-size: 11.5px;
+  }
+
+  .skt-station-change-btn {
+    margin-top: 3px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .skt-duration-bar {
+    gap: 4px;
+  }
+
+  .skt-duration-val {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+
+  .skt-card-header {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .skt-grid-2 {
+    gap: 9px;
+  }
+
+  .skt-refund-split-box {
+    padding: 10px 12px;
+    margin: 10px 0;
+    gap: 8px;
+  }
+
+  .skt-passenger-item {
+    margin-bottom: 8px;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .skt-fare-row {
+    margin-bottom: 7px;
+  }
+
+  .skt-fare-total {
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+
+  .skt-total-amount {
+    font-size: 17.5px;
+    font-weight: 600;
+  }
+
+  .skt-cta-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 10px;
+  }
+
+  .skt-btn-blue,
+  .skt-btn-blue-outline,
+  .skt-fare-badge,
+  .skt-fare-row strong,
+  .skt-radio-label,
+  .skt-refund-pill-amount,
+  .skt-refund-plus,
+  .skt-pnr-pill,
+  .skt-modal-title {
+    font-weight: 500;
+  }
+
+  .skt-input-text,
+  .skt-phone-prefix {
+    padding: 9px 11px;
+    font-size: 12.5px;
+  }
+
+  /* Hotel Checkout compact + optimized gaps + reduced font-weight */
+  .shc-breadcrumb-bar {
+    margin-bottom: 10px;
+  }
+
+  .shc-grid-layout,
+  .shc-col-left,
+  .shc-col-right {
+    gap: 10px;
+  }
+
+  .shc-card {
+    padding: 11px 12px;
+  }
+
+  .shc-card-title,
+  .shc-hotel-name,
+  .shc-success-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .shc-card-title {
+    margin-bottom: 9px;
+  }
+
+  .shc-form-grid-2 {
+    gap: 9px;
+    margin-bottom: 9px;
+  }
+
+  .shc-hotel-lead-row {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .shc-dates-timeline-strip {
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    gap: 6px;
+  }
+
+  .shc-payment-options-list {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .shc-date-val,
+  .shc-net-label,
+  .shc-pay-title,
+  .shc-pay-amount {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .shc-net-price {
+    font-size: 17.5px;
+    font-weight: 600;
+  }
+
+  .shc-primary-btn,
+  .shc-apply-btn {
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .shc-text-field,
+  .shc-select-field,
+  .shc-country-prefix,
+  .shc-promo-input {
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
+
+  .shc-crumb-active,
+  .shc-radio-label,
+  .shc-field-label,
+  .shc-specs-heading,
+  .shc-req-pill,
+  .shc-node-tag,
+  .shc-date-kicker,
+  .shc-nights-badge,
+  .shc-coupon-val,
+  .shc-save-badge,
+  .shc-reward-headline,
+  .shc-slip-row.highlight {
+    font-weight: 500;
+  }
+
+  /* Package compact + optimized gaps + reduced font-weight */
+  .skp-layout,
+  .skp-left-stack,
+  .skp-right-rail {
+    gap: 10px;
+  }
+
+  .skp-card-header,
+  .skp-card-body,
+  .skp-overview-body,
+  .skp-hero-banner {
+    padding: 11px 12px;
+  }
+
+  .skp-custom-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .skp-tier-grid,
+  .skp-inclusions-grid,
+  .skp-contact-grid,
+  .skp-traveller-fields {
+    gap: 9px;
+  }
+
+  .skp-package-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .skp-card-title,
+  .skp-fare-head h3 {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .skp-total-amount {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .skp-pay-cta {
+    height: 40px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .skp-back-btn,
+  .skp-tier-name,
+  .skp-tier-price,
+  .skp-field-label {
+    font-weight: 500;
+  }
+}
+
 

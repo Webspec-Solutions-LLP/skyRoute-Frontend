@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import type { PackageItem } from "@/components/modals/packageDetails/PackageDetails";
 import "./PackageCard.css";
 
@@ -9,7 +10,7 @@ export interface PackageCardProps {
   packages: PackageItem[];
   originCity: string;
   onViewDetails: (pkg: PackageItem) => void;
-  onBookNow: (pkg: PackageItem) => void;
+  onBookNow?: (pkg: PackageItem) => void;
   onResetFilters: () => void;
 }
 
@@ -20,6 +21,35 @@ export default function PackageCard({
   onBookNow,
   onResetFilters,
 }: PackageCardProps) {
+  const router = useRouter();
+
+  const handleBookNowClick = (pkg: PackageItem) => {
+    if (typeof window !== "undefined") {
+      try {
+        sessionStorage.setItem(
+          "skyroute_package_booking",
+          JSON.stringify({
+            packageData: pkg,
+            originCity,
+          })
+        );
+      } catch (err) {
+        console.error("Failed saving package booking details to sessionStorage", err);
+      }
+    }
+
+    if (onBookNow) {
+      onBookNow(pkg);
+      return;
+    }
+
+    const q = new URLSearchParams({
+      type: "package",
+      packageId: pkg.id,
+      origin: originCity,
+    });
+    router.push(`/bookingDetails?${q.toString()}`);
+  };
   return (
     <section className="pkg-card-section" aria-label="Featured Tour Packages">
       <div className="pkg-card-container">
@@ -116,7 +146,7 @@ export default function PackageCard({
                   </button>
                   <button
                     type="button"
-                    onClick={() => onBookNow(pkg)}
+                    onClick={() => handleBookNowClick(pkg)}
                     className="pkg-book-btn"
                   >
                     Book Now

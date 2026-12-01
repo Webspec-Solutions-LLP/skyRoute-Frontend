@@ -1440,6 +1440,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
   margin-bottom: 8px;
 }
 
@@ -1447,6 +1449,13 @@
   display: flex;
   gap: 10px;
   align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+
+.sr-reviewer-profile > div:not(.sr-avatar-initial) {
+  min-width: 0;
+  flex: 1;
 }
 
 .sr-avatar-initial {
@@ -1460,6 +1469,7 @@
   align-items: center;
   justify-content: center;
   font-size: 14px;
+  flex: 0 0 34px;
 }
 
 .sr-reviewer-name {
@@ -1467,11 +1477,18 @@
   font-weight: 700;
   color: #0f172a;
   margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sr-reviewer-tag {
+  display: block;
   font-size: 11.5px;
   color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sr-single-rating-badge {
@@ -1482,6 +1499,8 @@
   font-weight: 800;
   padding: 4px 8px;
   border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sr-review-headline {
@@ -2602,15 +2621,18 @@
 
   .sr-about-main-col,
   .sr-hotel-area-section,
-  .sr-hotel-reviews-section,
   .sr-hotel-facilities-section,
   .sr-hotel-policies-section {
     padding: 14px;
     margin-bottom: 14px;
   }
 
-  .sr-hotel-rooms-section {
+  .sr-hotel-rooms-section,
+  .sr-hotel-reviews-section {
     padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
     margin-bottom: 14px;
   }
 
@@ -2808,8 +2830,8 @@
   }
 
   .sr-hotel-header-section {
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 6px;
+    margin-bottom: 8px;
   }
 
   .sr-hotel-title-left {
@@ -2851,8 +2873,8 @@
   }
 
   .sr-hotel-gallery-grid {
-    gap: 7px;
-    margin-bottom: 12px;
+    gap: 6px;
+    margin-bottom: 10px;
   }
 
   .sr-gallery-hero-tile {
@@ -2869,7 +2891,7 @@
 
   .sr-gallery-stacked-col {
     height: 105px;
-    gap: 7px;
+    gap: 6px;
   }
 
   .sr-all-photos-pill-btn {
@@ -2931,8 +2953,8 @@
   }
 
   .sr-hotel-highlights-grid {
-    gap: 7px;
-    margin-bottom: 12px;
+    gap: 6px;
+    margin-bottom: 10px;
   }
 
   .sr-highlight-card {
@@ -2957,16 +2979,19 @@
 
   .sr-about-main-col,
   .sr-hotel-area-section,
-  .sr-hotel-reviews-section,
   .sr-hotel-facilities-section,
   .sr-hotel-policies-section {
     padding: 11px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
-  .sr-hotel-rooms-section {
+  .sr-hotel-rooms-section,
+  .sr-hotel-reviews-section {
     padding: 0;
-    margin-bottom: 12px;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    margin-bottom: 10px;
   }
 
   .sr-hotel-policies-section {
@@ -3208,35 +3233,67 @@
     font-size: 11.5px;
   }
 
-  .sr-reviews-cards-stream {
+  .sr-reviews-overview-grid {
     gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .sr-category-meters-col {
+    gap: 7px;
+  }
+
+  .sr-reviews-cards-stream {
+    gap: 8px;
   }
 
   .sr-single-review-card {
-    padding: 10px;
+    padding: 9px 10px;
+  }
+
+  .sr-review-top-row {
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+
+  .sr-reviewer-profile {
+    gap: 7px;
   }
 
   .sr-avatar-initial {
-    width: 30px;
-    height: 30px;
-    font-size: 12.5px;
-    font-weight: 600;
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 5px;
   }
 
-  .sr-reviewer-name,
-  .sr-review-headline {
-    font-size: 12.5px;
+  .sr-reviewer-name {
+    font-size: 12px;
     font-weight: 500;
   }
 
+  .sr-reviewer-tag {
+    font-size: 10px;
+  }
+
+  .sr-review-headline {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+
   .sr-review-text {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 400;
+    line-height: 1.4;
   }
 
   .sr-single-rating-badge {
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 2.5px 6px;
+    border-radius: 4px;
   }
 
   .sr-facilities-category-grid {
